@@ -37,3 +37,5 @@ MIT. Use, copy, and adapt freely.
 ![Food card preview](previews/food-card.svg)
 
 ![Mail card preview](previews/mail-card.svg)
+
+![Finances card preview](previews/finances-card.svg)
