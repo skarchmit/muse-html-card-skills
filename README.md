@@ -31,3 +31,9 @@ Then ask Muse to use HTML cards for a food log, timeline, or status summary.
 ## License
 
 MIT. Use, copy, and adapt freely.
+
+## What the cards look like
+
+![Food card preview](previews/food-card.svg)
+
+![Mail card preview](previews/mail-card.svg)
