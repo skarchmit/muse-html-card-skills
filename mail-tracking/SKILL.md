@@ -10,7 +10,7 @@ Use when the user asks what packages or mail are coming, wants a shared mail pag
 ## How it works
 
 - Check once each morning, not constant polling. Search connected email for shipping, tracking, delivery, pickup, and postal informed-delivery messages from the last 14 days.
-- Three separate cards: Delivering today, Delivering soon, Past deliveries. Show all detail up front, no tap-to-enlarge.
+- Three separate cards: Delivering today, Delivering soon, Past deliveries. Show all detail up front, no tap-to-enlarge; clicking a package opens its tracking page directly.
 - Past deliveries stay visible for 14 days with status Delivered and the date. Undeliverable and cancelled items stay too, labeled as such.
 - Postal mail images: real envelope scans only, never ad mailer or content images. Group by relative day: Today, Yesterday, 2 days ago, and so on. Images may open full screen.
 - Retailer emails often label only a category, not the product. Match to the actual item from order history or spending records when possible, otherwise show the category plainly.
