@@ -78,3 +78,7 @@ detail, the text carries the one thing worth knowing and any decision
 needed. Do not repeat the card's contents in prose.
 
 - Small-phone friendly : design cards for narrow phones first. No wrapping units or numbers: value and target on separate lines, nowrap, min-width:0 on flex children, smaller padding/gaps.
+- Full tinted-background cards: sections and rows are full tinted-background cards (color at low opacity, 14px radius), not plain rows with dividers.
+- Colored SVG icon chips on sections and headers. No emoji icons.
+- No footnote, caveat, or disclaimer text inside cards. If a number is wrong, fix the data or leave it out; discuss doubts in chat.
+- No tap-to-enlarge on cards. Show all detail up front. Clicking an item opens its link directly, for example a package opens its tracking page. Images may open full screen.
