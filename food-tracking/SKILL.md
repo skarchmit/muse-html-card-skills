@@ -133,3 +133,11 @@ Send about 3 cards per log: totals, meals, graph. Small-phone first,
 tinted sections 14px radius, colored SVG icon chips, no emoji,
 no filler/footnote/coach box inside cards, coach line in chat only.
 ALWAYS send cards with every food log, no exceptions.
+
+## No-scroll cards (Sergey Dec 15, 2026)
+Cards must never scroll internally and never clip content. No fixed
+height, no max-height, no overflow hidden/auto on card or sections.
+Content fits its natural height. If a meal has many items, split
+breakfast / lunch / dinner / snacks each into its own card. Totals
+own card, graph own card. Keep each card short enough to read whole
+on a small phone without scrolling inside it.

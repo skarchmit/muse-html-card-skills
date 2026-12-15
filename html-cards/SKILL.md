@@ -100,3 +100,9 @@ Food is multiple simple cards, not one combined card: totals card
 CALORIES FROM, labeled y-axis, dashed goal first). About 3 cards per
 food log/ask. This supersedes "one card per reply" for food.
 Small-phone, tinted sections, icon chips, no filler/footnote/coach box.
+
+### No-scroll rule (Sergey Dec 15, 2026)
+Cards must never scroll internally and never clip content. No fixed
+height, no max-height, no overflow hidden/auto. Content fits natural
+height; split long content into multiple short cards instead
+(for food: totals, each meal, graph as separate cards).
