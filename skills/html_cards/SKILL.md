@@ -46,7 +46,7 @@
 
 ## Finances card
 
-- Title exactly "Finances"; subtitle is the date range only (e.g. Dec 1–16). No month name repeated in the title, never show the word "Firefly" on the card. Small Notion N link top-right.
+- Title exactly "Finances"; subtitle is the date range only (e.g. Dec 1–16). No month name repeated in the title, never show the word "Firefly" on the card. Optional hub link top-right, omitted in public examples.
 - Headline: big bold NET with sign, green when positive (red when negative), e.g. NET +$1,234.56.
 - Under it, one animated earned/spent split bar sized by earned vs spent share (e.g. 52/48), with Earned and Spent amounts aligned under the bar. One visual for the pair — no second bar, no pie.
 - No "TOP SPENDING" section on the Finances card . Categories go on a separate "Spending categories" card listing ALL categories largest first, each row a colored animated bar plus accountant-aligned amount (110px, tabular-nums), inset dividers, ending in Total spent that exactly equals Spent.
@@ -74,23 +74,23 @@
 
 ## Tag card 
 
-This is a card type inside the html_cards skill, not a separate skill . The user can ask for any Firefly tag or category ("electricity", "how much did we spend for sushi") and gets one card for it on demand, separate message per tag. Saved example: Sushi card, code at `cards/tag-card-example.html` in this repo, preview + spec in the Notion catalog. To share with a family member later: their Muse copies this design and generates the card from their own finance data — copy design, not data.
+This is a card type inside the html_cards skill, not a separate skill . The user can ask for any Firefly tag or category ("electricity", "how much did we spend for sushi") and gets one card for it on demand, separate message per tag. Saved example: Sushi card, code at `cards/tag-card-example.html` in this repo, preview in this repo. To share with a family member later: their Muse copies this design and generates the card from their own finance data — copy design, not data.
 
 - Header hierarchy :
-  - Line 1: tag name large left (22px bold, title-case), small Notion N top-right.
+  - Line 1: tag name large left (22px bold, title-case), optional hub link top-right, omitted in public examples.
   - Line 2: small muted subtitle = parent category (Electricity → Utilities, Sushi → Eating Out); omit if mixed.
   - Then directly a clean 3-column row, equal columns, small muted uppercase label over amount, vertical dividers between columns, top/bottom hairlines: current year | previous year | all-time (2026 | 2025 | All-time). No big current-month number in the header — the current month is already in the monthly table below, so repeating it is redundant . No other numbers in the header, no repeated labels, never repeat a figure inside a total.
 - Monthly amounts list for the year (the core of the card): all 12 months, most recent first (December at top down to January), current month bold. Each row: month name fixed-width, small inline bar scaled to the year's max month, amount accountant-aligned (110px right, tabular-nums). $0 months show "—" muted, never hidden. Compact rows (~22px) with inset dividers rgba(140,140,150,.55) so all 12 fit without scrolling.
 - No big line graph. The inline month bars replace it; numbers are the point.
 - Recent transactions: drop by default — monthly amounts take priority and 12 rows fill the card. Add at most 3 recent only if height clearly allows without scrolling.
-- Tight padding ~14px 16px, square outer corners, max-height 520px, no scrolling, no footer/explanatory text. Small Notion N top-right to the Tag card catalog row.
+- Tight padding ~14px 16px, square outer corners, max-height 520px, no scrolling, no footer/explanatory text. Optional hub link top-right, omitted in public examples.
 - Verify before sending: the 12 monthly amounts sum exactly to the year total; month/all-time reconcile to the same tagged withdrawals; deposits excluded unless tag is income. If obvious same-merchant items lack the tag, list them to the user / retag only obvious ones and say so.
 
 ## Tags this month card 
 
 Discovery card so household members know tag cards exist. Monthly after Spending categories, and on ask ("tags this month").
 
-- Title "Tags", month name as subheading, no dash. Small Notion N top-right to the Tags this month catalog row.
+- Title "Tags", month name as subheading, no dash. Optional hub link top-right, omitted in public examples.
 - Rows: spending-detail tags only, largest first, max 12. Exclude workflow/import tags: pending, needs-review, surprise, after-christmas, dispute-hold, Data Import *, simplefin, firefly-importer, merchant-only tags.
 - Tag name title-case fixed width, small inline bar, amount accountant-aligned (110px right, tabular-nums), inset dividers rgba(140,140,150,.55), compact rows, tight padding ~14px 16px, square corners, max-height 520px, no scrolling.
 - No grand total: one item can carry two tags (christmas + ornaments), so a total would double-count.

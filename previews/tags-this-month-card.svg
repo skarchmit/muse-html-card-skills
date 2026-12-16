@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="362" viewBox="0 0 390 362" font-family="-apple-system,Inter,system-ui,sans-serif">
+<rect width="390" height="362" fill="#f6f6f8"/>
+<rect x="16" y="16" width="358" height="330" fill="#ffffff"/>
+<text x="32" y="58" font-size="22" font-weight="700" fill="#111" text-anchor="start">Tags</text>
+<text x="32" y="78" font-size="13" font-weight="400" fill="#777" text-anchor="start">December</text>
+<text x="32" y="108" font-size="14" font-weight="400" fill="#111" text-anchor="start">Property tax</text>
+<rect x="162" y="100" width="90" height="6" rx="3" fill="#eeeeee"/><rect x="162" y="100" width="90.0" height="6" rx="3" fill="#3b6ea5"/>
+<text x="358" y="108" font-size="14" font-weight="400" fill="#111" text-anchor="end">$6,000.00</text>
+<line x1="46" x2="344" y1="120" y2="120" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="136" font-size="14" font-weight="400" fill="#111" text-anchor="start">Mortgage</text>
+<rect x="162" y="128" width="90" height="6" rx="3" fill="#eeeeee"/><rect x="162" y="128" width="45.0" height="6" rx="3" fill="#3b6ea5"/>
+<text x="358" y="136" font-size="14" font-weight="400" fill="#111" text-anchor="end">$3,000.00</text>
+<line x1="46" x2="344" y1="148" y2="148" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="164" font-size="14" font-weight="400" fill="#111" text-anchor="start">Christmas</text>
+<rect x="162" y="156" width="90" height="6" rx="3" fill="#eeeeee"/><rect x="162" y="156" width="4.5" height="6" rx="3" fill="#3b6ea5"/>
+<text x="358" y="164" font-size="14" font-weight="400" fill="#111" text-anchor="end">$300.00</text>
+<line x1="46" x2="344" y1="176" y2="176" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="192" font-size="14" font-weight="400" fill="#111" text-anchor="start">Sushi</text>
+<rect x="162" y="184" width="90" height="6" rx="3" fill="#eeeeee"/><rect x="162" y="184" width="4.0" height="6" rx="3" fill="#3b6ea5"/>
+<text x="358" y="192" font-size="14" font-weight="400" fill="#111" text-anchor="end">$150.00</text>
+<line x1="46" x2="344" y1="204" y2="204" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="220" font-size="14" font-weight="400" fill="#111" text-anchor="start">Board games</text>
+<rect x="162" y="212" width="90" height="6" rx="3" fill="#eeeeee"/><rect x="162" y="212" width="4.0" height="6" rx="3" fill="#3b6ea5"/>
+<text x="358" y="220" font-size="14" font-weight="400" fill="#111" text-anchor="end">$100.00</text>
+<line x1="46" x2="344" y1="232" y2="232" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="248" font-size="14" font-weight="400" fill="#111" text-anchor="start">Water</text>
+<rect x="162" y="240" width="90" height="6" rx="3" fill="#eeeeee"/><rect x="162" y="240" width="4.0" height="6" rx="3" fill="#3b6ea5"/>
+<text x="358" y="248" font-size="14" font-weight="400" fill="#111" text-anchor="end">$80.00</text>
+<line x1="46" x2="344" y1="260" y2="260" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="276" font-size="14" font-weight="400" fill="#111" text-anchor="start">Internet</text>
+<rect x="162" y="268" width="90" height="6" rx="3" fill="#eeeeee"/><rect x="162" y="268" width="4.0" height="6" rx="3" fill="#3b6ea5"/>
+<text x="358" y="276" font-size="14" font-weight="400" fill="#111" text-anchor="end">$50.00</text>
+<line x1="46" x2="344" y1="288" y2="288" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="304" font-size="14" font-weight="400" fill="#111" text-anchor="start">Natural gas</text>
+<rect x="162" y="296" width="90" height="6" rx="3" fill="#eeeeee"/><rect x="162" y="296" width="4.0" height="6" rx="3" fill="#3b6ea5"/>
+<text x="358" y="304" font-size="14" font-weight="400" fill="#111" text-anchor="end">$25.00</text>
+<text x="32" y="334" font-size="12" font-weight="400" fill="#888" text-anchor="start">Ask for any tag</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="458" viewBox="0 0 390 458" font-family="-apple-system,Inter,system-ui,sans-serif">
+<rect width="390" height="458" fill="#f6f6f8"/>
+<rect x="16" y="16" width="358" height="426" fill="#ffffff"/>
+<text x="32" y="58" font-size="22" font-weight="700" fill="#111" text-anchor="start">Sushi</text>
+<text x="32" y="78" font-size="13" font-weight="400" fill="#777" text-anchor="start">Eating Out</text>
+<line x1="32" x2="358" y1="92" y2="92" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<line x1="32" x2="358" y1="140" y2="140" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="91.66666666666666" y="110" font-size="11" font-weight="400" fill="#777" text-anchor="middle" letter-spacing="1">2026</text>
+<text x="91.66666666666666" y="131" font-size="17" font-weight="700" fill="#111" text-anchor="middle">$1,200.00</text>
+<line x1="141" x2="141" y1="98" y2="134" stroke="rgba(140,140,150,.55)"/>
+<text x="210.99999999999997" y="110" font-size="11" font-weight="400" fill="#777" text-anchor="middle" letter-spacing="1">2025</text>
+<text x="210.99999999999997" y="131" font-size="17" font-weight="700" fill="#111" text-anchor="middle">$400.00</text>
+<line x1="249" x2="249" y1="98" y2="134" stroke="rgba(140,140,150,.55)"/>
+<text x="330.3333333333333" y="110" font-size="11" font-weight="400" fill="#777" text-anchor="middle" letter-spacing="1">ALL-TIME</text>
+<text x="330.3333333333333" y="131" font-size="17" font-weight="700" fill="#111" text-anchor="middle">$1,600.00</text>
+<text x="32" y="162" font-size="14" font-weight="700" fill="#111" text-anchor="start">December</text>
+<rect x="124" y="154" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="154" width="27.5" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="162" font-size="14" font-weight="400" fill="#111" text-anchor="end">$50.00</text>
+<line x1="46" x2="344" y1="172" y2="172" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="186" font-size="14" font-weight="400" fill="#111" text-anchor="start">November</text>
+<rect x="124" y="178" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="178" width="55.0" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="186" font-size="14" font-weight="400" fill="#111" text-anchor="end">$100.00</text>
+<line x1="46" x2="344" y1="196" y2="196" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="210" font-size="14" font-weight="400" fill="#111" text-anchor="start">October</text>
+<rect x="124" y="202" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="202" width="66.0" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="210" font-size="14" font-weight="400" fill="#111" text-anchor="end">$120.00</text>
+<line x1="46" x2="344" y1="220" y2="220" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="234" font-size="14" font-weight="400" fill="#111" text-anchor="start">September</text>
+<rect x="124" y="226" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="226" width="4.0" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="234" font-size="14" font-weight="400" fill="#999" text-anchor="end">—</text>
+<line x1="46" x2="344" y1="244" y2="244" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="258" font-size="14" font-weight="400" fill="#111" text-anchor="start">August</text>
+<rect x="124" y="250" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="250" width="110.0" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="258" font-size="14" font-weight="400" fill="#111" text-anchor="end">$200.00</text>
+<line x1="46" x2="344" y1="268" y2="268" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="282" font-size="14" font-weight="400" fill="#111" text-anchor="start">July</text>
+<rect x="124" y="274" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="274" width="60.5" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="282" font-size="14" font-weight="400" fill="#111" text-anchor="end">$110.00</text>
+<line x1="46" x2="344" y1="292" y2="292" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="306" font-size="14" font-weight="400" fill="#111" text-anchor="start">June</text>
+<rect x="124" y="298" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="298" width="49.5" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="306" font-size="14" font-weight="400" fill="#111" text-anchor="end">$90.00</text>
+<line x1="46" x2="344" y1="316" y2="316" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="330" font-size="14" font-weight="400" fill="#111" text-anchor="start">May</text>
+<rect x="124" y="322" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="322" width="71.5" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="330" font-size="14" font-weight="400" fill="#111" text-anchor="end">$130.00</text>
+<line x1="46" x2="344" y1="340" y2="340" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="354" font-size="14" font-weight="400" fill="#111" text-anchor="start">April</text>
+<rect x="124" y="346" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="346" width="33.0" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="354" font-size="14" font-weight="400" fill="#111" text-anchor="end">$60.00</text>
+<line x1="46" x2="344" y1="364" y2="364" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="378" font-size="14" font-weight="400" fill="#111" text-anchor="start">March</text>
+<rect x="124" y="370" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="370" width="4.0" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="378" font-size="14" font-weight="400" fill="#999" text-anchor="end">—</text>
+<line x1="46" x2="344" y1="388" y2="388" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="402" font-size="14" font-weight="400" fill="#111" text-anchor="start">February</text>
+<rect x="124" y="394" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="394" width="77.0" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="402" font-size="14" font-weight="400" fill="#111" text-anchor="end">$140.00</text>
+<line x1="46" x2="344" y1="412" y2="412" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
+<text x="32" y="426" font-size="14" font-weight="400" fill="#111" text-anchor="start">January</text>
+<rect x="124" y="418" width="110" height="6" rx="3" fill="#eeeeee"/><rect x="124" y="418" width="110.0" height="6" rx="3" fill="#d95d6a"/>
+<text x="358" y="426" font-size="14" font-weight="400" fill="#111" text-anchor="end">$200.00</text>
+</svg>

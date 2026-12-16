@@ -34,11 +34,35 @@ MIT. Use, copy, and adapt freely.
 
 ## What the cards look like
 
+All previews use sample numbers. No hub icon or links in public
+examples — an optional hub link can sit top-right in private use.
+
+**Tag card** — ask for any tag, get year totals + 12 monthly amounts.
+Example: `cards/tag-card-example.html`
+
+![Tag card preview](previews/tag-card.svg)
+
+**Tags this month** — every spending tag this month, largest first.
+Example: `cards/tags-this-month-card-example.html`
+
+![Tags this month card preview](previews/tags-this-month-card.svg)
+
+**Spending categories** — all categories, reconciling to total spent.
+Example: `cards/spending-categories-card-example.html`
+
+![Spending categories card preview](previews/spending-categories-card.svg)
+
+**Phone sharing** — shared phone-plan bill, who paid / who owes.
+Example: `cards/phone-sharing-card-example.html`,
+design: `cards/phone-sharing-card-design.md`
+
+![Phone sharing card preview](previews/phone-sharing-card.svg)
+
+### Earlier previews
+
 ![Food card preview](previews/food-card.svg)
 
 ![Mail card preview](previews/mail-card.svg)
-
-![Finances card preview](previews/finances-card.svg)
 
 ## Current card skills (updated 2026-12-16)
 
@@ -50,15 +74,18 @@ MIT. Use, copy, and adapt freely.
   all-time totals plus a 12-month amounts table.
 - `cards/spending-categories-card-example.html` — all spending
   categories, reconciling exactly to total spent (sample data).
-- `cards/phone-sharing-card-design.md` — shared phone-plan bill:
+- `cards/tags-this-month-card-example.html` — tags this month
+  discovery card (sample data).
+- `cards/phone-sharing-card-example.html` +
+  `cards/phone-sharing-card-design.md` — shared phone-plan bill:
   who paid, who owes, per-line split.
 
-Notion stays the hub/catalog for day-to-day use; this repo is the
+A private hub/catalog can stay the day-to-day home; this repo is the
 versioned source for card designs and skills. A family member's Muse
 should copy the design from here and generate cards from its own
 finance data — copy design, not data. All amounts in examples are
 sample numbers.
 
 Update flow: when a card or skill changes, commit the scrubbed design
-here and update the Notion catalog row at the same time. Never commit
+here and update the catalog row at the same time. Never commit
 tokens, passwords, account numbers, addresses, or real finance data.
