@@ -35,17 +35,6 @@ still needs its own finance connector (e.g. Firefly) for real numbers.
 Theme: fragments use `--hatch-widget-*` shell variables with
 light/dark fallbacks, so they render in chat and standalone.
 
-## Install the skill
-
-Copy `skills/html_cards/` into your Muse custom skills directory:
-
-```text
-~/workspace/custom-skills/html_cards/SKILL.md
-~/workspace/custom-skills/html_cards/skill.yaml
-```
-
-The skill carries the exact layout rules (padding, column widths,
-divider style, bar rules, totals logic) behind the examples.
 
 ## What the cards look like
 
