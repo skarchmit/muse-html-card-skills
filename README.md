@@ -58,6 +58,15 @@ hub link can sit top-right in private use.
 ![Phone sharing card preview](previews/phone-sharing-card.svg)
 
 
+## Live cards, fake data
+
+Every example in `cards/` is a **live card with fake data**: the exact
+current live design and proportions, with only the data replaced by
+sample numbers. Scrubbing data must never rebuild, shrink, or
+genericize the layout. Whenever a live card design changes, update
+its repo example and preview in the same change, copying the design
+exactly.
+
 ## Updating
 
 A private hub/catalog can stay the day-to-day home; this repo is the

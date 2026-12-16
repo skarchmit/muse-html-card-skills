@@ -1,35 +1,37 @@
 <!-- Phone sharing card example (sample data).
   HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
-  Keep the CSS exactly as-is. Replace only the SAMPLE DATA values marked below
-  with live totals you pulled yourself (e.g. from Firefly); This code renders the card; it does not fetch data.
-  Theme: uses --hatch-widget-* shell variables, with light/dark fallbacks so
-  it also renders standalone. No external files, fonts, or scripts. -->
+  Keep the CSS exactly as-is — proportions match the original card: large
+  title, huge overview amounts, tall rows, centered status-pill column.
+  Replace only the SAMPLE DATA values marked below with live totals you
+  pulled yourself (e.g. from Firefly). This code renders; it does not fetch.
+  Theme: --hatch-widget-* shell variables with light/dark fallbacks.
+  No external files, fonts, or scripts. -->
 <style>
-.phonecard{--bg:#ffffff;--fg:#111111;--mut:#6f6f76;--line:rgba(140,140,150,.55);--track:#eeeeee;--panel:#fafafa;
+.phonecard{--bg:#f2f2f4;--fg:#111111;--mut:#6f6f76;--line:rgba(140,140,150,.55);--duebg:#ffffff;
 box-sizing:border-box;background:var(--hatch-widget-surface,var(--bg));color:var(--hatch-widget-text,var(--fg));
-border-radius:0;padding:14px 16px;max-width:520px;margin:0 auto;overflow:hidden;
+border-radius:0;padding:22px 24px;max-width:520px;margin:0 auto;overflow:hidden;
 font-family:-apple-system,Inter,system-ui,sans-serif}
-@media(prefers-color-scheme:dark){.phonecard{--bg:#1c1c1e;--fg:#f5f5f7;--mut:#a1a1aa;--track:#3a3a3c;--panel:#2c2c2e}}
+@media(prefers-color-scheme:dark){.phonecard{--bg:#1c1c1e;--fg:#f5f5f7;--mut:#a1a1aa;--duebg:#2c2c2e}}
 .phonecard *{box-sizing:border-box;margin:0}
-.phonecard h1{font-size:22px;line-height:1.15}
-.phonecard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:13px;margin:2px 0 12px}
-.phonecard .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.phonecard .row,.phonecard .pill{animation:none!important}}
 .phonecard .head{display:flex;justify-content:space-between;align-items:flex-start;animation:phonecardup .5s ease both}
-.phonecard .brand{display:flex;gap:10px;align-items:flex-start}
-.phonecard .mark{color:#e20074;font-size:26px;font-weight:800;line-height:1}
-.phonecard .due{background:#fde7f3;color:#b0005c;font-weight:700;font-size:12px;padding:5px 12px;border-radius:13px;white-space:nowrap}
-.phonecard .panel{border:1.5px solid var(--line);border-radius:18px;background:var(--hatch-widget-surface-muted,var(--panel));padding:12px 16px;margin-top:12px;animation:phonecardup .5s ease both}
-.phonecard .panel h2{font-size:11px;letter-spacing:.08em;color:var(--hatch-widget-muted,var(--mut));margin-bottom:10px}
-.phonecard .overview{display:grid;grid-template-columns:1fr 1fr;text-align:center}
-.phonecard .val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
-.phonecard .lab{font-size:12px;color:var(--hatch-widget-muted,var(--mut));margin-top:2px}
-.phonecard .row{display:grid;grid-template-columns:1fr 64px 90px;gap:10px;padding:7px 0;align-items:center;position:relative;animation:phonecardslide .45s ease both}
+.phonecard .brand{display:flex;gap:14px;align-items:flex-start}
+.phonecard .mark{color:#e20074;font-size:42px;font-weight:800;line-height:1}
+.phonecard h1{font-size:34px;line-height:1.1;font-weight:800}
+.phonecard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:17px;margin-top:3px}
+.phonecard .due{background:var(--duebg);color:var(--hatch-widget-text,var(--fg));font-weight:700;font-size:15px;padding:8px 14px;border-radius:18px;white-space:nowrap;margin-top:6px}
+.phonecard section{margin-top:28px;animation:phonecardup .5s ease both}
+.phonecard h2{font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--hatch-widget-muted,var(--mut));margin-bottom:14px}
+.phonecard .overview{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.phonecard .val{font-size:40px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.phonecard .lab{font-size:17px;color:var(--hatch-widget-muted,var(--mut));margin-top:5px}
+.phonecard .row{display:grid;grid-template-columns:1fr 92px 110px;gap:12px;padding:18px 0;align-items:center;position:relative;animation:phonecardslide .45s ease both}
 .phonecard .row+.row::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid var(--line)}
-.phonecard .name{font-size:14px}
-.phonecard .pill{font-weight:700;font-size:11px;text-align:center;padding:4px 0;border-radius:11px;animation:phonecardpop .4s ease both}
-.phonecard .paid{background:#e2f4e5;color:#1e7a34}
-.phonecard .owes{background:#fdf0d5;color:#8a5a00;animation:phonecardpop .4s ease both,phonecardpulse 1.6s ease-in-out .5s infinite}
+.phonecard .name{font-size:21px;font-weight:600}
+.phonecard .pill{font-weight:800;font-size:15px;letter-spacing:.04em;text-align:center;padding:7px 0;border-radius:16px;animation:phonecardpop .4s ease both}
+.phonecard .paid{background:#d3ecd9;color:#159947}
+.phonecard .owes{background:#fbeecd;color:#9a6200;animation:phonecardpop .4s ease both,phonecardpulse 1.6s ease-in-out .5s infinite}
+.phonecard .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:23px;font-weight:700;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.phonecard .head,.phonecard section,.phonecard .row,.phonecard .pill{animation:none!important}}
 @keyframes phonecardup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes phonecardslide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 @keyframes phonecardpop{from{transform:scale(.7)}to{transform:scale(1)}}
@@ -37,13 +39,12 @@ font-family:-apple-system,Inter,system-ui,sans-serif}
 </style>
 <div class="phonecard">
 <!-- SAMPLE DATA: gross $180, 6 lines, $30/line. Due pill only when due date verified from bill; omit if unknown. -->
-<div class="head"><div class="brand"><div class="mark">T</div><div><h1 style="font-size:20px">T-Mobile</h1><div class="sub" style="margin:2px 0 0">December</div></div></div><div class="due">📅 Due Jan 3</div></div>
-<div class="panel"><h2>BILL OVERVIEW</h2><div class="overview"><div><div class="val">$180.00</div><div class="lab">Total Bill</div></div><div><div class="val">$30.00</div><div class="lab">Per Line</div></div></div></div>
-<div class="panel"><h2>LINES &amp; PAYMENTS</h2>
+<div class="head"><div class="brand"><div class="mark">T</div><div><h1>T-Mobile</h1><div class="sub">December</div></div></div><div class="due">📅 Due Jan 3</div></div>
+<section><h2>BILL OVERVIEW</h2><div class="overview"><div><div class="val">$180.00</div><div class="lab">Total Bill</div></div><div><div class="val">$30.00</div><div class="lab">Per Line</div></div></div></section>
+<section><h2>LINES &amp; PAYMENTS</h2>
 <div class="row" style="animation-delay:0ms"><div class="name">Alex + Sam</div><div class="pill paid">PAID</div><div class="amt">$60.00</div></div>
 <div class="row" style="animation-delay:80ms"><div class="name">Dad + Mom</div><div class="pill paid">PAID</div><div class="amt">$60.00</div></div>
 <div class="row" style="animation-delay:160ms"><div class="name">Grandma</div><div class="pill paid">PAID</div><div class="amt">$30.00</div></div>
 <div class="row" style="animation-delay:240ms"><div class="name">Jordan</div><div class="pill owes">OWES</div><div class="amt">$30.00</div></div>
-</div>
-
+</section>
 </div>

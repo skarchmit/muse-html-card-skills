@@ -1,31 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="392" viewBox="0 0 390 392" font-family="-apple-system,Inter,system-ui,sans-serif">
-<rect width="390" height="392" fill="#f6f6f8"/>
-<rect x="16" y="16" width="358" height="360" fill="#ffffff"/>
-<text x="32" y="60" font-size="26" font-weight="800" fill="#e20074" text-anchor="start">T</text>
-<text x="62" y="56" font-size="20" font-weight="700" fill="#111" text-anchor="start">T-Mobile</text>
-<text x="62" y="74" font-size="13" font-weight="400" fill="#777" text-anchor="start">December</text>
-<rect x="262" y="38" width="96" height="26" rx="13" fill="#fde7f3"/><text x="310" y="55" font-size="12" font-weight="700" fill="#b0005c" text-anchor="middle">📅 Due Jan 3</text>
-<rect x="32" y="90" width="326" height="86" rx="18" fill="#fafafa" stroke="rgba(140,140,150,.55)" stroke-width="1.5"/>
-<text x="48" y="112" font-size="11" font-weight="700" fill="#777" text-anchor="start" letter-spacing="1">BILL OVERVIEW</text>
-<text x="113.5" y="142" font-size="22" font-weight="700" fill="#111" text-anchor="middle">$180.00</text>
-<text x="113.5" y="162" font-size="12" font-weight="400" fill="#777" text-anchor="middle">Total Bill</text>
-<text x="276.5" y="142" font-size="22" font-weight="700" fill="#111" text-anchor="middle">$30.00</text>
-<text x="276.5" y="162" font-size="12" font-weight="400" fill="#777" text-anchor="middle">Per Line</text>
-<rect x="32" y="190" width="326" height="170" rx="18" fill="#fafafa" stroke="rgba(140,140,150,.55)" stroke-width="1.5"/>
-<text x="48" y="214" font-size="11" font-weight="700" fill="#777" text-anchor="start" letter-spacing="1">LINES &amp; PAYMENTS</text>
-<text x="48" y="244" font-size="14" font-weight="400" fill="#111" text-anchor="start">Alex + Sam</text>
-<rect x="208" y="228" width="56" height="22" rx="11" fill="#e2f4e5"/><text x="236" y="244" font-size="11" font-weight="700" fill="#1e7a34" text-anchor="middle">PAID</text>
-<text x="342" y="244" font-size="14" font-weight="400" fill="#111" text-anchor="end">$60.00</text>
-<line x1="46" x2="344" y1="256" y2="256" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
-<text x="48" y="276" font-size="14" font-weight="400" fill="#111" text-anchor="start">Dad + Mom</text>
-<rect x="208" y="260" width="56" height="22" rx="11" fill="#e2f4e5"/><text x="236" y="276" font-size="11" font-weight="700" fill="#1e7a34" text-anchor="middle">PAID</text>
-<text x="342" y="276" font-size="14" font-weight="400" fill="#111" text-anchor="end">$60.00</text>
-<line x1="46" x2="344" y1="288" y2="288" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
-<text x="48" y="308" font-size="14" font-weight="400" fill="#111" text-anchor="start">Grandma</text>
-<rect x="208" y="292" width="56" height="22" rx="11" fill="#e2f4e5"/><text x="236" y="308" font-size="11" font-weight="700" fill="#1e7a34" text-anchor="middle">PAID</text>
-<text x="342" y="308" font-size="14" font-weight="400" fill="#111" text-anchor="end">$30.00</text>
-<line x1="46" x2="344" y1="320" y2="320" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
-<text x="48" y="340" font-size="14" font-weight="400" fill="#111" text-anchor="start">Jordan</text>
-<rect x="208" y="324" width="56" height="22" rx="11" fill="#fdf0d5"/><text x="236" y="340" font-size="11" font-weight="700" fill="#8a5a00" text-anchor="middle">OWES</text>
-<text x="342" y="340" font-size="14" font-weight="400" fill="#111" text-anchor="end">$30.00</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="520" viewBox="0 0 390 520" font-family="-apple-system,Inter,system-ui,sans-serif">
+<rect width="390" height="520" fill="#f2f2f4"/>
+<text x="24" y="60" font-size="42" font-weight="800" fill="#e20074">T</text>
+<text x="80" y="58" font-size="34" font-weight="800" fill="#111">T-Mobile</text>
+<text x="80" y="84" font-size="17" fill="#6f6f76">December</text>
+<rect x="248" y="28" width="118" height="36" rx="18" fill="#ffffff"/><text x="307" y="52" font-size="15" font-weight="700" fill="#111" text-anchor="middle">📅 Due Jan 3</text>
+<text x="24" y="130" font-size="15" font-weight="700" letter-spacing="2" fill="#6f6f76">BILL OVERVIEW</text>
+<text x="24" y="180" font-size="40" font-weight="800" fill="#111">$180.00</text>
+<text x="24" y="206" font-size="17" fill="#6f6f76">Total Bill</text>
+<text x="212" y="180" font-size="40" font-weight="800" fill="#111">$30.00</text>
+<text x="212" y="206" font-size="17" fill="#6f6f76">Per Line</text>
+<text x="24" y="254" font-size="15" font-weight="700" letter-spacing="2" fill="#6f6f76">LINES &amp; PAYMENTS</text>
+<text x="24" y="300" font-size="21" font-weight="600" fill="#111">Alex + Sam</text>
+<rect x="186" y="274" width="88" height="34" rx="16" fill="#d3ecd9"/><text x="230" y="297" font-size="15" font-weight="800" fill="#159947" text-anchor="middle">PAID</text>
+<text x="366" y="301" font-size="23" font-weight="700" fill="#111" text-anchor="end">$60.00</text>
+<line x1="38" x2="352" y1="326" y2="326" stroke="rgba(140,140,150,0.55)"/>
+<text x="24" y="364" font-size="21" font-weight="600" fill="#111">Dad + Mom</text>
+<rect x="186" y="338" width="88" height="34" rx="16" fill="#d3ecd9"/><text x="230" y="361" font-size="15" font-weight="800" fill="#159947" text-anchor="middle">PAID</text>
+<text x="366" y="365" font-size="23" font-weight="700" fill="#111" text-anchor="end">$60.00</text>
+<line x1="38" x2="352" y1="390" y2="390" stroke="rgba(140,140,150,0.55)"/>
+<text x="24" y="428" font-size="21" font-weight="600" fill="#111">Grandma</text>
+<rect x="186" y="402" width="88" height="34" rx="16" fill="#d3ecd9"/><text x="230" y="425" font-size="15" font-weight="800" fill="#159947" text-anchor="middle">PAID</text>
+<text x="366" y="429" font-size="23" font-weight="700" fill="#111" text-anchor="end">$30.00</text>
+<line x1="38" x2="352" y1="454" y2="454" stroke="rgba(140,140,150,0.55)"/>
+<text x="24" y="492" font-size="21" font-weight="600" fill="#111">Jordan</text>
+<rect x="186" y="466" width="88" height="34" rx="16" fill="#fbeecd"/><text x="230" y="489" font-size="15" font-weight="800" fill="#9a6200" text-anchor="middle">OWES</text>
+<text x="366" y="493" font-size="23" font-weight="700" fill="#111" text-anchor="end">$30.00</text>
 </svg>

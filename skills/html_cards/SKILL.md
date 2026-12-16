@@ -106,3 +106,13 @@ Discovery card so household members know tag cards exist. Monthly after Spending
 - No grand total: one item can carry two tags (christmas + ornaments), so a total would double-count.
 - One tiny muted line at the bottom: "Ask for any tag". That is the discovery point; no other footer text.
 - Verify tag totals from the month's withdrawals; note any tag cut at the 12-row cap in a separate message.
+
+## Live cards, fake data (repo examples, 2026-12-16)
+
+Repo examples (skarchmit/muse-html-card-skills) are live cards with fake
+data: exact current live design/proportions, only data replaced with
+sample numbers. Never rebuild, shrink, or genericize a layout when
+scrubbing it for the repo. Whenever a live card design changes, update
+the repo example + preview in the same change, copying the design
+exactly (private hub links/icons omitted in public examples is the
+only allowed difference).
