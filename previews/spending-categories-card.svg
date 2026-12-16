@@ -1,44 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="462" viewBox="0 0 390 462" font-family="-apple-system,Inter,system-ui,sans-serif">
-<rect width="390" height="462" fill="#f6f6f8"/>
-<rect x="16" y="16" width="358" height="430" fill="#ffffff"/>
-<text x="32" y="56" font-size="20" font-weight="700" fill="#111" text-anchor="start">Spending categories</text>
-<text x="32" y="76" font-size="13" font-weight="400" fill="#777" text-anchor="start">Dec 1–15 (sample)</text>
-<text x="32" y="104" font-size="14" font-weight="400" fill="#111" text-anchor="start">Housing</text>
-<text x="358" y="104" font-size="14" font-weight="400" fill="#111" text-anchor="end">$3,000.00</text>
-<rect x="32" y="110" width="326" height="6" rx="3" fill="#eeeeee"/><rect x="32" y="110" width="326.0" height="6" rx="3" fill="#e05252"/>
-<line x1="32" x2="358" y1="122" y2="122" stroke="rgba(140,140,150,0.35)" stroke-width="1"/>
-<text x="32" y="140" font-size="14" font-weight="400" fill="#111" text-anchor="start">Other</text>
-<text x="358" y="140" font-size="14" font-weight="400" fill="#111" text-anchor="end">$800.00</text>
-<rect x="32" y="146" width="326" height="6" rx="3" fill="#eeeeee"/><rect x="32" y="146" width="86.9" height="6" rx="3" fill="#8a8f98"/>
-<line x1="32" x2="358" y1="158" y2="158" stroke="rgba(140,140,150,0.35)" stroke-width="1"/>
-<text x="32" y="176" font-size="14" font-weight="400" fill="#111" text-anchor="start">Groceries</text>
-<text x="358" y="176" font-size="14" font-weight="400" fill="#111" text-anchor="end">$600.00</text>
-<rect x="32" y="182" width="326" height="6" rx="3" fill="#eeeeee"/><rect x="32" y="182" width="65.2" height="6" rx="3" fill="#3da35d"/>
-<line x1="32" x2="358" y1="194" y2="194" stroke="rgba(140,140,150,0.35)" stroke-width="1"/>
-<text x="32" y="212" font-size="14" font-weight="400" fill="#111" text-anchor="start">Giving</text>
-<text x="358" y="212" font-size="14" font-weight="400" fill="#111" text-anchor="end">$300.00</text>
-<rect x="32" y="218" width="326" height="6" rx="3" fill="#eeeeee"/><rect x="32" y="218" width="32.6" height="6" rx="3" fill="#7c5cbf"/>
-<line x1="32" x2="358" y1="230" y2="230" stroke="rgba(140,140,150,0.35)" stroke-width="1"/>
-<text x="32" y="248" font-size="14" font-weight="400" fill="#111" text-anchor="start">Utilities</text>
-<text x="358" y="248" font-size="14" font-weight="400" fill="#111" text-anchor="end">$200.00</text>
-<rect x="32" y="254" width="326" height="6" rx="3" fill="#eeeeee"/><rect x="32" y="254" width="21.7" height="6" rx="3" fill="#3b6ea5"/>
-<line x1="32" x2="358" y1="266" y2="266" stroke="rgba(140,140,150,0.35)" stroke-width="1"/>
-<text x="32" y="284" font-size="14" font-weight="400" fill="#111" text-anchor="start">Phone</text>
-<text x="358" y="284" font-size="14" font-weight="400" fill="#111" text-anchor="end">$120.00</text>
-<rect x="32" y="290" width="326" height="6" rx="3" fill="#eeeeee"/><rect x="32" y="290" width="13.0" height="6" rx="3" fill="#e20074"/>
-<line x1="32" x2="358" y1="302" y2="302" stroke="rgba(140,140,150,0.35)" stroke-width="1"/>
-<text x="32" y="320" font-size="14" font-weight="400" fill="#111" text-anchor="start">Gasoline</text>
-<text x="358" y="320" font-size="14" font-weight="400" fill="#111" text-anchor="end">$100.00</text>
-<rect x="32" y="326" width="326" height="6" rx="3" fill="#eeeeee"/><rect x="32" y="326" width="10.9" height="6" rx="3" fill="#e08a2e"/>
-<line x1="32" x2="358" y1="338" y2="338" stroke="rgba(140,140,150,0.35)" stroke-width="1"/>
-<text x="32" y="356" font-size="14" font-weight="400" fill="#111" text-anchor="start">Home</text>
-<text x="358" y="356" font-size="14" font-weight="400" fill="#111" text-anchor="end">$80.00</text>
-<rect x="32" y="362" width="326" height="6" rx="3" fill="#eeeeee"/><rect x="32" y="362" width="8.7" height="6" rx="3" fill="#2e9e9e"/>
-<line x1="32" x2="358" y1="374" y2="374" stroke="rgba(140,140,150,0.35)" stroke-width="1"/>
-<text x="32" y="392" font-size="14" font-weight="400" fill="#111" text-anchor="start">Entertainment</text>
-<text x="358" y="392" font-size="14" font-weight="400" fill="#111" text-anchor="end">$50.00</text>
-<rect x="32" y="398" width="326" height="6" rx="3" fill="#eeeeee"/><rect x="32" y="398" width="5.4" height="6" rx="3" fill="#c94f7c"/>
-<line x1="32" x2="358" y1="414" y2="414" stroke="rgba(140,140,150,0.55)" stroke-width="2"/>
-<text x="32" y="434" font-size="14" font-weight="700" fill="#111" text-anchor="start">Total spent</text>
-<text x="358" y="434" font-size="14" font-weight="700" fill="#111" text-anchor="end">$5,250.00</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="432" viewBox="0 0 520 432" font-family="-apple-system,Inter,system-ui,sans-serif">
+<rect width="520" height="100%" fill="#ffffff"/>
+<text x="32" y="52" font-size="30" font-weight="700" fill="#111">Spending categories</text>
+<text x="32" y="80" font-size="17" fill="#6f6f76">Dec 1–15 (sample)</text>
+<text x="32" y="118" font-size="18" fill="#111">Housing</text>
+<rect x="205" y="107" width="150" height="8" rx="4" fill="#eeeeee"/><rect x="205" y="107" width="150.0" height="8" rx="4" fill="#3b6ea5"/>
+<text x="488" y="118" font-size="18" text-anchor="end" fill="#111">$3,000.00</text>
+<line x1="46" y1="131" x2="474" y2="131" stroke="rgba(140,140,150,.55)"/>
+<text x="32" y="152" font-size="18" fill="#111">Other</text>
+<rect x="205" y="141" width="150" height="8" rx="4" fill="#eeeeee"/><rect x="205" y="141" width="40.0" height="8" rx="4" fill="#3b6ea5"/>
+<text x="488" y="152" font-size="18" text-anchor="end" fill="#111">$800.00</text>
+<line x1="46" y1="165" x2="474" y2="165" stroke="rgba(140,140,150,.55)"/>
+<text x="32" y="186" font-size="18" fill="#111">Groceries</text>
+<rect x="205" y="175" width="150" height="8" rx="4" fill="#eeeeee"/><rect x="205" y="175" width="30.0" height="8" rx="4" fill="#3b6ea5"/>
+<text x="488" y="186" font-size="18" text-anchor="end" fill="#111">$600.00</text>
+<line x1="46" y1="199" x2="474" y2="199" stroke="rgba(140,140,150,.55)"/>
+<text x="32" y="220" font-size="18" fill="#111">Giving</text>
+<rect x="205" y="209" width="150" height="8" rx="4" fill="#eeeeee"/><rect x="205" y="209" width="15.0" height="8" rx="4" fill="#3b6ea5"/>
+<text x="488" y="220" font-size="18" text-anchor="end" fill="#111">$300.00</text>
+<line x1="46" y1="233" x2="474" y2="233" stroke="rgba(140,140,150,.55)"/>
+<text x="32" y="254" font-size="18" fill="#111">Utilities</text>
+<rect x="205" y="243" width="150" height="8" rx="4" fill="#eeeeee"/><rect x="205" y="243" width="10.0" height="8" rx="4" fill="#3b6ea5"/>
+<text x="488" y="254" font-size="18" text-anchor="end" fill="#111">$200.00</text>
+<line x1="46" y1="267" x2="474" y2="267" stroke="rgba(140,140,150,.55)"/>
+<text x="32" y="288" font-size="18" fill="#111">Phone</text>
+<rect x="205" y="277" width="150" height="8" rx="4" fill="#eeeeee"/><rect x="205" y="277" width="6.0" height="8" rx="4" fill="#3b6ea5"/>
+<text x="488" y="288" font-size="18" text-anchor="end" fill="#111">$120.00</text>
+<line x1="46" y1="301" x2="474" y2="301" stroke="rgba(140,140,150,.55)"/>
+<text x="32" y="322" font-size="18" fill="#111">Home</text>
+<rect x="205" y="311" width="150" height="8" rx="4" fill="#eeeeee"/><rect x="205" y="311" width="4.0" height="8" rx="4" fill="#3b6ea5"/>
+<text x="488" y="322" font-size="18" text-anchor="end" fill="#111">$80.00</text>
+<line x1="46" y1="335" x2="474" y2="335" stroke="rgba(140,140,150,.55)"/>
+<text x="32" y="356" font-size="18" fill="#111">Entertainment</text>
+<rect x="205" y="345" width="150" height="8" rx="4" fill="#eeeeee"/><rect x="205" y="345" width="3.0" height="8" rx="4" fill="#3b6ea5"/>
+<text x="488" y="356" font-size="18" text-anchor="end" fill="#111">$60.00</text>
+<line x1="32" y1="384" x2="488" y2="384" stroke="rgba(140,140,150,.55)"/>
+<text x="32" y="412" font-size="18" font-weight="700" fill="#111">Total spent</text><text x="488" y="412" font-size="18" font-weight="700" text-anchor="end" fill="#111">$5,160.00</text></svg>

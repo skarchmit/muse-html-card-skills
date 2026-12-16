@@ -1,41 +1,38 @@
 <!-- Spending categories card example (sample data).
   HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
-  Keep the CSS exactly as-is. Replace only the SAMPLE DATA values marked below
-  with live totals you pulled yourself (e.g. from Firefly); recompute each bar
-  width as amount/max*100. This code renders the card; it does not fetch data.
-  Theme: uses --hatch-widget-* shell variables, with light/dark fallbacks so
-  it also renders standalone. No external files, fonts, or scripts. -->
+  Keep the CSS exactly as-is. Replace only the SAMPLE DATA values with live
+  totals you pulled yourself (e.g. from Firefly); recompute each bar width as
+  amount/max*100. Rows: label | single blue inline bar | aligned amount
+  (Tags layout). ALL categories, largest first; Total spent must exactly
+  equal the period's spent total. Subtitle is the date range only.
+  Theme: --hatch-widget-* shell variables with light/dark fallbacks.
+  No external files, fonts, or scripts. -->
 <style>
-.spendcard{--bg:#ffffff;--fg:#111111;--mut:#6f6f76;--line:rgba(140,140,150,.55);--track:#eeeeee;--panel:#fafafa;
-box-sizing:border-box;background:var(--hatch-widget-surface,var(--bg));color:var(--hatch-widget-text,var(--fg));
-border-radius:0;padding:14px 16px;max-width:520px;margin:0 auto;overflow:hidden;
-font-family:-apple-system,Inter,system-ui,sans-serif}
-@media(prefers-color-scheme:dark){.spendcard{--bg:#1c1c1e;--fg:#f5f5f7;--mut:#a1a1aa;--track:#3a3a3c;--panel:#2c2c2e}}
+.spendcard{--mut:#6f6f76;--line:rgba(140,140,150,.55);--track:#eeeeee;box-sizing:border-box;background:var(--hatch-widget-surface,#fff);color:var(--hatch-widget-text,#111);border-radius:0;padding:14px 16px;max-width:520px;margin:0 auto;overflow:hidden;font-family:-apple-system,Inter,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){.spendcard{--mut:#a1a1aa;--track:#3a3a3c}}
 .spendcard *{box-sizing:border-box;margin:0}
 .spendcard h1{font-size:22px;line-height:1.15}
-.spendcard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:13px;margin:2px 0 12px}
-.spendcard .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
-.spendcard .bar{height:6px;border-radius:3px;background:var(--hatch-widget-surface-muted,var(--track));overflow:hidden}
-.spendcard .fill{height:100%;border-radius:3px;animation:spendcardgrow .8s ease both;transform-origin:left}
-@keyframes spendcardgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.spendcard .fill,.spendcard .row,.spendcard .pill{animation:none!important}}
-.spendcard .row{display:grid;grid-template-columns:1fr 110px;gap:10px;padding:7px 0;align-items:center;position:relative}
+.spendcard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:13px;margin:2px 0 10px}
+.spendcard .row{display:grid;grid-template-columns:118px 1fr 110px;gap:10px;padding:5px 0;align-items:center;position:relative}
 .spendcard .row+.row::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid var(--line)}
-.spendcard .name{font-size:14px;margin-bottom:4px}
-.spendcard .total{display:grid;grid-template-columns:1fr 110px;padding-top:10px;margin-top:4px;border-top:2px solid var(--line);font-weight:700;font-size:14px}
+.spendcard .name{font-size:14px;white-space:nowrap}
+.spendcard .bar{height:6px;border-radius:3px;background:var(--hatch-widget-surface-muted,var(--track));overflow:hidden}
+.spendcard .fill{height:100%;border-radius:3px;background:#3b6ea5;animation:spendgrow .8s ease both;transform-origin:left}
+@keyframes spendgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.spendcard .fill{animation:none!important}}
+.spendcard .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.spendcard .total{display:grid;grid-template-columns:118px 1fr 110px;gap:10px;padding:8px 0 0;margin-top:4px;border-top:1px solid var(--line);font-weight:700}
 </style>
 <div class="spendcard">
-<!-- SAMPLE DATA: ALL categories largest first; rows must sum exactly to Total spent (= Spent). Subtitle = date range only. -->
-<h1 style="font-size:20px">Spending categories</h1><div class="sub">Dec 1–15 (sample)</div>
-<div class="row"><div><div class="name">Housing</div><div class="bar"><div class="fill" style="width:100%;background:#e05252"></div></div></div><div class="amt">$3,000.00</div></div>
-<div class="row"><div><div class="name">Other</div><div class="bar"><div class="fill" style="width:26.6667%;background:#8a8f98"></div></div></div><div class="amt">$800.00</div></div>
-<div class="row"><div><div class="name">Groceries</div><div class="bar"><div class="fill" style="width:20%;background:#3da35d"></div></div></div><div class="amt">$600.00</div></div>
-<div class="row"><div><div class="name">Giving</div><div class="bar"><div class="fill" style="width:10%;background:#7c5cbf"></div></div></div><div class="amt">$300.00</div></div>
-<div class="row"><div><div class="name">Utilities</div><div class="bar"><div class="fill" style="width:6.66667%;background:#3b6ea5"></div></div></div><div class="amt">$200.00</div></div>
-<div class="row"><div><div class="name">Phone</div><div class="bar"><div class="fill" style="width:4%;background:#e20074"></div></div></div><div class="amt">$120.00</div></div>
-<div class="row"><div><div class="name">Gasoline</div><div class="bar"><div class="fill" style="width:3.33333%;background:#e08a2e"></div></div></div><div class="amt">$100.00</div></div>
-<div class="row"><div><div class="name">Home</div><div class="bar"><div class="fill" style="width:2.66667%;background:#2e9e9e"></div></div></div><div class="amt">$80.00</div></div>
-<div class="row"><div><div class="name">Entertainment</div><div class="bar"><div class="fill" style="width:1.66667%;background:#c94f7c"></div></div></div><div class="amt">$50.00</div></div>
-<div class="total"><div>Total spent</div><div class="amt">$5,250.00</div></div>
-
+<h1>Spending categories</h1><div class="sub">Dec 1–15 (sample)</div>
+<!-- SAMPLE DATA -->
+<div class="row"><div class="name">Housing</div><div class="bar"><div class="fill" style="width:100.00%"></div></div><div class="amt">$3,000.00</div></div>
+<div class="row"><div class="name">Other</div><div class="bar"><div class="fill" style="width:26.67%"></div></div><div class="amt">$800.00</div></div>
+<div class="row"><div class="name">Groceries</div><div class="bar"><div class="fill" style="width:20.00%"></div></div><div class="amt">$600.00</div></div>
+<div class="row"><div class="name">Giving</div><div class="bar"><div class="fill" style="width:10.00%"></div></div><div class="amt">$300.00</div></div>
+<div class="row"><div class="name">Utilities</div><div class="bar"><div class="fill" style="width:6.67%"></div></div><div class="amt">$200.00</div></div>
+<div class="row"><div class="name">Phone</div><div class="bar"><div class="fill" style="width:4.00%"></div></div><div class="amt">$120.00</div></div>
+<div class="row"><div class="name">Home</div><div class="bar"><div class="fill" style="width:2.67%"></div></div><div class="amt">$80.00</div></div>
+<div class="row"><div class="name">Entertainment</div><div class="bar"><div class="fill" style="width:2.00%"></div></div><div class="amt">$60.00</div></div>
+<div class="total"><div>Total spent</div><div></div><div class="amt">$5,160.00</div></div>
 </div>

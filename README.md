@@ -68,11 +68,6 @@ hub link can sit top-right in private use.
 
 ![Phone sharing card preview](previews/phone-sharing-card.svg)
 
-### Earlier previews
-
-![Food card preview](previews/food-card.svg)
-
-![Mail card preview](previews/mail-card.svg)
 
 ## Updating
 
