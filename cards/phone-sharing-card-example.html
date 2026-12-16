@@ -1,8 +1,7 @@
 <!-- Phone sharing card example (sample data).
   HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
   Keep the CSS exactly as-is. Replace only the SAMPLE DATA values marked below
-  with live totals you pulled yourself (e.g. from Firefly); recompute each bar
-  width as amount/max*100. This code renders the card; it does not fetch data.
+  with live totals you pulled yourself (e.g. from Firefly); This code renders the card; it does not fetch data.
   Theme: uses --hatch-widget-* shell variables, with light/dark fallbacks so
   it also renders standalone. No external files, fonts, or scripts. -->
 <style>
@@ -15,10 +14,7 @@ font-family:-apple-system,Inter,system-ui,sans-serif}
 .phonecard h1{font-size:22px;line-height:1.15}
 .phonecard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:13px;margin:2px 0 12px}
 .phonecard .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
-.phonecard .bar{height:6px;border-radius:3px;background:var(--hatch-widget-surface-muted,var(--track));overflow:hidden}
-.phonecard .fill{height:100%;border-radius:3px;animation:phonecardgrow .8s ease both;transform-origin:left}
-@keyframes phonecardgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.phonecard .fill,.phonecard .row,.phonecard .pill{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.phonecard .row,.phonecard .pill{animation:none!important}}
 .phonecard .head{display:flex;justify-content:space-between;align-items:flex-start;animation:phonecardup .5s ease both}
 .phonecard .brand{display:flex;gap:10px;align-items:flex-start}
 .phonecard .mark{color:#e20074;font-size:26px;font-weight:800;line-height:1}
@@ -41,13 +37,13 @@ font-family:-apple-system,Inter,system-ui,sans-serif}
 </style>
 <div class="phonecard">
 <!-- SAMPLE DATA: gross $180, 6 lines, $30/line. Due pill only when due date verified from bill; omit if unknown. -->
-<div class="head"><div class="brand"><div class="mark">T</div><div><h1 style="font-size:20px">T-Mobile</h1><div class="sub" style="margin:2px 0 0">December</div></div></div><div class="due">Due Jan 3</div></div>
+<div class="head"><div class="brand"><div class="mark">T</div><div><h1 style="font-size:20px">T-Mobile</h1><div class="sub" style="margin:2px 0 0">December</div></div></div><div class="due">📅 Due Jan 3</div></div>
 <div class="panel"><h2>BILL OVERVIEW</h2><div class="overview"><div><div class="val">$180.00</div><div class="lab">Total Bill</div></div><div><div class="val">$30.00</div><div class="lab">Per Line</div></div></div></div>
 <div class="panel"><h2>LINES &amp; PAYMENTS</h2>
-<div class="row" style="animation-delay:0ms"><div class="name">Household</div><div class="pill paid">PAID</div><div class="amt">$60.00</div></div>
-<div class="row" style="animation-delay:80ms"><div class="name">Parents</div><div class="pill paid">PAID</div><div class="amt">$60.00</div></div>
+<div class="row" style="animation-delay:0ms"><div class="name">Alex + Sam</div><div class="pill paid">PAID</div><div class="amt">$60.00</div></div>
+<div class="row" style="animation-delay:80ms"><div class="name">Dad + Mom</div><div class="pill paid">PAID</div><div class="amt">$60.00</div></div>
 <div class="row" style="animation-delay:160ms"><div class="name">Grandma</div><div class="pill paid">PAID</div><div class="amt">$30.00</div></div>
-<div class="row" style="animation-delay:240ms"><div class="name">Alex</div><div class="pill owes">OWES</div><div class="amt">$30.00</div></div>
+<div class="row" style="animation-delay:240ms"><div class="name">Jordan</div><div class="pill owes">OWES</div><div class="amt">$30.00</div></div>
 </div>
 
 </div>
