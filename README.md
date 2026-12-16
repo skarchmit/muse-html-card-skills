@@ -39,3 +39,26 @@ MIT. Use, copy, and adapt freely.
 ![Mail card preview](previews/mail-card.svg)
 
 ![Finances card preview](previews/finances-card.svg)
+
+## Current card skills (updated 2026-12-16)
+
+- `skills/html_cards/` — the html_cards skill: minimal, no-scroll HTML
+  cards for chat, one item per card. Includes Finances, Spending
+  categories, card-account, Tag card, and Tags-this-month designs.
+- `cards/tag-card-example.html` — tag card example (sample data):
+  ask for any tag/category, get current-year / previous-year /
+  all-time totals plus a 12-month amounts table.
+- `cards/spending-categories-card-example.html` — all spending
+  categories, reconciling exactly to total spent (sample data).
+- `cards/phone-sharing-card-design.md` — shared phone-plan bill:
+  who paid, who owes, per-line split.
+
+Notion stays the hub/catalog for day-to-day use; this repo is the
+versioned source for card designs and skills. A family member's Muse
+should copy the design from here and generate cards from its own
+finance data — copy design, not data. All amounts in examples are
+sample numbers.
+
+Update flow: when a card or skill changes, commit the scrubbed design
+here and update the Notion catalog row at the same time. Never commit
+tokens, passwords, account numbers, addresses, or real finance data.

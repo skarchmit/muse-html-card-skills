@@ -1,0 +1,8 @@
+name: "html_cards"
+title: "HTML Cards"
+description: "Build minimal, readable HTML cards for chat, one item per card, when presenting summaries, checklists, bills, transactions, or status."
+category: "Creation"
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

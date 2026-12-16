@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;font-family:-apple-system,Inter,system-ui,sans-serif}
+body{background:#f6f6f8;padding:16px}
+.card{background:#fff;color:#111;border-radius:0;padding:14px 16px;max-width:520px;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+h1{font-size:20px}.sub{color:#777;font-size:13px;margin:2px 0 12px}
+.row{display:grid;grid-template-columns:1fr 110px;gap:10px;padding:7px 0;align-items:center}
+.row+.row{border-top:1px solid rgba(140,140,150,.35)}
+.name{font-size:14px}.amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.bar{height:6px;border-radius:3px;background:#eee;margin-top:4px;overflow:hidden}
+.fill{height:100%;border-radius:3px;animation:grow .8s ease both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.fill{animation:none}}
+.total{display:grid;grid-template-columns:1fr 110px;padding-top:10px;margin-top:4px;border-top:2px solid rgba(140,140,150,.55);font-weight:700}
+.total .amt{text-align:right;font-variant-numeric:tabular-nums}
+</style></head><body><div class="card">
+<h1>Spending categories</h1><div class="sub">Dec 1–15 (sample)</div>
+<!-- rows: category, amount, bar width = amount/max*100, color -->
+<script>
+const rows=[["Housing",3000,"#e05252"],["Other",800,"#8a8f98"],["Giving",300,"#7c5cbf"],["Groceries",600,"#3da35d"],["Utilities",200,"#3b6ea5"],["Phone",120,"#e20074"],["Gasoline",100,"#e08a2e"],["Home",80,"#2e9e9e"],["Entertainment",50,"#c94f7c"]]; // sample data
+const max=rows[0][1],fmt=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2});
+document.currentScript.insertAdjacentHTML("afterend",rows.map(([n,a,c])=>`<div class="row"><div><div class="name">${n}</div><div class="bar"><div class="fill" style="width:${a/max*100}%;background:${c}"></div></div></div><div class="amt">${fmt(a)}</div></div>`).join("")+`<div class="total"><div>Total spent</div><div class="amt">${fmt(rows.reduce((s,r)=>s+r[1],0))}</div></div>`);
+</script></div></body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;font-family:-apple-system,Inter,system-ui,sans-serif}
+body{background:#f6f6f8;padding:16px}
+.card{background:#fff;color:#111;border-radius:0;padding:14px 16px;max-width:520px;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.head{display:flex;justify-content:space-between;align-items:flex-start}
+h1{font-size:22px}.sub{color:#777;font-size:13px;margin:2px 0 12px}
+.notion{color:#555;font-weight:700;text-decoration:none;font-size:15px}
+.totals{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;border-top:1px solid rgba(140,140,150,.55);border-bottom:1px solid rgba(140,140,150,.55);padding:10px 0;margin-bottom:8px}
+.totals div+div{border-left:1px solid rgba(140,140,150,.55)}
+.totals .lab{font-size:11px;letter-spacing:.08em;color:#777;text-transform:uppercase}
+.totals .val{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.row{display:grid;grid-template-columns:92px 1fr 110px;gap:10px;padding:5px 0;align-items:center;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid rgba(140,140,150,.55)}
+.month{font-size:14px}.row.cur .month{font-weight:700}
+.amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.amt.zero{color:#999}
+.bar{height:6px;border-radius:3px;background:#eee;overflow:hidden}
+.fill{height:100%;border-radius:3px;background:#d95d6a;animation:grow .8s ease both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.fill{animation:none}}
+</style></head><body><div class="card">
+<div class="head"><div><h1>Sushi</h1><div class="sub">Eating Out</div></div><a class="notion" href="#">N</a></div>
+<div class="totals"><div><div class="lab">2026</div><div class="val">$1,200.00</div></div><div><div class="lab">2025</div><div class="val">$400.00</div></div><div><div class="lab">All-time</div><div class="val">$1,600.00</div></div></div>
+<!-- rows: month, amount Dec->Jan 2026; bar width = amount/max*100; $0 = muted dash -->
+<script>
+const rows=[["December",50],["November",100],["October",120],["September",0],["August",200],["July",110],["June",90],["May",130],["April",60],["March",0],["February",140],["January",200]]; // sample data
+const max=Math.max(...rows.map(r=>r[1])),fmt=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2});
+document.currentScript.insertAdjacentHTML("afterend",rows.map(([m,a],i)=>`<div class="row${i===0?" cur":""}"><div class="month">${m}</div><div class="bar"><div class="fill" style="width:${a/max*100}%"></div></div><div class="amt${a?"":" zero"}">${a?fmt(a):"—"}</div></div>`).join(""));
+</script></div></body></html>
