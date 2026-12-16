@@ -26,6 +26,6 @@
 <text x="342" y="308" font-size="14" font-weight="400" fill="#111" text-anchor="end">$30.00</text>
 <line x1="46" x2="344" y1="320" y2="320" stroke="rgba(140,140,150,0.55)" stroke-width="1"/>
 <text x="48" y="340" font-size="14" font-weight="400" fill="#111" text-anchor="start">Alex</text>
-<rect x="208" y="324" width="56" height="22" rx="11" fill="#e2f4e5"/><text x="236" y="340" font-size="11" font-weight="700" fill="#1e7a34" text-anchor="middle">PAID</text>
+<rect x="208" y="324" width="56" height="22" rx="11" fill="#fdf0d5"/><text x="236" y="340" font-size="11" font-weight="700" fill="#8a5a00" text-anchor="middle">OWES</text>
 <text x="342" y="340" font-size="14" font-weight="400" fill="#111" text-anchor="end">$30.00</text>
 </svg>

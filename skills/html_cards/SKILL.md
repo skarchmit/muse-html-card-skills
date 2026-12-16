@@ -1,5 +1,15 @@
 # HTML Cards
 
+## Use the example code (another Muse)
+
+`cards/*-example.html` in this repo are complete self-contained HTML
+fragments: copy one whole as the widget html, keep CSS exactly as-is,
+replace only SAMPLE DATA values with live totals you pulled (e.g.
+Firefly), recompute bar widths as amount/max*100, verify sums, send
+one card per message. Code renders; it does not fetch data — you
+still need your own finance connector. Theme vars are
+`--hatch-widget-*` with light/dark fallbacks.
+
 ## Start minimal
 
 - Start from the title, the one number or action that matters, and any link the user asked for. Add a row only when it changes a decision.

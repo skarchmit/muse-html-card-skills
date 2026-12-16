@@ -1,28 +1,48 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box;margin:0;font-family:-apple-system,Inter,system-ui,sans-serif}
-body{background:#f6f6f8;padding:16px}
-.card{background:#fff;color:#111;border-radius:0;padding:14px 16px;max-width:520px;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.08)}
-.head{display:flex;justify-content:space-between;align-items:flex-start}
-h1{font-size:22px}.sub{color:#777;font-size:13px;margin:2px 0 12px}
-.totals{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;border-top:1px solid rgba(140,140,150,.55);border-bottom:1px solid rgba(140,140,150,.55);padding:10px 0;margin-bottom:8px}
-.totals div+div{border-left:1px solid rgba(140,140,150,.55)}
-.totals .lab{font-size:11px;letter-spacing:.08em;color:#777;text-transform:uppercase}
-.totals .val{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
-.row{display:grid;grid-template-columns:92px 1fr 110px;gap:10px;padding:5px 0;align-items:center;position:relative}
-.row+.row::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid rgba(140,140,150,.55)}
-.month{font-size:14px}.row.cur .month{font-weight:700}
-.amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
-.amt.zero{color:#999}
-.bar{height:6px;border-radius:3px;background:#eee;overflow:hidden}
-.fill{height:100%;border-radius:3px;background:#d95d6a;animation:grow .8s ease both;transform-origin:left}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.fill{animation:none}}
-</style></head><body><div class="card">
-<div class="head"><div><h1>Sushi</h1><div class="sub">Eating Out</div></div></div>
+<!-- Tag card example (sample data).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS exactly as-is. Replace only the SAMPLE DATA values marked below
+  with live totals you pulled yourself (e.g. from Firefly); recompute each bar
+  width as amount/max*100. This code renders the card; it does not fetch data.
+  Theme: uses --hatch-widget-* shell variables, with light/dark fallbacks so
+  it also renders standalone. No external files, fonts, or scripts. -->
+<style>
+.tagcard{--bg:#ffffff;--fg:#111111;--mut:#6f6f76;--line:rgba(140,140,150,.55);--track:#eeeeee;--panel:#fafafa;
+box-sizing:border-box;background:var(--hatch-widget-surface,var(--bg));color:var(--hatch-widget-text,var(--fg));
+border-radius:0;padding:14px 16px;max-width:520px;margin:0 auto;overflow:hidden;
+font-family:-apple-system,Inter,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){.tagcard{--bg:#1c1c1e;--fg:#f5f5f7;--mut:#a1a1aa;--track:#3a3a3c;--panel:#2c2c2e}}
+.tagcard *{box-sizing:border-box;margin:0}
+.tagcard h1{font-size:22px;line-height:1.15}
+.tagcard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:13px;margin:2px 0 12px}
+.tagcard .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.tagcard .bar{height:6px;border-radius:3px;background:var(--hatch-widget-surface-muted,var(--track));overflow:hidden}
+.tagcard .fill{height:100%;border-radius:3px;animation:tagcardgrow .8s ease both;transform-origin:left}
+@keyframes tagcardgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.tagcard .fill,.tagcard .row,.tagcard .pill{animation:none!important}}
+.tagcard .totals{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:8px}
+.tagcard .totals>div+div{border-left:1px solid var(--line)}
+.tagcard .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--hatch-widget-muted,var(--mut))}
+.tagcard .val{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.tagcard .row{display:grid;grid-template-columns:92px 1fr 110px;gap:10px;padding:5px 0;align-items:center;position:relative}
+.tagcard .row+.row::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid var(--line)}
+.tagcard .month{font-size:14px}.tagcard .cur .month{font-weight:700}
+.tagcard .zero{color:var(--hatch-widget-muted,var(--mut))}.tagcard .fill{background:#d95d6a}
+</style>
+<div class="tagcard">
+<!-- SAMPLE DATA: title Sushi, subtitle Eating Out, totals 2026/2025/all-time, 12 monthly amounts Dec->Jan (sum = 2026 total) -->
+<h1>Sushi</h1><div class="sub">Eating Out</div>
 <div class="totals"><div><div class="lab">2026</div><div class="val">$1,200.00</div></div><div><div class="lab">2025</div><div class="val">$400.00</div></div><div><div class="lab">All-time</div><div class="val">$1,600.00</div></div></div>
-<!-- rows: month, amount Dec->Jan 2026; bar width = amount/max*100; $0 = muted dash -->
-<script>
-const rows=[["December",50],["November",100],["October",120],["September",0],["August",200],["July",110],["June",90],["May",130],["April",60],["March",0],["February",140],["January",200]]; // sample data
-const max=Math.max(...rows.map(r=>r[1])),fmt=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2});
-document.currentScript.insertAdjacentHTML("afterend",rows.map(([m,a],i)=>`<div class="row${i===0?" cur":""}"><div class="month">${m}</div><div class="bar"><div class="fill" style="width:${a/max*100}%"></div></div><div class="amt${a?"":" zero"}">${a?fmt(a):"—"}</div></div>`).join(""));
-</script></div></body></html>
+<div class="row cur"><div class="month">December</div><div class="bar"><div class="fill" style="width:25%"></div></div><div class="amt">$50.00</div></div>
+<div class="row"><div class="month">November</div><div class="bar"><div class="fill" style="width:50%"></div></div><div class="amt">$100.00</div></div>
+<div class="row"><div class="month">October</div><div class="bar"><div class="fill" style="width:60%"></div></div><div class="amt">$120.00</div></div>
+<div class="row"><div class="month">September</div><div class="bar"><div class="fill" style="width:0%"></div></div><div class="amt zero">—</div></div>
+<div class="row"><div class="month">August</div><div class="bar"><div class="fill" style="width:100%"></div></div><div class="amt">$200.00</div></div>
+<div class="row"><div class="month">July</div><div class="bar"><div class="fill" style="width:55%"></div></div><div class="amt">$110.00</div></div>
+<div class="row"><div class="month">June</div><div class="bar"><div class="fill" style="width:45%"></div></div><div class="amt">$90.00</div></div>
+<div class="row"><div class="month">May</div><div class="bar"><div class="fill" style="width:65%"></div></div><div class="amt">$130.00</div></div>
+<div class="row"><div class="month">April</div><div class="bar"><div class="fill" style="width:30%"></div></div><div class="amt">$60.00</div></div>
+<div class="row"><div class="month">March</div><div class="bar"><div class="fill" style="width:0%"></div></div><div class="amt zero">—</div></div>
+<div class="row"><div class="month">February</div><div class="bar"><div class="fill" style="width:70%"></div></div><div class="amt">$140.00</div></div>
+<div class="row"><div class="month">January</div><div class="bar"><div class="fill" style="width:100%"></div></div><div class="amt">$200.00</div></div>
+
+</div>

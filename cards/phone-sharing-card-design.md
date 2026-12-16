@@ -6,7 +6,7 @@ Layout (from a reference screenshot):
    image), title `T-Mobile` with the month as a small muted subheading
    under it (e.g. `December`) — no dash, month never in the title line
     — and a Due pill top-right
-   (`📅 Due Jan 3`) ONLY when the due date is verified from the bill
+   (`Due Jan 3`) ONLY when the due date is verified from the bill
    (Paperless). Never invent it — never copy a due date from a screenshot. Omit the pill if due date unknown.
 2. `BILL OVERVIEW` panel (rounded ~18px, surface bg, 1.5px border):
    two big tabular numbers side by side — Total Bill (gross) / Per Line
@@ -32,5 +32,5 @@ Layout (from a reference screenshot):
 
 Sample: gross $180.00, 6 lines, $30.00 per line.
 Household PAID $60.00 · Parents PAID $60.00 · Grandma PAID $30.00 ·
-Alex PAID $30.00 — all paid.
+Alex OWES $30.00.
 Gross = autopay amount + any employer credit, when the bill is not in hand.

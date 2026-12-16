@@ -1,60 +1,70 @@
 # Muse HTML card skills
 
-Two agent skills for building in-chat HTML card widgets in Muse:
+Copy-paste HTML card designs for Muse chat, plus the `html_cards`
+skill that describes them. All amounts in examples are sample numbers.
 
-- **html-cards** (`html-cards/SKILL.md`): general card patterns: stat cards,
-  availability Gantts, timelines, status summaries, comparisons, checklists.
-- **food-tracking** (`food-tracking/SKILL.md`): a specific daily food log
-  card style: calories eaten big, calories left small, a green progress bar,
-  macronutrient columns (carbs red, fat gold, protein teal), meal sections,
-  and a short coach read.
-- **shared-cards** (`shared-cards/SKILL.md`): publish info cards as JSON
-  to a private ntfy topic so two Muses render the identical card in each
-  person's chat, weekly and monthly.
-- **firefly-spending** (`firefly-spending/SKILL.md`): Firefly III spending
-  cards in the same look: merchant history, category spending, and monthly
-  spending with category breakdowns.
+## Use a card on another Muse
 
-## Install
+Each file in `cards/` is a complete, self-contained HTML fragment —
+all CSS inline, no external files, fonts, images, or scripts:
 
-Copy a skill folder into your Muse custom skills directory:
+- `cards/tag-card-example.html` — ask for any tag/category, get
+  current-year / previous-year / all-time totals + 12 monthly amounts.
+- `cards/tags-this-month-card-example.html` — every spending tag this
+  month, largest first (discovery card: "Ask for any tag").
+- `cards/spending-categories-card-example.html` — all categories,
+  largest first, reconciling exactly to Total spent.
+- `cards/phone-sharing-card-example.html` — shared phone-plan bill,
+  who paid / who owes, per-line split.
+  Design notes: `cards/phone-sharing-card-design.md`.
+
+Steps for the other Muse:
+
+1. Copy the whole fragment as the HTML widget `html`. Keep the CSS
+   exactly as-is — spacing, bars, alignment, and animations are in it.
+2. Replace only the SAMPLE DATA values (marked in comments) with live
+   totals you pulled yourself, e.g. from your own Firefly connector.
+   Recompute each bar width as `amount / max * 100`.
+3. Verify before sending: tag-card monthly amounts sum to the year
+   total; spending rows sum to Total spent; tags card has no grand
+   total (tags overlap).
+4. Send one card per message.
+
+The code renders the card; it does not fetch data. The other Muse
+still needs its own finance connector (e.g. Firefly) for real numbers.
+Theme: fragments use `--hatch-widget-*` shell variables with
+light/dark fallbacks, so they render in chat and standalone.
+
+## Install the skill
+
+Copy `skills/html_cards/` into your Muse custom skills directory:
 
 ```text
-~/workspace/custom-skills/html-cards/SKILL.md
-~/workspace/custom-skills/food-tracking/SKILL.md
-~/workspace/custom-skills/firefly-spending/SKILL.md
-~/workspace/custom-skills/shared-cards/SKILL.md
+~/workspace/custom-skills/html_cards/SKILL.md
+~/workspace/custom-skills/html_cards/skill.yaml
 ```
 
-Then ask Muse to use HTML cards for a food log, timeline, or status summary.
-
-## License
-
-MIT. Use, copy, and adapt freely.
+The skill carries the exact layout rules (padding, column widths,
+divider style, bar rules, totals logic) behind the examples.
 
 ## What the cards look like
 
-All previews use sample numbers. No hub icon or links in public
-examples — an optional hub link can sit top-right in private use.
+Sample numbers. No hub icon or links in public examples — an optional
+hub link can sit top-right in private use.
 
 **Tag card** — ask for any tag, get year totals + 12 monthly amounts.
-Example: `cards/tag-card-example.html`
 
 ![Tag card preview](previews/tag-card.svg)
 
 **Tags this month** — every spending tag this month, largest first.
-Example: `cards/tags-this-month-card-example.html`
 
 ![Tags this month card preview](previews/tags-this-month-card.svg)
 
 **Spending categories** — all categories, reconciling to total spent.
-Example: `cards/spending-categories-card-example.html`
 
 ![Spending categories card preview](previews/spending-categories-card.svg)
 
 **Phone sharing** — shared phone-plan bill, who paid / who owes.
-Example: `cards/phone-sharing-card-example.html`,
-design: `cards/phone-sharing-card-design.md`
 
 ![Phone sharing card preview](previews/phone-sharing-card.svg)
 
@@ -64,28 +74,14 @@ design: `cards/phone-sharing-card-design.md`
 
 ![Mail card preview](previews/mail-card.svg)
 
-## Current card skills (updated 2026-12-16)
-
-- `skills/html_cards/` — the html_cards skill: minimal, no-scroll HTML
-  cards for chat, one item per card. Includes Finances, Spending
-  categories, card-account, Tag card, and Tags-this-month designs.
-- `cards/tag-card-example.html` — tag card example (sample data):
-  ask for any tag/category, get current-year / previous-year /
-  all-time totals plus a 12-month amounts table.
-- `cards/spending-categories-card-example.html` — all spending
-  categories, reconciling exactly to total spent (sample data).
-- `cards/tags-this-month-card-example.html` — tags this month
-  discovery card (sample data).
-- `cards/phone-sharing-card-example.html` +
-  `cards/phone-sharing-card-design.md` — shared phone-plan bill:
-  who paid, who owes, per-line split.
+## Updating
 
 A private hub/catalog can stay the day-to-day home; this repo is the
-versioned source for card designs and skills. A family member's Muse
-should copy the design from here and generate cards from its own
-finance data — copy design, not data. All amounts in examples are
-sample numbers.
+versioned source for card designs. Copy design, not data. When a card
+or skill changes, commit the scrubbed design here and update the
+catalog at the same time. Never commit tokens, passwords, account
+numbers, addresses, or real finance data.
 
-Update flow: when a card or skill changes, commit the scrubbed design
-here and update the catalog row at the same time. Never commit
-tokens, passwords, account numbers, addresses, or real finance data.
+## License
+
+MIT. Use, copy, and adapt freely.

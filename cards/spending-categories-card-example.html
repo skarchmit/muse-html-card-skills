@@ -1,22 +1,41 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box;margin:0;font-family:-apple-system,Inter,system-ui,sans-serif}
-body{background:#f6f6f8;padding:16px}
-.card{background:#fff;color:#111;border-radius:0;padding:14px 16px;max-width:520px;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.08)}
-h1{font-size:20px}.sub{color:#777;font-size:13px;margin:2px 0 12px}
-.row{display:grid;grid-template-columns:1fr 110px;gap:10px;padding:7px 0;align-items:center}
-.row+.row{border-top:1px solid rgba(140,140,150,.35)}
-.name{font-size:14px}.amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
-.bar{height:6px;border-radius:3px;background:#eee;margin-top:4px;overflow:hidden}
-.fill{height:100%;border-radius:3px;animation:grow .8s ease both;transform-origin:left}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.fill{animation:none}}
-.total{display:grid;grid-template-columns:1fr 110px;padding-top:10px;margin-top:4px;border-top:2px solid rgba(140,140,150,.55);font-weight:700}
-.total .amt{text-align:right;font-variant-numeric:tabular-nums}
-</style></head><body><div class="card">
-<h1>Spending categories</h1><div class="sub">Dec 1–15 (sample)</div>
-<!-- rows: category, amount, bar width = amount/max*100, color -->
-<script>
-const rows=[["Housing",3000,"#e05252"],["Other",800,"#8a8f98"],["Giving",300,"#7c5cbf"],["Groceries",600,"#3da35d"],["Utilities",200,"#3b6ea5"],["Phone",120,"#e20074"],["Gasoline",100,"#e08a2e"],["Home",80,"#2e9e9e"],["Entertainment",50,"#c94f7c"]]; // sample data
-const max=rows[0][1],fmt=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2});
-document.currentScript.insertAdjacentHTML("afterend",rows.map(([n,a,c])=>`<div class="row"><div><div class="name">${n}</div><div class="bar"><div class="fill" style="width:${a/max*100}%;background:${c}"></div></div></div><div class="amt">${fmt(a)}</div></div>`).join("")+`<div class="total"><div>Total spent</div><div class="amt">${fmt(rows.reduce((s,r)=>s+r[1],0))}</div></div>`);
-</script></div></body></html>
+<!-- Spending categories card example (sample data).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS exactly as-is. Replace only the SAMPLE DATA values marked below
+  with live totals you pulled yourself (e.g. from Firefly); recompute each bar
+  width as amount/max*100. This code renders the card; it does not fetch data.
+  Theme: uses --hatch-widget-* shell variables, with light/dark fallbacks so
+  it also renders standalone. No external files, fonts, or scripts. -->
+<style>
+.spendcard{--bg:#ffffff;--fg:#111111;--mut:#6f6f76;--line:rgba(140,140,150,.55);--track:#eeeeee;--panel:#fafafa;
+box-sizing:border-box;background:var(--hatch-widget-surface,var(--bg));color:var(--hatch-widget-text,var(--fg));
+border-radius:0;padding:14px 16px;max-width:520px;margin:0 auto;overflow:hidden;
+font-family:-apple-system,Inter,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){.spendcard{--bg:#1c1c1e;--fg:#f5f5f7;--mut:#a1a1aa;--track:#3a3a3c;--panel:#2c2c2e}}
+.spendcard *{box-sizing:border-box;margin:0}
+.spendcard h1{font-size:22px;line-height:1.15}
+.spendcard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:13px;margin:2px 0 12px}
+.spendcard .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.spendcard .bar{height:6px;border-radius:3px;background:var(--hatch-widget-surface-muted,var(--track));overflow:hidden}
+.spendcard .fill{height:100%;border-radius:3px;animation:spendcardgrow .8s ease both;transform-origin:left}
+@keyframes spendcardgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.spendcard .fill,.spendcard .row,.spendcard .pill{animation:none!important}}
+.spendcard .row{display:grid;grid-template-columns:1fr 110px;gap:10px;padding:7px 0;align-items:center;position:relative}
+.spendcard .row+.row::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid var(--line)}
+.spendcard .name{font-size:14px;margin-bottom:4px}
+.spendcard .total{display:grid;grid-template-columns:1fr 110px;padding-top:10px;margin-top:4px;border-top:2px solid var(--line);font-weight:700;font-size:14px}
+</style>
+<div class="spendcard">
+<!-- SAMPLE DATA: ALL categories largest first; rows must sum exactly to Total spent (= Spent). Subtitle = date range only. -->
+<h1 style="font-size:20px">Spending categories</h1><div class="sub">Dec 1–15 (sample)</div>
+<div class="row"><div><div class="name">Housing</div><div class="bar"><div class="fill" style="width:100%;background:#e05252"></div></div></div><div class="amt">$3,000.00</div></div>
+<div class="row"><div><div class="name">Other</div><div class="bar"><div class="fill" style="width:26.6667%;background:#8a8f98"></div></div></div><div class="amt">$800.00</div></div>
+<div class="row"><div><div class="name">Groceries</div><div class="bar"><div class="fill" style="width:20%;background:#3da35d"></div></div></div><div class="amt">$600.00</div></div>
+<div class="row"><div><div class="name">Giving</div><div class="bar"><div class="fill" style="width:10%;background:#7c5cbf"></div></div></div><div class="amt">$300.00</div></div>
+<div class="row"><div><div class="name">Utilities</div><div class="bar"><div class="fill" style="width:6.66667%;background:#3b6ea5"></div></div></div><div class="amt">$200.00</div></div>
+<div class="row"><div><div class="name">Phone</div><div class="bar"><div class="fill" style="width:4%;background:#e20074"></div></div></div><div class="amt">$120.00</div></div>
+<div class="row"><div><div class="name">Gasoline</div><div class="bar"><div class="fill" style="width:3.33333%;background:#e08a2e"></div></div></div><div class="amt">$100.00</div></div>
+<div class="row"><div><div class="name">Home</div><div class="bar"><div class="fill" style="width:2.66667%;background:#2e9e9e"></div></div></div><div class="amt">$80.00</div></div>
+<div class="row"><div><div class="name">Entertainment</div><div class="bar"><div class="fill" style="width:1.66667%;background:#c94f7c"></div></div></div><div class="amt">$50.00</div></div>
+<div class="total"><div>Total spent</div><div class="amt">$5,250.00</div></div>
+
+</div>

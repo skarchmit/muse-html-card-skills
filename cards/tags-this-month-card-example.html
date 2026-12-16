@@ -1,22 +1,40 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box;margin:0;font-family:-apple-system,Inter,system-ui,sans-serif}
-body{background:#f6f6f8;padding:16px}
-.card{background:#fff;color:#111;border-radius:0;padding:14px 16px;max-width:520px;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.08)}
-.head{display:flex;justify-content:space-between;align-items:flex-start}
-h1{font-size:22px}.sub{color:#777;font-size:13px;margin:2px 0 12px}
-.row{display:grid;grid-template-columns:130px 1fr 110px;gap:10px;padding:6px 0;align-items:center;position:relative}
-.row+.row::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid rgba(140,140,150,.55)}
-.name{font-size:14px}.amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
-.bar{height:6px;border-radius:3px;background:#eee;overflow:hidden}
-.fill{height:100%;border-radius:3px;background:#3b6ea5;animation:grow .8s ease both;transform-origin:left}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.fill{animation:none}}
-.hint{color:#888;font-size:12px;margin-top:10px}
-</style></head><body><div class="card">
-<div class="head"><div><h1>Tags</h1><div class="sub">December</div></div></div>
-<!-- rows: spending-detail tags only, largest first, max 12; no grand total (tags overlap) -->
-<script>
-const rows=[["Property tax",6000],["Mortgage",3000],["Christmas",300],["Sushi",150],["Board games",100],["Water",80],["Internet",50],["Natural gas",25]]; // sample data
-const max=rows[0][1],fmt=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2});
-document.currentScript.insertAdjacentHTML("afterend",rows.map(([n,a])=>`<div class="row"><div class="name">${n}</div><div class="bar"><div class="fill" style="width:${a/max*100}%"></div></div><div class="amt">${fmt(a)}</div></div>`).join("")+`<div class="hint">Ask for any tag</div>`);
-</script></div></body></html>
+<!-- Tags this month card example (sample data).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS exactly as-is. Replace only the SAMPLE DATA values marked below
+  with live totals you pulled yourself (e.g. from Firefly); recompute each bar
+  width as amount/max*100. This code renders the card; it does not fetch data.
+  Theme: uses --hatch-widget-* shell variables, with light/dark fallbacks so
+  it also renders standalone. No external files, fonts, or scripts. -->
+<style>
+.tagscard{--bg:#ffffff;--fg:#111111;--mut:#6f6f76;--line:rgba(140,140,150,.55);--track:#eeeeee;--panel:#fafafa;
+box-sizing:border-box;background:var(--hatch-widget-surface,var(--bg));color:var(--hatch-widget-text,var(--fg));
+border-radius:0;padding:14px 16px;max-width:520px;margin:0 auto;overflow:hidden;
+font-family:-apple-system,Inter,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){.tagscard{--bg:#1c1c1e;--fg:#f5f5f7;--mut:#a1a1aa;--track:#3a3a3c;--panel:#2c2c2e}}
+.tagscard *{box-sizing:border-box;margin:0}
+.tagscard h1{font-size:22px;line-height:1.15}
+.tagscard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:13px;margin:2px 0 12px}
+.tagscard .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.tagscard .bar{height:6px;border-radius:3px;background:var(--hatch-widget-surface-muted,var(--track));overflow:hidden}
+.tagscard .fill{height:100%;border-radius:3px;animation:tagscardgrow .8s ease both;transform-origin:left}
+@keyframes tagscardgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.tagscard .fill,.tagscard .row,.tagscard .pill{animation:none!important}}
+.tagscard .row{display:grid;grid-template-columns:130px 1fr 110px;gap:10px;padding:6px 0;align-items:center;position:relative}
+.tagscard .row+.row::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid var(--line)}
+.tagscard .name{font-size:14px}.tagscard .fill{background:#3b6ea5}
+.tagscard .hint{color:var(--hatch-widget-muted,var(--mut));font-size:12px;margin-top:10px}
+</style>
+<div class="tagscard">
+<!-- SAMPLE DATA: spending-detail tags only, largest first, max 12; NO grand total (tags overlap) -->
+<h1>Tags</h1><div class="sub">December</div>
+<div class="row"><div class="name">Property tax</div><div class="bar"><div class="fill" style="width:100%"></div></div><div class="amt">$6,000.00</div></div>
+<div class="row"><div class="name">Mortgage</div><div class="bar"><div class="fill" style="width:50%"></div></div><div class="amt">$3,000.00</div></div>
+<div class="row"><div class="name">Christmas</div><div class="bar"><div class="fill" style="width:5%"></div></div><div class="amt">$300.00</div></div>
+<div class="row"><div class="name">Sushi</div><div class="bar"><div class="fill" style="width:2.5%"></div></div><div class="amt">$150.00</div></div>
+<div class="row"><div class="name">Board games</div><div class="bar"><div class="fill" style="width:1.66667%"></div></div><div class="amt">$100.00</div></div>
+<div class="row"><div class="name">Water</div><div class="bar"><div class="fill" style="width:1.33333%"></div></div><div class="amt">$80.00</div></div>
+<div class="row"><div class="name">Internet</div><div class="bar"><div class="fill" style="width:0.833333%"></div></div><div class="amt">$50.00</div></div>
+<div class="row"><div class="name">Natural gas</div><div class="bar"><div class="fill" style="width:0.416667%"></div></div><div class="amt">$25.00</div></div>
+<div class="hint">Ask for any tag</div>
+
+</div>
