@@ -2,11 +2,10 @@
   HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
   Keep the CSS exactly as-is. Replace only the SAMPLE DATA values with live
   totals you pulled yourself (e.g. from Firefly). Title is exactly
-  "Finances"; subtitle is the date range only. Headline is signed net,
-  green when positive, red when negative. One earned/spent split bar,
-  widths = earned/(earned+spent) and spent/(earned+spent), both amounts
-  labeled under the bar. No top-spending list here; categories go on the
-  Spending categories card. Net must equal earned minus spent.
+  "Finances"; subtitle is the date range only. Plain aligned rows for
+  Earned, Spent, and signed Net. No red/green earned-spent split bar,
+  no pie. No top-spending list here; categories go on the Spending
+  categories card. Net must equal earned minus spent.
   Theme: --hatch-widget-* shell variables with light/dark fallbacks.
   No external files, fonts, or scripts. -->
 <style>
@@ -14,29 +13,17 @@
 @media(prefers-color-scheme:dark){.fincard{--mut:#a1a1aa}}
 .fincard *{box-sizing:border-box;margin:0}
 .fincard h1{font-size:22px;line-height:1.15}
-.fincard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:13px;margin:2px 0 12px}
-.fincard .netlabel{color:var(--hatch-widget-muted,var(--mut));font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-.fincard .net{font-size:32px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
-.fincard .pos{color:#1e8449}
-.fincard .neg{color:#c0392b}
-.fincard .split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:14px 0 8px}
-.fincard .earned{background:#1e8449;animation:fingrow .8s ease both;transform-origin:left}
-.fincard .spent{background:#c0392b;animation:fingrow .8s ease both;transform-origin:left}
-@keyframes fingrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.fincard .earned,.fincard .spent{animation:none!important}}
-.fincard .labels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fincard .lab{font-size:13px;color:var(--hatch-widget-muted,var(--mut))}
-.fincard .val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
-.fincard .right{text-align:right}
+.fincard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:13px;margin:2px 0 8px}
+.fincard .row{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.fincard .lab{font-size:14px;color:var(--hatch-widget-muted,var(--mut))}
+.fincard .val{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.fincard .net .lab{color:inherit;font-weight:700}
+.fincard .net .val{font-size:20px;font-weight:800}
 </style>
 <div class="fincard">
 <h1>Finances</h1><div class="sub">Dec 1–15 (sample)</div>
 <!-- SAMPLE DATA -->
-<div class="netlabel">Net</div>
-<div class="net pos">+$2,040.00</div>
-<div class="split"><div class="earned" style="width:58.25%"></div><div class="spent" style="width:41.75%"></div></div>
-<div class="labels">
-<div><div class="lab">Earned</div><div class="val">$7,200.00</div></div>
-<div class="right"><div class="lab">Spent</div><div class="val">$5,160.00</div></div>
-</div>
+<div class="row"><div class="lab">Earned</div><div class="val">$7,200.00</div></div>
+<div class="row"><div class="lab">Spent</div><div class="val">$5,160.00</div></div>
+<div class="row net"><div class="lab">Net</div><div class="val">+$2,040.00</div></div>
 </div>

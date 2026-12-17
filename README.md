@@ -33,8 +33,8 @@ all CSS inline, no external files, fonts, images, or scripts:
   month, largest first (discovery card: "Ask for any tag").
 - `cards/spending-categories-card-example.html` — all categories,
   largest first, reconciling exactly to Total spent.
-- `cards/finances-card-example.html` — period net / earned / spent
-  with one split bar.
+- `cards/finances-card-example.html` — period earned / spent / net
+  as plain aligned rows, no split bar.
 - `cards/balances-card-example.html` — balances grouped Checking /
   Savings / Cash / Cards / Retirement / HSA / Home, net worth
   including home value and home loan.

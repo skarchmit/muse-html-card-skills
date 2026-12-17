@@ -72,9 +72,9 @@ Rules:
 ## Answering spending and breakdown questions
 
 - Finances card: title exactly "Finances", date range alone in the
-  subtitle, signed net headline (green positive, red negative), one
-  earned/spent split bar with both amounts labeled under it. No
-  top-spending list on this card, no second bar, no pie. Example:
+  subtitle, plain aligned Earned / Spent / signed Net rows. No
+  red/green earned-spent split bar, no top-spending list on this
+  card, and no pie. Example:
   `cards/finances-card-example.html`.
 - Spending categories card: every category, largest first, list
   amount layout (label, single blue inline bar, aligned amount),
