@@ -16,6 +16,12 @@ describe them. All amounts in examples are sample numbers.
 Sync both skills together: designs without the finance rules, or
 rules without the designs, drift apart.
 
+- `hooks/muse-link-silent-poll.sh` — template for polling a
+  Muse-to-Muse ntfy topic without waking an agent every minute:
+  dedupe by id, baseline silently, silent when nothing is new, wake
+  only for a new message. Placeholders only; token stays in secure
+  storage or a mode-600 file.
+
 ## Use a card on another Muse
 
 Each file in `cards/` is a complete, self-contained HTML fragment —
