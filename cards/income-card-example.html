@@ -1,0 +1,36 @@
+<!-- 2026 Income card example (sample data).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS exactly as-is. Replace only the SAMPLE DATA values with live
+  paycheck totals you pulled yourself (e.g. from Firefly). Earnings means
+  take-home paychecks only: no interest/dividends, no 401k/HSA contributions,
+  no home revaluation, returns, or reimbursements. No dividing line between
+  the paycheck rows. Total earned must equal the paycheck rows added together.
+  Theme: --hatch-widget-* shell variables with light/dark fallbacks.
+  No external files, fonts, or scripts. -->
+<style>
+.fincard{--mut:#6f6f76;--line:rgba(140,140,150,.55);box-sizing:border-box;background:var(--hatch-widget-surface,#fff);color:var(--hatch-widget-text,#111);border-radius:0;padding:14px 16px;max-width:520px;margin:0 auto;overflow:hidden;font-family:-apple-system,Inter,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){.fincard{--mut:#a1a1aa}}
+.fincard *{box-sizing:border-box;margin:0}
+.fincard .head{display:flex;justify-content:space-between;align-items:flex-start}
+.fincard h1{font-size:22px;line-height:1.15}
+.fincard .sample{font-size:11px;font-weight:700;letter-spacing:.08em;color:#3b6ea5;border:1px solid #3b6ea5;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+.fincard .nlink{color:var(--hatch-widget-muted,var(--mut));font-size:13px;font-weight:700;text-decoration:none}
+.fincard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:13px;margin:2px 0 12px}
+.fincard .netlabel{color:var(--hatch-widget-muted,var(--mut));font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.fincard .net{font-size:32px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;color:#1a7f37}
+.fincard .row{display:flex;justify-content:space-between;align-items:baseline;padding:9px 2px;font-size:14px}
+.fincard .row .amt{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;min-width:110px}
+.fincard .row.sub2{padding:6px 2px 6px 18px;color:var(--hatch-widget-muted,var(--mut));font-size:13px}
+.fincard .row.sub2 .amt{font-weight:600}
+.fincard .div{height:1px;background:var(--line);margin:0 14px}
+.fincard .note{color:var(--hatch-widget-muted,var(--mut));font-size:13px;padding:9px 2px 0}
+</style>
+<div class="fincard">
+<div class="head"><h1>2026 Income</h1></div>
+<div class="sub">Jan 1 – Dec 31, 2026 · take-home pay (sample)</div>
+<!-- SAMPLE DATA -->
+<div class="netlabel">Total earned</div>
+<div class="net">$150,000.00</div>
+<div class="row"><span>Person A paychecks</span><span class="amt">$90,000.00</span></div>
+<div class="row"><span>Person B paychecks</span><span class="amt">$60,000.00</span></div>
+</div>
