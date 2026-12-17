@@ -1,7 +1,20 @@
 # Muse HTML card skills
 
-Copy-paste HTML card designs for Muse chat, plus the `html_cards`
-skill that describes them. All amounts in examples are sample numbers.
+Copy-paste HTML card designs for Muse chat, plus the skills that
+describe them. All amounts in examples are sample numbers.
+
+## Skills
+
+- `skills/html_cards/SKILL.md` — card design rules: minimal, one
+  item per card, no scrolling, aligned amounts, honest totals.
+- `skills/firefly_finances/SKILL.md` — answering household money
+  questions from Firefly III: what Firefly is in plain language,
+  accounts and balances, cards, spending breakdowns, categories and
+  tags, comparisons, recent transactions, bills, and the write
+  lanes when two household Muses share one Firefly.
+
+Sync both skills together: designs without the finance rules, or
+rules without the designs, drift apart.
 
 ## Use a card on another Muse
 
@@ -14,6 +27,15 @@ all CSS inline, no external files, fonts, images, or scripts:
   month, largest first (discovery card: "Ask for any tag").
 - `cards/spending-categories-card-example.html` — all categories,
   largest first, reconciling exactly to Total spent.
+- `cards/finances-card-example.html` — period net / earned / spent
+  with one split bar.
+- `cards/balances-card-example.html` — balances grouped Checking /
+  Savings / Cash / Cards / Retirement / HSA / Home, net worth
+  including home value and home loan.
+- `cards/cards-card-example.html` — each card and its balance, with
+  next AutoPay line, reconciling to Total.
+- `cards/recent-transactions-card-example.html` — latest 8
+  transactions, plain, date headers, PENDING badges, no prompts.
 - `cards/phone-sharing-card-example.html` — shared phone-plan bill,
   who paid / who owes, per-line split.
   Design notes: `cards/phone-sharing-card-design.md`.

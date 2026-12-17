@@ -1,0 +1,31 @@
+<!-- Cards card example (sample data).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS exactly as-is. Replace only the SAMPLE DATA values with live
+  card balances you pulled yourself (e.g. from Firefly). Title is just
+  "Cards". Each row: card name, small muted next AutoPay line, balance.
+  Label an AutoPay amount as an estimate until a statement confirms it.
+  Verify the rows sum exactly to Total before sending.
+  Theme: --hatch-widget-* shell variables with light/dark fallbacks.
+  No external files, fonts, or scripts. -->
+<style>
+.cardscard{--mut:#6f6f76;--line:rgba(140,140,150,.55);box-sizing:border-box;background:var(--hatch-widget-surface,#fff);color:var(--hatch-widget-text,#111);border-radius:0;padding:14px 16px;max-width:520px;margin:0 auto;overflow:hidden;font-family:-apple-system,Inter,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){.cardscard{--mut:#a1a1aa}}
+.cardscard *{box-sizing:border-box;margin:0}
+.cardscard h1{font-size:22px;line-height:1.15;margin-bottom:8px}
+.cardscard .row{display:grid;grid-template-columns:1fr 130px;gap:10px;padding:6px 0;align-items:center;position:relative}
+.cardscard .row+.row::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid var(--line)}
+.cardscard .name{font-size:14px;white-space:nowrap}
+.cardscard .next{color:var(--hatch-widget-muted,var(--mut));font-size:12px;margin-top:1px}
+.cardscard .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.cardscard .total{display:grid;grid-template-columns:1fr 130px;gap:10px;padding:9px 0 0;margin-top:4px;border-top:1px solid var(--line);font-weight:700}
+.cardscard .total .name{font-size:15px}
+.cardscard .total .amt{font-size:16px}
+</style>
+<div class="cardscard">
+<h1>Cards</h1>
+<!-- SAMPLE DATA -->
+<div class="row"><div><div class="name">Everyday Rewards</div><div class="next">AutoPay Jan 21 · ~$1,450.00 est.</div></div><div class="amt">$1,800.00</div></div>
+<div class="row"><div><div class="name">Travel Miles</div><div class="next">AutoPay Jan 9 · ~$620.00 est.</div></div><div class="amt">$950.00</div></div>
+<div class="row"><div><div class="name">Store Card</div><div class="next">AutoPay Jan 15 · ~$300.00 est.</div></div><div class="amt">$450.00</div></div>
+<div class="total"><div class="name">Total</div><div class="amt">$3,200.00</div></div>
+</div>

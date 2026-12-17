@@ -1,0 +1,38 @@
+<!-- Recent transactions card example (sample data).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS exactly as-is. Replace only the SAMPLE DATA values with live
+  transactions you pulled yourself (e.g. from Firefly). Latest 8, plain:
+  bold date headers, muted account name, signed amounts, orange PENDING
+  badge for pending items. Never add unknown, uncategorized, needs-you,
+  or categorize prompts. This card is just recent transactions.
+  Theme: --hatch-widget-* shell variables with light/dark fallbacks.
+  No external files, fonts, or scripts. -->
+<style>
+.txcard{--mut:#6f6f76;--line:rgba(140,140,150,.55);box-sizing:border-box;background:var(--hatch-widget-surface,#fff);color:var(--hatch-widget-text,#111);border-radius:0;padding:14px 16px;max-width:520px;margin:0 auto;overflow:hidden;font-family:-apple-system,Inter,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){.txcard{--mut:#a1a1aa}}
+.txcard *{box-sizing:border-box;margin:0}
+.txcard h1{font-size:22px;line-height:1.15;margin-bottom:6px}
+.txcard .day{font-size:14px;font-weight:700;margin:10px 0 2px}
+.txcard .row{display:grid;grid-template-columns:1fr 110px;gap:10px;padding:5px 0;align-items:center;position:relative}
+.txcard .row+.row::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid var(--line)}
+.txcard .name{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txcard .acct{color:var(--hatch-widget-muted,var(--mut));font-size:12px;margin-top:1px}
+.txcard .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.txcard .in{color:#1e8449}
+.txcard .pend{display:inline-block;background:#e67e22;color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+</style>
+<div class="txcard">
+<h1>Transactions</h1>
+<!-- SAMPLE DATA -->
+<div class="day">Monday, Dec 15</div>
+<div class="row"><div><div class="name">Grocery Market<span class="pend">PENDING</span></div><div class="acct">Everyday Rewards</div></div><div class="amt">−$86.40</div></div>
+<div class="row"><div><div class="name">Electric Utility</div><div class="acct">Checking</div></div><div class="amt">−$112.00</div></div>
+<div class="row"><div><div class="name">Payroll</div><div class="acct">Checking</div></div><div class="amt in">+$3,600.00</div></div>
+<div class="day">Sunday, Dec 14</div>
+<div class="row"><div><div class="name">Coffee Shop</div><div class="acct">Travel Miles</div></div><div class="amt">−$14.25</div></div>
+<div class="row"><div><div class="name">Pharmacy</div><div class="acct">Everyday Rewards</div></div><div class="amt">−$32.10</div></div>
+<div class="row"><div><div class="name">Bookstore</div><div class="acct">Store Card</div></div><div class="amt">−$48.00</div></div>
+<div class="day">Saturday, Dec 13</div>
+<div class="row"><div><div class="name">Farmers Market</div><div class="acct">Cash</div></div><div class="amt">−$25.00</div></div>
+<div class="row"><div><div class="name">Streaming Service</div><div class="acct">Travel Miles</div></div><div class="amt">−$15.99</div></div>
+</div>

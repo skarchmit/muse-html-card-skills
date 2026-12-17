@@ -1,0 +1,8 @@
+name: "firefly_finances"
+title: "Firefly Finances"
+description: "Answer household money questions from Firefly III — accounts, balances, cards, spending breakdowns, categories, tags, comparisons, recent transactions, bills — as clean HTML cards, with plain-language explanations."
+category: "Finance"
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

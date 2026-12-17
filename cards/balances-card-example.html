@@ -1,0 +1,37 @@
+<!-- Balances card example (sample data).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS exactly as-is. Replace only the SAMPLE DATA values with live
+  balances you pulled yourself (e.g. from Firefly). Group by plain type:
+  Checking, Savings, Cash, Cards, Retirement, HSA, Home value, Home loan.
+  Net worth must include home value and home loan, or be labeled partial.
+  Verify the rows sum exactly to Net worth before sending.
+  Theme: --hatch-widget-* shell variables with light/dark fallbacks.
+  No external files, fonts, or scripts. -->
+<style>
+.balcard{--mut:#6f6f76;--line:rgba(140,140,150,.55);box-sizing:border-box;background:var(--hatch-widget-surface,#fff);color:var(--hatch-widget-text,#111);border-radius:0;padding:14px 16px;max-width:520px;margin:0 auto;overflow:hidden;font-family:-apple-system,Inter,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){.balcard{--mut:#a1a1aa}}
+.balcard *{box-sizing:border-box;margin:0}
+.balcard h1{font-size:22px;line-height:1.15}
+.balcard .sub{color:var(--hatch-widget-muted,var(--mut));font-size:13px;margin:2px 0 10px}
+.balcard .row{display:grid;grid-template-columns:1fr 130px;gap:10px;padding:5px 0;align-items:center;position:relative}
+.balcard .row+.row::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid var(--line)}
+.balcard .name{font-size:14px;white-space:nowrap}
+.balcard .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.balcard .neg{color:#c0392b}
+.balcard .total{display:grid;grid-template-columns:1fr 130px;gap:10px;padding:9px 0 0;margin-top:4px;border-top:1px solid var(--line);font-weight:700}
+.balcard .total .name{font-size:15px}
+.balcard .total .amt{font-size:16px}
+</style>
+<div class="balcard">
+<h1>Balances</h1><div class="sub">Sample data</div>
+<!-- SAMPLE DATA -->
+<div class="row"><div class="name">Checking</div><div class="amt">$8,400.00</div></div>
+<div class="row"><div class="name">Savings</div><div class="amt">$21,000.00</div></div>
+<div class="row"><div class="name">Cash</div><div class="amt">$500.00</div></div>
+<div class="row"><div class="name">Cards</div><div class="amt neg">−$3,200.00</div></div>
+<div class="row"><div class="name">Retirement</div><div class="amt">$98,000.00</div></div>
+<div class="row"><div class="name">HSA</div><div class="amt">$4,500.00</div></div>
+<div class="row"><div class="name">Home value</div><div class="amt">$650,000.00</div></div>
+<div class="row"><div class="name">Home loan</div><div class="amt neg">−$410,000.00</div></div>
+<div class="total"><div class="name">Net worth</div><div class="amt">$369,200.00</div></div>
+</div>
