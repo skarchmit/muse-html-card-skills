@@ -1,0 +1,137 @@
+<!-- Fidium bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS, layout, proportions, and animations exactly as-is; replace only
+  the history data. Source of truth is a Google Sheet, one tab per biller
+  (this card: "Bills - Fidium"): read the last 12 statement months (8 quarters for
+  Recology) from the sheet and rebuild the history array + static bar heights
+  from those rows. Do not re-parse statements to build the card. Statement
+  links come from the sheet's statement-link column; a row with no statement
+  shows gray "No statement" with no chevron. Bars are static HTML (JS-created
+  bars may not render); JS only handles scrub/selection. The main amount sets
+  instantly — never count it up or down. Design notes: cards/bill-card-design.md.
+-->
+<style>
+.fidium-card{--accent:#2196f3;--accent-muted:#64b5f6;--accent-hover:#42a5f5;--accent-active:#1976d2;--green:#248a3d;--red:#d70015;--grid:rgba(60,60,67,.12);--grid-dash:rgba(60,60,67,.09);box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;background:var(--hatch-widget-surface);color:var(--hatch-widget-text);padding:20px;max-width:520px;margin:0 auto;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+html[data-theme="dark"] .fidium-card{--accent:#42a5f5;--accent-muted:#64b5f6;--accent-hover:#90caf9;--accent-active:#2196f3;--green:#30d158;--red:#ff453a;--grid:rgba(235,235,245,.13);--grid-dash:rgba(235,235,245,.08)}
+.fidium-card *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.fidium-head{display:flex;align-items:center;justify-content:space-between}
+.fidium-brand{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:15px;font-weight:600;letter-spacing:-.01em}
+.fidium-statement{display:inline-flex;align-items:center;justify-content:flex-end;gap:2px;min-width:110px;color:var(--hatch-widget-muted);opacity:.75;font-size:14px;text-decoration:none;padding:4px 0 4px 8px;margin-right:-2px}
+.fidium-statement:hover{opacity:1}
+.fidium-statement.disabled{opacity:.45;pointer-events:none;cursor:default}
+.fidium-statement.disabled svg{display:none}
+.fidium-period{color:var(--hatch-widget-muted);font-size:13px;font-weight:500;margin:4px 0 10px}
+.fidium-hero{display:flex;align-items:baseline;gap:6px}
+.fidium-amount{font-size:36px;line-height:1.08;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fidium-status{color:var(--hatch-widget-muted);font-size:15px;font-weight:500}
+.fidium-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--hatch-widget-muted);font-size:13px;margin:4px 0 20px;font-variant-numeric:tabular-nums}
+.fidium-meta b{color:var(--hatch-widget-text);font-weight:600}
+.fidium-delta{font-weight:600}
+.fidium-plot{position:relative;height:132px;display:flex}
+.fidium-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.fidium-grid-row{display:flex;align-items:center}
+.fidium-grid-line{flex:1;height:1px;background:var(--grid)}
+.fidium-grid-line.dashed{height:0;background:none;border-bottom:1px dashed var(--grid-dash)}
+.fidium-y{width:38px;flex:none;padding-left:10px;text-align:right;color:var(--hatch-widget-muted);opacity:.8;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
+.fidium-bars{position:relative;z-index:1;flex:1;display:flex;align-items:stretch;justify-content:space-between;padding:7px 38px 7px 0;touch-action:none;cursor:pointer;outline:none}
+.fidium-bars:focus-visible{box-shadow:0 0 0 2px var(--hatch-widget-focus);border-radius:8px}
+.fidium-col{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px}
+.fidium-bar{width:100%;max-width:16px;min-height:12px;border-radius:999px;background:var(--accent-muted);transition:background-color .18s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+.fidium-col:hover .fidium-bar{background:var(--accent-hover)}
+.fidium-col.active .fidium-bar{background:var(--accent-active)}
+.fidium-col.scrubbing .fidium-bar{transform:scaleY(1.03)}
+.fidium-x{display:flex;justify-content:space-between;padding:8px 38px 0 0;color:var(--hatch-widget-muted);opacity:.8;font-size:11px;font-weight:500}
+@media (prefers-reduced-motion:reduce){.fidium-bar{transition:none}}
+</style>
+<main class="fidium-card" id="fidiumCard" aria-label="Fidium Internet Billing Summary">
+  <header class="fidium-head">
+    <div class="fidium-brand">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>
+      <span>Fidium</span>
+    </div>
+    <a class="fidium-statement" id="fidiumStatement" href="https://example.invalid/documents/102"><span id="fidiumStatementText">Statement</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 4.5 13 10 7.5 15.5"/></svg></a>
+  </header>
+  <p class="fidium-period" id="fidiumPeriod">Dec 15 – Jan 14</p>
+  <div class="fidium-hero"><span class="fidium-amount" id="fidiumAmount">$50.00</span><span class="fidium-status" id="fidiumStatus">due</span></div>
+  <div class="fidium-meta"><span><span id="fidiumPayLabel">AutoPay</span> <b id="fidiumPayDate">Jan 8</b></span><span aria-hidden="true">·</span><span class="fidium-delta" id="fidiumDelta" style="color:var(--green)">▼ $2.00</span><span id="fidiumDeltaContext">vs last month</span></div>
+  <div class="fidium-plot">
+    <div class="fidium-grid" aria-hidden="true">
+      <div class="fidium-grid-row"><div class="fidium-grid-line"></div><span class="fidium-y">$65</span></div>
+      <div class="fidium-grid-row"><div class="fidium-grid-line dashed"></div><span class="fidium-y"></span></div>
+      <div class="fidium-grid-row"><div class="fidium-grid-line"></div><span class="fidium-y">$40</span></div>
+    </div>
+    <div class="fidium-bars" id="fidiumBars" role="slider" aria-label="Monthly billing history" aria-valuemin="0" aria-valuemax="11" aria-valuenow="11" tabindex="0"><div class="fidium-col" aria-label="Feb ’26: $52.00"><div class="fidium-bar" style="width:14px;height:57px;min-height:14px;border-radius:999px;background:#64b5f6;flex:none"></div></div><div class="fidium-col" aria-label="Mar ’26: $52.00"><div class="fidium-bar" style="width:14px;height:57px;min-height:14px;border-radius:999px;background:#64b5f6;flex:none"></div></div><div class="fidium-col" aria-label="Apr ’26: $52.00"><div class="fidium-bar" style="width:14px;height:57px;min-height:14px;border-radius:999px;background:#64b5f6;flex:none"></div></div><div class="fidium-col" aria-label="May ’26: $52.00"><div class="fidium-bar" style="width:14px;height:57px;min-height:14px;border-radius:999px;background:#64b5f6;flex:none"></div></div><div class="fidium-col" aria-label="Jun ’26: $52.00"><div class="fidium-bar" style="width:14px;height:57px;min-height:14px;border-radius:999px;background:#64b5f6;flex:none"></div></div><div class="fidium-col" aria-label="Jul ’26: $52.00"><div class="fidium-bar" style="width:14px;height:57px;min-height:14px;border-radius:999px;background:#64b5f6;flex:none"></div></div><div class="fidium-col" aria-label="Aug ’26: $52.00"><div class="fidium-bar" style="width:14px;height:57px;min-height:14px;border-radius:999px;background:#64b5f6;flex:none"></div></div><div class="fidium-col" aria-label="Sep ’26: $64.00"><div class="fidium-bar" style="width:14px;height:113px;min-height:14px;border-radius:999px;background:#64b5f6;flex:none"></div></div><div class="fidium-col" aria-label="Oct ’26: $64.00"><div class="fidium-bar" style="width:14px;height:113px;min-height:14px;border-radius:999px;background:#64b5f6;flex:none"></div></div><div class="fidium-col" aria-label="Nov ’26: $64.00"><div class="fidium-bar" style="width:14px;height:113px;min-height:14px;border-radius:999px;background:#64b5f6;flex:none"></div></div><div class="fidium-col" aria-label="Dec ’26: $52.00"><div class="fidium-bar" style="width:14px;height:57px;min-height:14px;border-radius:999px;background:#64b5f6;flex:none"></div></div><div class="fidium-col active" aria-label="Jan ’27: $50.00"><div class="fidium-bar" style="width:14px;height:47px;min-height:14px;border-radius:999px;background:#1976d2;flex:none"></div></div></div>
+  </div>
+  <div class="fidium-x"><span>Feb ’26</span><span>Jul</span><span>Jan ’27</span></div>
+</main>
+<script>
+(function(){
+  var history=[
+    {month:"Feb ’26",period:"Jan 15 – Feb 14",amount:52.00,status:"paid",payLabel:"Paid",payDate:"Feb 8",delta:0.00},
+    {month:"Mar ’26",period:"Feb 15 – Mar 14",amount:52.00,status:"paid",payLabel:"Paid",payDate:"Mar 8",delta:0.00,docId:101},
+    {month:"Apr ’26",period:"Mar 15 – Apr 14",amount:52.00,status:"paid",payLabel:"Paid",payDate:"Apr 8",delta:0.00},
+    {month:"May ’26",period:"Apr 15 – May 14",amount:52.00,status:"paid",payLabel:"Paid",payDate:"May 8",delta:0.00},
+    {month:"Jun ’26",period:"May 15 – Jun 14",amount:52.00,status:"paid",payLabel:"Paid",payDate:"Jun 8",delta:0.00},
+    {month:"Jul ’26",period:"Jun 15 – Jul 14",amount:52.00,status:"paid",payLabel:"Paid",payDate:"Jul 8",delta:0.00},
+    {month:"Aug ’26",period:"Jul 15 – Aug 14",amount:52.00,status:"paid",payLabel:"Paid",payDate:"Aug 8",delta:0.00},
+    {month:"Sep ’26",period:"Aug 15 – Sep 14",amount:64.00,status:"paid",payLabel:"Paid",payDate:"Sep 8",delta:12.00},
+    {month:"Oct ’26",period:"Sep 15 – Oct 14",amount:64.00,status:"paid",payLabel:"Paid",payDate:"Oct 8",delta:0.00},
+    {month:"Nov ’26",period:"Oct 15 – Nov 14",amount:64.00,status:"paid",payLabel:"Paid",payDate:"Nov 8",delta:0.00},
+    {month:"Dec ’26",period:"Nov 15 – Dec 14",amount:52.00,status:"paid",payLabel:"Paid",payDate:"Dec 8",delta:-12.00},
+    {month:"Jan ’27",period:"Dec 15 – Jan 14",amount:50.00,status:"due",payLabel:"AutoPay",payDate:"Jan 8",delta:-2.00,docId:102}
+  ];
+  var MIN=40,MAX=65,DEFAULT=history.length-1;
+  var bars=document.getElementById('fidiumBars');
+  var state={selected:DEFAULT};
+  if(window.hatchWidget&&window.hatchWidget.getState){try{state=window.hatchWidget.getState({selected:DEFAULT})||state;}catch(e){}}
+  if(typeof state.selected!=='number'||state.selected<0||state.selected>=history.length)state={selected:DEFAULT};
+  var scrubbing=false;
+  function render(){
+    var i=state.selected,d=history[i];
+    Array.prototype.forEach.call(bars.children,function(col,j){
+      col.classList.toggle('active',j===i);
+      col.classList.toggle('scrubbing',scrubbing&&j===i);
+      var bar=col.firstElementChild;
+      if(bar)bar.style.background=(j===i)?'#1976d2':'#64b5f6';
+    });
+    bars.setAttribute('aria-valuenow',i);
+    bars.setAttribute('aria-valuetext',d.month+': $'+d.amount.toFixed(2));
+    document.getElementById('fidiumPeriod').textContent=d.period;
+    var stmt=document.getElementById('fidiumStatement');
+    var stmtText=document.getElementById('fidiumStatementText');
+    if(d.docId){stmtText.textContent='Statement';stmt.href='https://example.invalid/documents/'+d.docId;stmt.classList.remove('disabled');stmt.removeAttribute('aria-disabled');stmt.removeAttribute('tabindex');}
+    else{stmtText.textContent='No statement';stmt.removeAttribute('href');stmt.classList.add('disabled');stmt.setAttribute('aria-disabled','true');stmt.setAttribute('tabindex','-1');}
+    document.getElementById('fidiumAmount').textContent='$'+d.amount.toFixed(2);
+    document.getElementById('fidiumStatus').textContent=d.status;
+    document.getElementById('fidiumPayLabel').textContent=d.payLabel;
+    document.getElementById('fidiumPayDate').textContent=d.payDate;
+    var delta=document.getElementById('fidiumDelta'),ctx=document.getElementById('fidiumDeltaContext');
+    if(d.delta<0){delta.textContent='▼ $'+Math.abs(d.delta).toFixed(2);ctx.textContent='vs last month';delta.style.color='var(--green)';}
+    else if(d.delta>0){delta.textContent='▲ $'+d.delta.toFixed(2);ctx.textContent='vs last month';delta.style.color='var(--red)';}
+    else{delta.textContent='— $0.00';ctx.textContent='no change';delta.style.color='var(--hatch-widget-muted)';}
+  }
+  function select(i,persist){
+    if(i<0||i>=history.length)return;
+    state={selected:i};render();
+    if(persist&&window.hatchWidget&&window.hatchWidget.setState){try{window.hatchWidget.setState(state);}catch(e){}}
+  }
+  function indexFromX(x){
+    var r=bars.getBoundingClientRect(),plotWidth=r.width-38;
+    var rel=Math.max(0,Math.min(plotWidth-1,x-r.left));
+    return Math.floor(rel/(plotWidth/history.length));
+  }
+  bars.addEventListener('pointerdown',function(e){scrubbing=true;try{bars.setPointerCapture(e.pointerId);}catch(err){}select(indexFromX(e.clientX),false);});
+  bars.addEventListener('pointermove',function(e){if(!scrubbing)return;var i=indexFromX(e.clientX);if(i!==state.selected)select(i,false);});
+  function endScrub(){if(!scrubbing)return;scrubbing=false;select(state.selected,true);}
+  bars.addEventListener('pointerup',endScrub);
+  bars.addEventListener('pointercancel',endScrub);
+  bars.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();select(Math.max(0,state.selected-1),true);}
+    else if(e.key==='ArrowRight'){e.preventDefault();select(Math.min(history.length-1,state.selected+1),true);}
+  });
+  window.addEventListener('hatch-widget-state',function(e){
+    if(e.detail&&e.detail.state&&typeof e.detail.state.selected==='number'){state=e.detail.state;render();}
+  });
+  render();
+})();
+</script>

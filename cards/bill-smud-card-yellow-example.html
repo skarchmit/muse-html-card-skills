@@ -1,0 +1,146 @@
+<!-- SMUD (yellow option) bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS, layout, proportions, and animations exactly as-is; replace only
+  the history data. Source of truth is a Google Sheet, one tab per biller
+  (this card: "Bills - SMUD"): read the last 12 statement months (8 quarters for
+  Recology) from the sheet and rebuild the history array + static bar heights
+  from those rows. Do not re-parse statements to build the card. Statement
+  links come from the sheet's statement-link column; a row with no statement
+  shows gray "No statement" with no chevron. Bars are static HTML (JS-created
+  bars may not render); JS only handles scrub/selection. The main amount sets
+  instantly — never count it up or down. Design notes: cards/bill-card-design.md.
+-->
+<style>
+.smudy-card{--accent:#d99a00;--accent-muted:rgba(255,204,0,.62);--accent-hover:rgba(255,204,0,.82);--green:#248a3d;--red:#d70015;--grid:rgba(60,60,67,.12);--grid-dash:rgba(60,60,67,.09);box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;background:var(--hatch-widget-surface);color:var(--hatch-widget-text);padding:20px;max-width:520px;margin:0 auto;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+html[data-theme="dark"] .smudy-card{--accent:#ffcc00;--accent-muted:rgba(255,204,0,.62);--accent-hover:rgba(255,204,0,.82);--green:#30d158;--red:#ff453a;--grid:rgba(235,235,245,.13);--grid-dash:rgba(235,235,245,.08)}
+.smudy-card *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.smudy-head{display:flex;align-items:center;justify-content:space-between}
+.smudy-brand{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:15px;font-weight:600;letter-spacing:-.01em}
+.smudy-statement{display:inline-flex;align-items:center;justify-content:flex-end;gap:2px;min-width:110px;color:var(--hatch-widget-muted);opacity:.75;font-size:14px;text-decoration:none;padding:4px 0 4px 8px;margin-right:-2px}
+.smudy-statement:hover{opacity:1}
+.smudy-statement.disabled{opacity:.45;pointer-events:none;cursor:default}
+.smudy-statement.disabled svg{display:none}
+.smudy-period{color:var(--hatch-widget-muted);font-size:13px;font-weight:500;margin:4px 0 10px}
+.smudy-hero{display:flex;align-items:baseline;gap:6px}
+.smudy-amount{font-size:36px;line-height:1.08;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.smudy-status{color:var(--hatch-widget-muted);font-size:15px;font-weight:500}
+.smudy-kwh{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin:8px 0 2px;height:34px;font-variant-numeric:tabular-nums}.smudy-kwh div{min-width:0}.smudy-kwh span{display:block;color:var(--hatch-widget-muted);opacity:.8;font-size:9.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:13px}.smudy-kwh b{display:block;font-size:13px;font-weight:600;line-height:19px;white-space:nowrap}.smudy-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--hatch-widget-muted);font-size:13px;margin:4px 0 20px;font-variant-numeric:tabular-nums}
+.smudy-meta b{color:var(--hatch-widget-text);font-weight:600}
+.smudy-delta{font-weight:600}
+.smudy-plot{position:relative;height:132px;display:flex}
+.smudy-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.smudy-grid-row{display:flex;align-items:center}
+.smudy-grid-line{flex:1;height:1px;background:var(--grid)}
+.smudy-grid-line.dashed{height:0;background:none;border-bottom:1px dashed var(--grid-dash)}
+.smudy-y{width:38px;flex:none;padding-left:10px;text-align:right;color:var(--hatch-widget-muted);opacity:.8;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
+.smudy-bars{position:relative;z-index:1;flex:1;display:flex;align-items:stretch;justify-content:space-between;padding:7px 38px 7px 0;touch-action:none;cursor:pointer;outline:none}
+.smudy-bars:focus-visible{box-shadow:0 0 0 2px var(--hatch-widget-focus);border-radius:8px}
+.smudy-col{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px}
+.smudy-bar{width:14px;flex:none;min-height:14px;transform-origin:bottom;border-radius:999px;background:var(--accent-muted);transition:background-color .18s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+.smudy-col:hover .smudy-bar{background:var(--accent-hover)}
+.smudy-col.active .smudy-bar{background:var(--accent)}
+.smudy-col.scrubbing .smudy-bar{transform:scaleY(1.03)}
+.smudy-x{display:flex;justify-content:space-between;padding:8px 38px 0 0;color:var(--hatch-widget-muted);opacity:.8;font-size:11px;font-weight:500}
+@keyframes smudPop{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+.smudy-delta.pop{animation:smudPop .32s cubic-bezier(.34,1.56,.64,1)}
+.smudy-amount{display:inline-block;transform-origin:left bottom}
+.smudy-col.active .smudy-bar{animation:smudBounce .38s cubic-bezier(.34,1.8,.64,1)}
+@keyframes smudBounce{0%{transform:scaleY(.92)}55%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.smudy-bar{transition:none}.smudy-delta.pop,.smudy-col.active .smudy-bar{animation:none}}
+</style>
+<main class="smudy-card" id="smudyyCard" aria-label="SMUD Electric Billing Summary">
+  <header class="smudy-head">
+    <div class="smudy-brand">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+      <span>SMUD</span>
+    </div>
+    <a class="smudy-statement" id="smudyStatement" href="https://example.invalid/documents/106"><span id="smudyStatementText">Statement</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 4.5 13 10 7.5 15.5"/></svg></a>
+  </header>
+  <p class="smudy-period" id="smudyPeriod">Nov 11 – Dec 11</p>
+  <div class="smudy-hero"><span class="smudy-amount" id="smudyAmount">$118.00</span><span class="smudy-status" id="smudyStatus">due</span></div>
+  <div class="smudy-kwh"><div><span>Imported</span><b id="smudyUsed">800 kWh</b></div><div><span>Generated</span><b id="smudyGen">300 kWh</b></div><div><span>Exported</span><b id="smudyExp">180 kWh</b></div><div><span>Total used</span><b id="smudyTotal">920 kWh</b></div></div><div class="smudy-meta"><span><span id="smudyPayLabel">AutoPay</span> <b id="smudyPayDate">Jan 13</b></span><span aria-hidden="true">·</span><span class="smudy-delta" id="smudyDelta" style="color:var(--red)">▲ $76.00</span><span id="smudyDeltaContext">vs last month</span></div>
+  <div class="smudy-plot">
+    <div class="smudy-grid" aria-hidden="true">
+      <div class="smudy-grid-row"><div class="smudy-grid-line"></div><span class="smudy-y">$160</span></div>
+      <div class="smudy-grid-row"><div class="smudy-grid-line dashed"></div><span class="smudy-y"></span></div>
+      <div class="smudy-grid-row"><div class="smudy-grid-line"></div><span class="smudy-y">$0</span></div>
+    </div>
+    <div class="smudy-bars" id="smudyBars" role="slider" aria-label="Monthly billing history" aria-valuemin="0" aria-valuemax="11" aria-valuenow="11" tabindex="0"><div class="smudy-col" aria-label="Jan ’26: $140.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:103px;min-height:14px;border-radius:999px;background:#f2b705;flex:none"></div></div><div class="smudy-col" aria-label="Feb ’26: $100.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:74px;min-height:14px;border-radius:999px;background:#f2b705;flex:none"></div></div><div class="smudy-col" aria-label="Mar ’26: $75.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:55px;min-height:14px;border-radius:999px;background:#f2b705;flex:none"></div></div><div class="smudy-col" aria-label="Apr ’26: $40.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:30px;min-height:14px;border-radius:999px;background:#f2b705;flex:none"></div></div><div class="smudy-col" aria-label="May ’26: $30.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:22px;min-height:14px;border-radius:999px;background:#f2b705;flex:none"></div></div><div class="smudy-col" aria-label="Jun ’26: $30.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:22px;min-height:14px;border-radius:999px;background:#f2b705;flex:none"></div></div><div class="smudy-col" aria-label="Jul ’26: $32.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:24px;min-height:14px;border-radius:999px;background:#f2b705;flex:none"></div></div><div class="smudy-col" aria-label="Aug ’26: $80.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:59px;min-height:14px;border-radius:999px;background:#f2b705;flex:none"></div></div><div class="smudy-col" aria-label="Sep ’26: $78.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:58px;min-height:14px;border-radius:999px;background:#f2b705;flex:none"></div></div><div class="smudy-col" aria-label="Oct ’26: $65.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:48px;min-height:14px;border-radius:999px;background:#f2b705;flex:none"></div></div><div class="smudy-col" aria-label="Nov ’26: $42.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:31px;min-height:14px;border-radius:999px;background:#f2b705;flex:none"></div></div><div class="smudy-col active" aria-label="Dec ’26: $118.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="smudy-bar" style="width:14px;height:87px;min-height:14px;border-radius:999px;background:#c47f00;flex:none"></div></div></div>
+  </div>
+  <div class="smudy-x"><span>Jan ’26</span><span>Jun</span><span>Dec ’26</span></div>
+</main>
+<script>
+(function(){
+  var history=[
+    {month:"Jan ’26",period:"Jan ’26 bill",amount:140.00,status:"paid",payLabel:"Paid",payDate:"Jan 19",delta:0.00,docId:101},
+    {month:"Feb ’26",period:"Jan 14 – Feb 12",amount:100.00,status:"paid",payLabel:"Paid",payDate:"Feb 19",delta:-40.00,docId:102,kwh:[900,250,150]},
+    {month:"Mar ’26",period:"Mar ’26 bill",amount:75.00,status:"paid",payLabel:"Paid",payDate:"Mar 20",delta:-25.00,docId:103},
+    {month:"Apr ’26",period:"Apr ’26 bill",amount:40.00,status:"paid",payLabel:"Paid",payDate:"Apr 20",delta:-35.00},
+    {month:"May ’26",period:"May ’26 bill",amount:30.00,status:"paid",payLabel:"Paid",payDate:"May 19",delta:-10.00},
+    {month:"Jun ’26",period:"Jun ’26 bill",amount:30.00,status:"paid",payLabel:"Paid",payDate:"Jun 18",delta:0.00},
+    {month:"Jul ’26",period:"Jul ’26 bill",amount:32.00,status:"paid",payLabel:"Paid",payDate:"Jul 20",delta:2.00,docId:104},
+    {month:"Aug ’26",period:"Jul 15 – Aug 12",amount:80.00,status:"paid",payLabel:"Paid",payDate:"Aug 17",delta:48.00,docId:105,kwh:[700,450,300]},
+    {month:"Sep ’26",period:"Sep ’26 bill",amount:78.00,status:"paid",payLabel:"Paid",payDate:"Sep 17",delta:-2.00},
+    {month:"Oct ’26",period:"Oct ’26 bill",amount:65.00,status:"paid",payLabel:"Paid",payDate:"Oct 16",delta:-13.00},
+    {month:"Nov ’26",period:"Nov ’26 bill",amount:42.00,status:"paid",payLabel:"Paid",payDate:"Nov 16",delta:-23.00},
+    {month:"Dec ’26",period:"Nov 11 – Dec 11",amount:118.00,status:"due",payLabel:"AutoPay",payDate:"Jan 13",delta:76.00,docId:106,kwh:[550,600,400]}
+  ];
+  var MIN=0,MAX=160,DEFAULT=history.length-1;
+  var bars=document.getElementById('smudyBars');
+  var state={selected:DEFAULT};
+  if(window.hatchWidget&&window.hatchWidget.getState){try{state=window.hatchWidget.getState({selected:DEFAULT})||state;}catch(e){}}
+  if(typeof state.selected!=='number'||state.selected<0||state.selected>=history.length)state={selected:DEFAULT};
+  var scrubbing=false;
+  function render(){
+    var i=state.selected,d=history[i];
+    Array.prototype.forEach.call(bars.children,function(col,j){
+      col.classList.toggle('active',j===i);
+      col.classList.toggle('scrubbing',scrubbing&&j===i);
+      if(col.firstChild)col.firstChild.style.background=(j===i?'#c47f00':'#f2b705');
+    });
+    bars.setAttribute('aria-valuenow',i);
+    bars.setAttribute('aria-valuetext',d.month+': $'+d.amount.toFixed(2));
+    document.getElementById('smudyPeriod').textContent=d.period;
+    var stmt=document.getElementById('smudyStatement');
+    var stmtText=document.getElementById('smudyStatementText');
+    if(d.docId){stmtText.textContent='Statement';stmt.href='https://example.invalid/documents/'+d.docId;stmt.classList.remove('disabled');stmt.removeAttribute('aria-disabled');stmt.removeAttribute('tabindex');}
+    else{stmtText.textContent='No statement';stmt.removeAttribute('href');stmt.classList.add('disabled');stmt.setAttribute('aria-disabled','true');stmt.setAttribute('tabindex','-1');}
+    animateAmount(d.amount);
+    var k=d.kwh||[null,null,null];var tot=(k[0]==null||k[1]==null||k[2]==null)?null:k[0]+k[1]-k[2];var vals=[k[0],k[1],k[2],tot];['smudyUsed','smudyGen','smudyExp','smudyTotal'].forEach(function(id,j){document.getElementById(id).textContent=vals[j]==null?'— kWh':vals[j]+' kWh';});
+    document.getElementById('smudyStatus').textContent=d.status;
+    document.getElementById('smudyPayLabel').textContent=d.payLabel;
+    document.getElementById('smudyPayDate').textContent=d.payDate;
+    var delta=document.getElementById('smudyDelta'),ctx=document.getElementById('smudyDeltaContext');
+    if(d.delta<0){delta.textContent='▼ $'+Math.abs(d.delta).toFixed(2);ctx.textContent='vs last month';delta.style.color='var(--green)';}
+    else if(d.delta>0){delta.textContent='▲ $'+d.delta.toFixed(2);ctx.textContent='vs last month';delta.style.color='var(--red)';}
+    else{delta.textContent='— $0.00';ctx.textContent='no change';delta.style.color='var(--hatch-widget-muted)';}
+    delta.classList.remove('pop');void delta.offsetWidth;delta.classList.add('pop');
+  }
+  var shownAmount=history[DEFAULT].amount,animId=null;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateAmount(target){var el=document.getElementById('smudyAmount');shownAmount=target;el.textContent='$'+target.toFixed(2);el.style.transform='';}
+  function select(i,persist){
+    if(i<0||i>=history.length)return;
+    state={selected:i};render();
+    if(persist&&window.hatchWidget&&window.hatchWidget.setState){try{window.hatchWidget.setState(state);}catch(e){}}
+  }
+  function indexFromX(x){
+    var r=bars.getBoundingClientRect(),plotWidth=r.width-38;
+    var rel=Math.max(0,Math.min(plotWidth-1,x-r.left));
+    return Math.floor(rel/(plotWidth/history.length));
+  }
+  bars.addEventListener('pointerdown',function(e){scrubbing=true;try{bars.setPointerCapture(e.pointerId);}catch(err){}select(indexFromX(e.clientX),false);});
+  bars.addEventListener('pointermove',function(e){if(!scrubbing)return;var i=indexFromX(e.clientX);if(i!==state.selected)select(i,false);});
+  function endScrub(){if(!scrubbing)return;scrubbing=false;select(state.selected,true);}
+  bars.addEventListener('pointerup',endScrub);
+  bars.addEventListener('pointercancel',endScrub);
+  bars.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();select(Math.max(0,state.selected-1),true);}
+    else if(e.key==='ArrowRight'){e.preventDefault();select(Math.min(history.length-1,state.selected+1),true);}
+  });
+  window.addEventListener('hatch-widget-state',function(e){
+    if(e.detail&&e.detail.state&&typeof e.detail.state.selected==='number'){state=e.detail.state;render();}
+  });
+  render();
+})();
+</script>

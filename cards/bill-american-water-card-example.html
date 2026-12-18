@@ -1,0 +1,133 @@
+<!-- American Water bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS, layout, proportions, and animations exactly as-is; replace only
+  the history data. Source of truth is a Google Sheet, one tab per biller
+  (this card: "Bills - American Water"): read the last 12 statement months (8 quarters for
+  Recology) from the sheet and rebuild the history array + static bar heights
+  from those rows. Do not re-parse statements to build the card. Statement
+  links come from the sheet's statement-link column; a row with no statement
+  shows gray "No statement" with no chevron. Bars are static HTML (JS-created
+  bars may not render); JS only handles scrub/selection. The main amount sets
+  instantly — never count it up or down. Design notes: cards/bill-card-design.md.
+-->
+<style>
+.amw-card{--accent:#0097a7;--accent-muted:rgba(0,151,167,.48);--accent-hover:rgba(0,151,167,.68);--green:#248a3d;--red:#d70015;--grid:rgba(60,60,67,.12);--grid-dash:rgba(60,60,67,.09);box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;background:var(--hatch-widget-surface);color:var(--hatch-widget-text);padding:20px;max-width:520px;margin:0 auto;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+html[data-theme="dark"] .amw-card{--accent:#2dd4d8;--accent-muted:rgba(0,151,167,.55);--accent-hover:rgba(0,151,167,.72);--green:#30d158;--red:#ff453a;--grid:rgba(235,235,245,.13);--grid-dash:rgba(235,235,245,.08)}
+.amw-card *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.amw-head{display:flex;align-items:center;justify-content:space-between}
+.amw-brand{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:15px;font-weight:600;letter-spacing:-.01em}
+.amw-statement{display:inline-flex;align-items:center;justify-content:flex-end;gap:2px;min-width:110px;color:var(--hatch-widget-muted);opacity:.75;font-size:14px;text-decoration:none;padding:4px 0 4px 8px;margin-right:-2px}
+.amw-statement:hover{opacity:1}
+.amw-statement.disabled{opacity:.45;pointer-events:none;cursor:default}
+.amw-statement.disabled svg{display:none}
+.amw-period{color:var(--hatch-widget-muted);font-size:13px;font-weight:500;margin:4px 0 10px}
+.amw-hero{display:flex;align-items:baseline;gap:6px}
+.amw-amount{font-size:36px;line-height:1.08;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.amw-status{color:var(--hatch-widget-muted);font-size:15px;font-weight:500}
+.amw-kwh{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin:8px 0 2px;height:34px;font-variant-numeric:tabular-nums}.amw-kwh div{min-width:0}.amw-kwh span{display:block;color:var(--hatch-widget-muted);opacity:.8;font-size:9.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:13px}.amw-kwh b{display:block;font-size:13px;font-weight:600;line-height:19px;white-space:nowrap}.amw-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--hatch-widget-muted);font-size:13px;margin:4px 0 20px;font-variant-numeric:tabular-nums}
+.amw-meta b{color:var(--hatch-widget-text);font-weight:600}
+.amw-delta{font-weight:600}
+.amw-plot{position:relative;height:132px;display:flex}
+.amw-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.amw-grid-row{display:flex;align-items:center}
+.amw-grid-line{flex:1;height:1px;background:var(--grid)}
+.amw-grid-line.dashed{height:0;background:none;border-bottom:1px dashed var(--grid-dash)}
+.amw-y{width:38px;flex:none;padding-left:10px;text-align:right;color:var(--hatch-widget-muted);opacity:.8;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
+.amw-bars{position:relative;z-index:1;flex:1;display:flex;align-items:stretch;justify-content:space-between;padding:7px 38px 7px 0;touch-action:none;cursor:pointer;outline:none}
+.amw-bars:focus-visible{box-shadow:0 0 0 2px var(--hatch-widget-focus);border-radius:8px}
+.amw-col{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px}
+.amw-bar{width:14px;flex:none;min-height:14px;transform-origin:bottom;border-radius:999px;background:var(--accent-muted);transition:background-color .18s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+.amw-col:hover .amw-bar{background:var(--accent-hover)}
+.amw-col.active .amw-bar{background:var(--accent)}
+.amw-col.scrubbing .amw-bar{transform:scaleY(1.03)}
+.amw-x{display:flex;justify-content:space-between;padding:8px 38px 0 0;color:var(--hatch-widget-muted);opacity:.8;font-size:11px;font-weight:500}
+@keyframes amwPop{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+.amw-delta.pop{animation:amwPop .32s cubic-bezier(.34,1.56,.64,1)}
+.amw-amount{display:inline-block;transform-origin:left bottom}
+.amw-col.active .amw-bar{animation:amwBounce .38s cubic-bezier(.34,1.8,.64,1)}
+@keyframes amwBounce{0%{transform:scaleY(.92)}55%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.amw-bar{transition:none}.amw-delta.pop,.amw-col.active .amw-bar{animation:none}}
+</style>
+<main class="amw-card" id="amwpCard" aria-label="American Water Billing Summary">
+  <header class="amw-head">
+    <div class="amw-brand">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.7c3.2 4.1 6.5 8.3 6.5 12a6.5 6.5 0 1 1-13 0c0-3.7 3.3-7.9 6.5-12z"/></svg>
+      <span>American Water</span>
+    </div>
+    <a class="amw-statement" id="amwStatement" href="https://example.invalid/documents/108"><span id="amwStatementText">Statement</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 4.5 13 10 7.5 15.5"/></svg></a>
+  </header>
+  <p class="amw-period" id="amwPeriod">Nov 13 – Dec 14</p>
+  <div class="amw-hero"><span class="amw-amount" id="amwAmount">$84.00</span><span class="amw-status" id="amwStatus">due</span></div>
+  <div class="amw-kwh" style="grid-template-columns:1fr 1fr 1fr"><div><span>Usage</span><b id="amwUsed">4,000 gal</b></div><div><span>Last year</span><b id="amwGen">2,500 gal</b></div><div><span>Days</span><b id="amwExp">30</b></div></div><div class="amw-meta"><span><span id="amwPayLabel">AutoPay</span> <b id="amwPayDate">Jan 7</b></span><span aria-hidden="true">·</span><span class="amw-delta" id="amwDelta" style="color:var(--red)">▲ $4.00</span><span id="amwDeltaContext">vs last month</span></div>
+  <div class="amw-plot">
+    <div class="amw-grid" aria-hidden="true">
+      <div class="amw-grid-row"><div class="amw-grid-line"></div><span class="amw-y">$110</span></div>
+      <div class="amw-grid-row"><div class="amw-grid-line dashed"></div><span class="amw-y"></span></div>
+      <div class="amw-grid-row"><div class="amw-grid-line"></div><span class="amw-y">$0</span></div>
+    </div>
+    <div class="amw-bars" id="amwBars" role="slider" aria-label="Monthly billing history" aria-valuemin="0" aria-valuemax="11" aria-valuenow="11" tabindex="0"><div class="amw-col" aria-label="Jan ’26: $70.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:75px;min-height:14px;border-radius:999px;background:#35c4c9;flex:none"></div></div><div class="amw-col" aria-label="Feb ’26: $76.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:82px;min-height:14px;border-radius:999px;background:#35c4c9;flex:none"></div></div><div class="amw-col" aria-label="Mar ’26: $80.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:86px;min-height:14px;border-radius:999px;background:#35c4c9;flex:none"></div></div><div class="amw-col" aria-label="Apr ’26: $82.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:88px;min-height:14px;border-radius:999px;background:#35c4c9;flex:none"></div></div><div class="amw-col" aria-label="May ’26: $86.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:92px;min-height:14px;border-radius:999px;background:#35c4c9;flex:none"></div></div><div class="amw-col" aria-label="Jun ’26: $84.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:90px;min-height:14px;border-radius:999px;background:#35c4c9;flex:none"></div></div><div class="amw-col" aria-label="Jul ’26: $88.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:94px;min-height:14px;border-radius:999px;background:#35c4c9;flex:none"></div></div><div class="amw-col" aria-label="Aug ’26: $96.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:103px;min-height:14px;border-radius:999px;background:#35c4c9;flex:none"></div></div><div class="amw-col" aria-label="Sep ’26: $92.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:99px;min-height:14px;border-radius:999px;background:#35c4c9;flex:none"></div></div><div class="amw-col" aria-label="Oct ’26: $90.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:97px;min-height:14px;border-radius:999px;background:#35c4c9;flex:none"></div></div><div class="amw-col" aria-label="Nov ’26: $80.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:86px;min-height:14px;border-radius:999px;background:#35c4c9;flex:none"></div></div><div class="amw-col active" aria-label="Dec ’26: $84.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="amw-bar" style="width:14px;height:90px;min-height:14px;border-radius:999px;background:#0097a7;flex:none"></div></div></div>
+  </div>
+  <div class="amw-x"><span>Jan ’26</span><span>Jun</span><span>Dec ’26</span></div>
+</main>
+<script>
+(function(){
+  var history=[{"month": "Jan ’26", "period": "Dec 16 – Jan 13", "amount": 70.00, "status": "paid", "payLabel": "Paid", "payDate": "Feb 6", "delta": 0.00, "docId": 101, "usage": [2500,2000,30]}, {"month": "Feb ’26", "period": "Jan 14 – Feb 11", "amount": 76.00, "status": "paid", "payLabel": "Paid", "payDate": "Mar 9", "delta": 6.00, "docId": 102, "usage": [3000,2000,30]}, {"month": "Mar ’26", "period": "Feb 12 – Mar 12", "amount": 80.00, "status": "paid", "payLabel": "Paid", "payDate": "Apr 7", "delta": 4.00, "docId": 103, "usage": [3200,1500,30]}, {"month": "Apr ’26", "period": "Mar 13 – Apr 14", "amount": 82.00, "status": "paid", "payLabel": "Paid", "payDate": "May 8", "delta": 2.00, "docId": 104, "usage": [3400,2200,30]}, {"month": "May ’26", "period": "Apr 15 – May 13", "amount": 86.00, "status": "paid", "payLabel": "Paid", "payDate": "Jun 8", "delta": 4.00, "docId": 105, "usage": [3800,4500,30]}, {"month": "Jun ’26", "period": "Jun ’26 bill", "amount": 84.00, "status": "paid", "payLabel": "Paid", "payDate": "Jul 9", "delta": -2.00}, {"month": "Jul ’26", "period": "Jun 16 – Jul 15", "amount": 88.00, "status": "paid", "payLabel": "Paid", "payDate": "Aug 10", "delta": 4.00, "docId": 106, "usage": [4000,3000,30]}, {"month": "Aug ’26", "period": "Jul 16 – Aug 13", "amount": 96.00, "status": "paid", "payLabel": "Paid", "payDate": "Sep 8", "delta": 8.00, "docId": 107, "usage": [6000,3500,30]}, {"month": "Sep ’26", "period": "Sep ’26 bill", "amount": 92.00, "status": "paid", "payLabel": "Paid", "payDate": "Oct 9", "delta": -4.00}, {"month": "Oct ’26", "period": "Oct ’26 bill", "amount": 90.00, "status": "paid", "payLabel": "Paid", "payDate": "Nov 7", "delta": -2.00}, {"month": "Nov ’26", "period": "Nov ’26 bill", "amount": 80.00, "status": "paid", "payLabel": "Paid", "payDate": "Dec 8", "delta": -10.00}, {"month": "Dec ’26", "period": "Nov 13 – Dec 14", "amount": 84.00, "status": "due", "payLabel": "AutoPay", "payDate": "Jan 7", "delta": 4.00, "docId": 108, "usage": [4000,2500,30]}];
+  var MIN=0,MAX=110,DEFAULT=history.length-1;
+  var bars=document.getElementById('amwBars');
+  var state={selected:DEFAULT};
+  if(window.hatchWidget&&window.hatchWidget.getState){try{state=window.hatchWidget.getState({selected:DEFAULT})||state;}catch(e){}}
+  if(typeof state.selected!=='number'||state.selected<0||state.selected>=history.length)state={selected:DEFAULT};
+  var scrubbing=false;
+  function render(){
+    var i=state.selected,d=history[i];
+    Array.prototype.forEach.call(bars.children,function(col,j){
+      col.classList.toggle('active',j===i);
+      col.classList.toggle('scrubbing',scrubbing&&j===i);
+      if(col.firstChild)col.firstChild.style.background=(j===i?'#0097a7':'#35c4c9');
+    });
+    bars.setAttribute('aria-valuenow',i);
+    bars.setAttribute('aria-valuetext',d.month+': $'+d.amount.toFixed(2));
+    document.getElementById('amwPeriod').textContent=d.period;
+    var stmt=document.getElementById('amwStatement');
+    var stmtText=document.getElementById('amwStatementText');
+    if(d.docId){stmtText.textContent='Statement';stmt.href='https://example.invalid/documents/'+d.docId;stmt.classList.remove('disabled');stmt.removeAttribute('aria-disabled');stmt.removeAttribute('tabindex');}
+    else{stmtText.textContent='No statement';stmt.removeAttribute('href');stmt.classList.add('disabled');stmt.setAttribute('aria-disabled','true');stmt.setAttribute('tabindex','-1');}
+    animateAmount(d.amount);
+    var u=d.usage||[null,null,null];var vals=[u[0]==null?'— gal':u[0].toLocaleString()+' gal',u[1]==null?'— gal':u[1].toLocaleString()+' gal',u[2]==null?'—':u[2]];['amwUsed','amwGen','amwExp'].forEach(function(id,j){document.getElementById(id).textContent=vals[j];});
+    document.getElementById('amwStatus').textContent=d.status;
+    document.getElementById('amwPayLabel').textContent=d.payLabel;
+    document.getElementById('amwPayDate').textContent=d.payDate;
+    var delta=document.getElementById('amwDelta'),ctx=document.getElementById('amwDeltaContext');
+    if(d.delta<0){delta.textContent='▼ $'+Math.abs(d.delta).toFixed(2);ctx.textContent='vs last month';delta.style.color='var(--green)';}
+    else if(d.delta>0){delta.textContent='▲ $'+d.delta.toFixed(2);ctx.textContent='vs last month';delta.style.color='var(--red)';}
+    else{delta.textContent='— $0.00';ctx.textContent='no change';delta.style.color='var(--hatch-widget-muted)';}
+    delta.classList.remove('pop');void delta.offsetWidth;delta.classList.add('pop');
+  }
+  var shownAmount=history[DEFAULT].amount,animId=null;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateAmount(target){var el=document.getElementById('amwAmount');shownAmount=target;el.textContent='$'+target.toFixed(2);el.style.transform='';}
+  function select(i,persist){
+    if(i<0||i>=history.length)return;
+    state={selected:i};render();
+    if(persist&&window.hatchWidget&&window.hatchWidget.setState){try{window.hatchWidget.setState(state);}catch(e){}}
+  }
+  function indexFromX(x){
+    var r=bars.getBoundingClientRect(),plotWidth=r.width-38;
+    var rel=Math.max(0,Math.min(plotWidth-1,x-r.left));
+    return Math.floor(rel/(plotWidth/history.length));
+  }
+  bars.addEventListener('pointerdown',function(e){scrubbing=true;try{bars.setPointerCapture(e.pointerId);}catch(err){}select(indexFromX(e.clientX),false);});
+  bars.addEventListener('pointermove',function(e){if(!scrubbing)return;var i=indexFromX(e.clientX);if(i!==state.selected)select(i,false);});
+  function endScrub(){if(!scrubbing)return;scrubbing=false;select(state.selected,true);}
+  bars.addEventListener('pointerup',endScrub);
+  bars.addEventListener('pointercancel',endScrub);
+  bars.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();select(Math.max(0,state.selected-1),true);}
+    else if(e.key==='ArrowRight'){e.preventDefault();select(Math.min(history.length-1,state.selected+1),true);}
+  });
+  window.addEventListener('hatch-widget-state',function(e){
+    if(e.detail&&e.detail.state&&typeof e.detail.state.selected==='number'){state=e.detail.state;render();}
+  });
+  render();
+})();
+</script>

@@ -1,0 +1,129 @@
+<!-- Recology bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS, layout, proportions, and animations exactly as-is; replace only
+  the history data. Source of truth is a Google Sheet, one tab per biller
+  (this card: "Bills - Recology"): read the last 12 statement months (8 quarters for
+  Recology) from the sheet and rebuild the history array + static bar heights
+  from those rows. Do not re-parse statements to build the card. Statement
+  links come from the sheet's statement-link column; a row with no statement
+  shows gray "No statement" with no chevron. Bars are static HTML (JS-created
+  bars may not render); JS only handles scrub/selection. The main amount sets
+  instantly — never count it up or down. Design notes: cards/bill-card-design.md.
+-->
+<style>
+.rec-card{--accent:#8b5a2b;--green:#248a3d;--red:#d70015;--grid:rgba(60,60,67,.12);--grid-dash:rgba(60,60,67,.09);box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;background:var(--hatch-widget-surface);color:var(--hatch-widget-text);padding:20px;max-width:520px;margin:0 auto;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+html[data-theme="dark"] .rec-card{--accent:#d29a5b;--green:#30d158;--red:#ff453a;--grid:rgba(235,235,245,.13);--grid-dash:rgba(235,235,245,.08)}
+.rec-card *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.rec-head{display:flex;align-items:center;justify-content:space-between}
+.rec-brand{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:15px;font-weight:600;letter-spacing:-.01em}
+.rec-statement{display:inline-flex;align-items:center;justify-content:flex-end;gap:2px;min-width:110px;color:var(--hatch-widget-muted);opacity:.75;font-size:14px;text-decoration:none;padding:4px 0 4px 8px;margin-right:-2px}
+.rec-statement:hover{opacity:1}
+.rec-statement.disabled{opacity:.45;pointer-events:none;cursor:default}
+.rec-statement.disabled svg{display:none}
+.rec-period{color:var(--hatch-widget-muted);font-size:13px;font-weight:500;margin:4px 0 10px}
+.rec-hero{display:flex;align-items:baseline;gap:6px}
+.rec-amount{font-size:36px;line-height:1.08;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:inline-block;transform-origin:left bottom}
+.rec-status{color:var(--hatch-widget-muted);font-size:15px;font-weight:500}
+.rec-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--hatch-widget-muted);font-size:13px;margin:6px 0 20px;font-variant-numeric:tabular-nums}
+.rec-meta b{color:var(--hatch-widget-text);font-weight:600}
+.rec-delta{font-weight:600}
+.rec-plot{position:relative;height:132px;display:flex}
+.rec-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.rec-grid-row{display:flex;align-items:center}
+.rec-grid-line{flex:1;height:1px;background:var(--grid)}
+.rec-grid-line.dashed{height:0;background:none;border-bottom:1px dashed var(--grid-dash)}
+.rec-y{width:38px;flex:none;padding-left:10px;text-align:right;color:var(--hatch-widget-muted);opacity:.8;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
+.rec-bars{position:relative;z-index:1;flex:1;display:flex;align-items:stretch;justify-content:space-between;padding:7px 38px 7px 0;touch-action:none;cursor:pointer;outline:none}
+.rec-bars:focus-visible{box-shadow:0 0 0 2px var(--hatch-widget-focus);border-radius:8px}
+.rec-col{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px}
+.rec-bar{width:20px;flex:none;min-height:18px;transform-origin:bottom;border-radius:999px;transition:background-color .18s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+.rec-col.scrubbing .rec-bar{transform:scaleY(1.03)}
+.rec-x{display:flex;justify-content:space-between;padding:8px 38px 0 0;color:var(--hatch-widget-muted);opacity:.8;font-size:11px;font-weight:500}
+@keyframes recPop{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+.rec-delta.pop{animation:recPop .32s cubic-bezier(.34,1.56,.64,1)}
+.rec-col.active .rec-bar{animation:recBounce .38s cubic-bezier(.34,1.8,.64,1)}
+@keyframes recBounce{0%{transform:scaleY(.92)}55%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.rec-bar{transition:none}.rec-delta.pop,.rec-col.active .rec-bar{animation:none}}
+</style>
+<main class="rec-card" id="recCard" aria-label="Recology Trash Billing Summary">
+  <header class="rec-head">
+    <div class="rec-brand">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>
+      <span>Recology</span>
+    </div>
+    <a class="rec-statement" id="recStatement" href="https://example.invalid/documents/107"><span id="recStatementText">Statement</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 4.5 13 10 7.5 15.5"/></svg></a>
+  </header>
+  <p class="rec-period" id="recPeriod">Oct – Dec 2026</p>
+  <div class="rec-hero"><span class="rec-amount" id="recAmount">$129.00</span><span class="rec-status">paid</span></div>
+  <div class="rec-meta"><span>Paid <b id="recPayDate">Oct 5</b></span><span aria-hidden="true">·</span><span class="rec-delta" id="recDelta" style="color:var(--red)">▲ $9.00</span><span id="recDeltaContext">vs last quarter</span><span aria-hidden="true">·</span><span id="recPerMonth">$43.00/mo</span></div>
+  <div class="rec-plot">
+    <div class="rec-grid" aria-hidden="true">
+      <div class="rec-grid-row"><div class="rec-grid-line"></div><span class="rec-y">$140</span></div>
+      <div class="rec-grid-row"><div class="rec-grid-line dashed"></div><span class="rec-y"></span></div>
+      <div class="rec-grid-row"><div class="rec-grid-line"></div><span class="rec-y">$100</span></div>
+    </div>
+    <div class="rec-bars" id="recBars" role="slider" aria-label="Quarterly billing history" aria-valuemin="0" aria-valuemax="7" aria-valuenow="7" tabindex="0"><div class="rec-col" aria-label="Q1 ’25: $114.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="rec-bar" style="width:20px;height:41px;min-height:18px;border-radius:999px;background:#c08a4e;flex:none"></div></div><div class="rec-col" aria-label="Q2 ’25: $114.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="rec-bar" style="width:20px;height:41px;min-height:18px;border-radius:999px;background:#c08a4e;flex:none"></div></div><div class="rec-col" aria-label="Q3 ’25: $120.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="rec-bar" style="width:20px;height:59px;min-height:18px;border-radius:999px;background:#c08a4e;flex:none"></div></div><div class="rec-col" aria-label="Q4 ’25: $120.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="rec-bar" style="width:20px;height:59px;min-height:18px;border-radius:999px;background:#c08a4e;flex:none"></div></div><div class="rec-col" aria-label="Q1 ’26: $120.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="rec-bar" style="width:20px;height:59px;min-height:18px;border-radius:999px;background:#c08a4e;flex:none"></div></div><div class="rec-col" aria-label="Q2 ’26: $120.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="rec-bar" style="width:20px;height:59px;min-height:18px;border-radius:999px;background:#c08a4e;flex:none"></div></div><div class="rec-col" aria-label="Q3 ’26: $120.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="rec-bar" style="width:20px;height:59px;min-height:18px;border-radius:999px;background:#c08a4e;flex:none"></div></div><div class="rec-col active" aria-label="Q4 ’26: $129.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="rec-bar" style="width:20px;height:86px;min-height:18px;border-radius:999px;background:#8b5a2b;flex:none"></div></div></div>
+  </div>
+  <div class="rec-x"><span>Q1 ’25</span><span>Q4 ’25</span><span>Q4 ’26</span></div>
+</main>
+<script>
+(function(){
+  var history=[{"q": "Q1 \u201925", "period": "Jan \u2013 Mar 2025", "amount": 114.00, "payDate": "Jan 6", "docId": 101, "delta": null}, {"q": "Q2 \u201925", "period": "Apr \u2013 Jun 2025", "amount": 114.00, "payDate": "Apr 2", "docId": 102, "delta": 0.00}, {"q": "Q3 \u201925", "period": "Jul \u2013 Sep 2025", "amount": 120.00, "payDate": "Jul 2", "docId": 103, "delta": 6.00}, {"q": "Q4 \u201925", "period": "Oct \u2013 Dec 2025", "amount": 120.00, "payDate": "Oct 2", "docId": 104, "delta": 0.00}, {"q": "Q1 \u201926", "period": "Jan \u2013 Mar 2026", "amount": 120.00, "payDate": "Jan 2", "docId": null, "delta": 0.00}, {"q": "Q2 \u201926", "period": "Apr \u2013 Jun 2026", "amount": 120.00, "payDate": "Apr 1", "docId": 105, "delta": 0.00}, {"q": "Q3 \u201926", "period": "Jul \u2013 Sep 2026", "amount": 120.00, "payDate": "Jul 6", "docId": 106, "delta": 0.00}, {"q": "Q4 \u201926", "period": "Oct \u2013 Dec 2026", "amount": 129.00, "payDate": "Oct 5", "docId": 107, "delta": 9.00}];
+  var DEFAULT=history.length-1;
+  var bars=document.getElementById('recBars');
+  var state={selected:DEFAULT};
+  if(window.hatchWidget&&window.hatchWidget.getState){try{state=window.hatchWidget.getState({selected:DEFAULT})||state;}catch(e){}}
+  if(typeof state.selected!=='number'||state.selected<0||state.selected>=history.length)state={selected:DEFAULT};
+  var scrubbing=false;
+  function render(){
+    var i=state.selected,d=history[i];
+    Array.prototype.forEach.call(bars.children,function(col,j){
+      col.classList.toggle('active',j===i);
+      col.classList.toggle('scrubbing',scrubbing&&j===i);
+      if(col.firstChild)col.firstChild.style.background=(j===i?'#8b5a2b':'#c08a4e');
+    });
+    bars.setAttribute('aria-valuenow',i);
+    bars.setAttribute('aria-valuetext',d.q+': $'+d.amount.toFixed(2));
+    document.getElementById('recPeriod').textContent=d.period;
+    var stmt=document.getElementById('recStatement');
+    var stmtText=document.getElementById('recStatementText');
+    if(d.docId){stmtText.textContent='Statement';stmt.href='https://example.invalid/documents/'+d.docId;stmt.classList.remove('disabled');stmt.removeAttribute('aria-disabled');stmt.removeAttribute('tabindex');}
+    else{stmtText.textContent='No statement';stmt.removeAttribute('href');stmt.classList.add('disabled');stmt.setAttribute('aria-disabled','true');stmt.setAttribute('tabindex','-1');}
+    animateAmount(d.amount);
+    document.getElementById('recPayDate').textContent=d.payDate;
+    document.getElementById('recPerMonth').textContent='$'+(d.amount/3).toFixed(2)+'/mo';
+    var delta=document.getElementById('recDelta'),ctx=document.getElementById('recDeltaContext');
+    if(d.delta===null){delta.textContent='—';ctx.textContent='first shown';delta.style.color='var(--hatch-widget-muted)';}
+    else if(d.delta<0){delta.textContent='▼ $'+Math.abs(d.delta).toFixed(2);ctx.textContent='vs last quarter';delta.style.color='var(--green)';}
+    else if(d.delta>0){delta.textContent='▲ $'+d.delta.toFixed(2);ctx.textContent='vs last quarter';delta.style.color='var(--red)';}
+    else{delta.textContent='— $0.00';ctx.textContent='no change';delta.style.color='var(--hatch-widget-muted)';}
+    delta.classList.remove('pop');void delta.offsetWidth;delta.classList.add('pop');
+  }
+  var shownAmount=history[DEFAULT].amount,animId=null;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateAmount(target){var el=document.getElementById('recAmount');shownAmount=target;el.textContent='$'+target.toFixed(2);el.style.transform='';}
+  function select(i,persist){
+    if(i<0||i>=history.length)return;
+    state={selected:i};render();
+    if(persist&&window.hatchWidget&&window.hatchWidget.setState){try{window.hatchWidget.setState(state);}catch(e){}}
+  }
+  function indexFromX(x){
+    var r=bars.getBoundingClientRect(),plotWidth=r.width-38;
+    var rel=Math.max(0,Math.min(plotWidth-1,x-r.left));
+    return Math.floor(rel/(plotWidth/history.length));
+  }
+  bars.addEventListener('pointerdown',function(e){scrubbing=true;try{bars.setPointerCapture(e.pointerId);}catch(err){}select(indexFromX(e.clientX),false);});
+  bars.addEventListener('pointermove',function(e){if(!scrubbing)return;var i=indexFromX(e.clientX);if(i!==state.selected)select(i,false);});
+  function endScrub(){if(!scrubbing)return;scrubbing=false;select(state.selected,true);}
+  bars.addEventListener('pointerup',endScrub);
+  bars.addEventListener('pointercancel',endScrub);
+  bars.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();select(Math.max(0,state.selected-1),true);}
+    else if(e.key==='ArrowRight'){e.preventDefault();select(Math.min(history.length-1,state.selected+1),true);}
+  });
+  window.addEventListener('hatch-widget-state',function(e){
+    if(e.detail&&e.detail.state&&typeof e.detail.state.selected==='number'){state=e.detail.state;render();}
+  });
+  render();
+})();
+</script>

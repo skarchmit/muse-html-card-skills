@@ -42,11 +42,27 @@ all CSS inline, no external files, fonts, images, or scripts:
   including home value and home loan.
 - `cards/cards-card-example.html` — each card and its balance, with
   next AutoPay line, reconciling to Total.
-- `cards/recent-transactions-card-example.html` — latest 8
-  transactions, plain, date headers, PENDING badges, no prompts.
+- `cards/recent-transactions-card-example.html` — Latest transactions:
+  latest 8, plain, full month-name date headers, bold merchants, pale
+  peach PENDING badge in its own center column, split transactions
+  grouped as one row, no prompts.
+- `cards/split-transaction-detail-card-example.html` — split detail,
+  only when the human asks to see the items; Total matches the grouped
+  Latest transactions row.
 - `cards/phone-sharing-card-example.html` — shared phone-plan bill,
   who paid / who owes, per-line split.
   Design notes: `cards/phone-sharing-card-design.md`.
+- Bill cards, one per biller, same Apple Health–style template with
+  12-month scrub-able bars (8 quarters for Recology), built from a
+  Google Sheet tab per biller — read the sheet, never re-parse
+  statements: `cards/bill-fidium-card-example.html`,
+  `cards/bill-smud-card-purple-example.html` (yellow option:
+  `cards/bill-smud-card-yellow-example.html`),
+  `cards/bill-recology-card-example.html`,
+  `cards/bill-american-water-card-example.html`,
+  `cards/bill-t-mobile-card-example.html`,
+  `cards/bill-pge-card-example.html`.
+  Design notes + sheet columns: `cards/bill-card-design.md`.
 
 Steps for the other Muse:
 

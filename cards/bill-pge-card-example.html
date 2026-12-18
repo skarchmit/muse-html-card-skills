@@ -1,0 +1,133 @@
+<!-- PG&E bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS, layout, proportions, and animations exactly as-is; replace only
+  the history data. Source of truth is a Google Sheet, one tab per biller
+  (this card: "Bills - PG&E"): read the last 12 statement months (8 quarters for
+  Recology) from the sheet and rebuild the history array + static bar heights
+  from those rows. Do not re-parse statements to build the card. Statement
+  links come from the sheet's statement-link column; a row with no statement
+  shows gray "No statement" with no chevron. Bars are static HTML (JS-created
+  bars may not render); JS only handles scrub/selection. The main amount sets
+  instantly — never count it up or down. Design notes: cards/bill-card-design.md.
+-->
+<style>
+.pge-card{--accent:#e65100;--accent-muted:rgba(230,81,0,.45);--accent-hover:rgba(230,81,0,.45);--green:#248a3d;--red:#d70015;--grid:rgba(60,60,67,.12);--grid-dash:rgba(60,60,67,.09);box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;background:var(--hatch-widget-surface);color:var(--hatch-widget-text);padding:20px;max-width:520px;margin:0 auto;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+html[data-theme="dark"] .pge-card{--accent:#e65100;--accent-muted:rgba(230,81,0,.45);--accent-hover:rgba(230,81,0,.45);--green:#30d158;--red:#ff453a;--grid:rgba(235,235,245,.13);--grid-dash:rgba(235,235,245,.08)}
+.pge-card *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.pge-head{display:flex;align-items:center;justify-content:space-between}
+.pge-brand{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:15px;font-weight:600;letter-spacing:-.01em}
+.pge-statement{display:inline-flex;align-items:center;justify-content:flex-end;gap:2px;min-width:110px;color:var(--hatch-widget-muted);opacity:.75;font-size:14px;text-decoration:none;padding:4px 0 4px 8px;margin-right:-2px}
+.pge-statement:hover{opacity:1}
+.pge-statement.disabled{opacity:.45;pointer-events:none;cursor:default}
+.pge-statement.disabled svg{display:none}
+.pge-period{color:var(--hatch-widget-muted);font-size:13px;font-weight:500;margin:4px 0 10px}
+.pge-hero{display:flex;align-items:baseline;gap:6px}
+.pge-amount{font-size:36px;line-height:1.08;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pge-status{color:var(--hatch-widget-muted);font-size:15px;font-weight:500}
+.pge-kwh{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin:8px 0 2px;height:34px;font-variant-numeric:tabular-nums}.pge-kwh div{min-width:0}.pge-kwh span{display:block;color:var(--hatch-widget-muted);opacity:.8;font-size:9.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:13px}.pge-kwh b{display:block;font-size:13px;font-weight:600;line-height:19px;white-space:nowrap}.pge-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--hatch-widget-muted);font-size:13px;margin:4px 0 20px;font-variant-numeric:tabular-nums}
+.pge-meta b{color:var(--hatch-widget-text);font-weight:600}
+.pge-delta{font-weight:600}
+.pge-plot{position:relative;height:132px;display:flex}
+.pge-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.pge-grid-row{display:flex;align-items:center}
+.pge-grid-line{flex:1;height:1px;background:var(--grid)}
+.pge-grid-line.dashed{height:0;background:none;border-bottom:1px dashed var(--grid-dash)}
+.pge-y{width:38px;flex:none;padding-left:10px;text-align:right;color:var(--hatch-widget-muted);opacity:.8;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
+.pge-bars{position:relative;z-index:1;flex:1;display:flex;align-items:stretch;justify-content:space-between;padding:7px 38px 7px 0;touch-action:none;cursor:pointer;outline:none}
+.pge-bars:focus-visible{box-shadow:0 0 0 2px var(--hatch-widget-focus);border-radius:8px}
+.pge-col{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px}
+.pge-bar{width:14px;flex:none;min-height:14px;transform-origin:bottom;border-radius:999px;background:var(--accent-muted);transition:background-color .18s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+.pge-col:hover .pge-bar{background:var(--accent-hover)}
+.pge-col.active .pge-bar{background:var(--accent)}
+.pge-col.scrubbing .pge-bar{transform:scaleY(1.03)}
+.pge-x{display:flex;justify-content:space-between;padding:8px 38px 0 0;color:var(--hatch-widget-muted);opacity:.8;font-size:11px;font-weight:500}
+@keyframes pgePop{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+.pge-delta.pop{animation:pgePop .32s cubic-bezier(.34,1.56,.64,1)}
+.pge-amount{display:inline-block;transform-origin:left bottom}
+.pge-col.active .pge-bar{animation:pgeBounce .38s cubic-bezier(.34,1.8,.64,1)}
+@keyframes pgeBounce{0%{transform:scaleY(.92)}55%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.pge-bar{transition:none}.pge-delta.pop,.pge-col.active .pge-bar{animation:none}}
+</style>
+<main class="pge-card" id="pgepCard" aria-label="PG&E Billing Summary">
+  <header class="pge-head">
+    <div class="pge-brand">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2c.5 4-2 6-3.5 8C8 12 7 13.5 7 15.5A5 5 0 0 0 17 15.5c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5.5-3.5-.5-7.5-2-11z"/></svg>
+      <span>PG&E</span>
+    </div>
+    <a class="pge-statement disabled" aria-disabled="true" tabindex="-1" id="pgeStatement"><span id="pgeStatementText">No statement</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 4.5 13 10 7.5 15.5"/></svg></a>
+  </header>
+  <p class="pge-period" id="pgePeriod">Dec ’26 bill</p>
+  <div class="pge-hero"><span class="pge-amount" id="pgeAmount">$15.00</span><span class="pge-status" id="pgeStatus">paid</span></div>
+  <div class="pge-kwh" style="grid-template-columns:1fr 1fr"><div><span>Usage</span><b id="pge0">— therms</b></div><div><span>Type</span><b id="pge1">Natural gas</b></div></div><div class="pge-meta"><span><span id="pgePayLabel">Paid</span> <b id="pgePayDate">Dec 9</b></span><span aria-hidden="true">·</span><span class="pge-delta" id="pgeDelta" style="color:var(--red)">▲ $1.00</span><span id="pgeDeltaContext">vs last month</span></div>
+  <div class="pge-plot">
+    <div class="pge-grid" aria-hidden="true">
+      <div class="pge-grid-row"><div class="pge-grid-line"></div><span class="pge-y">$25</span></div>
+      <div class="pge-grid-row"><div class="pge-grid-line dashed"></div><span class="pge-y"></span></div>
+      <div class="pge-grid-row"><div class="pge-grid-line"></div><span class="pge-y">$0</span></div>
+    </div>
+    <div class="pge-bars" id="pgeBars" role="slider" aria-label="Monthly billing history" aria-valuemin="0" aria-valuemax="11" aria-valuenow="11" tabindex="0"><div class="pge-col" aria-label="Jan ’26: $16.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:76px;min-height:14px;border-radius:999px;background:#ff8a50;flex:none"></div></div><div class="pge-col" aria-label="Feb ’26: $15.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:71px;min-height:14px;border-radius:999px;background:#ff8a50;flex:none"></div></div><div class="pge-col" aria-label="Mar ’26: $14.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:66px;min-height:14px;border-radius:999px;background:#ff8a50;flex:none"></div></div><div class="pge-col" aria-label="Apr ’26: $13.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:61px;min-height:14px;border-radius:999px;background:#ff8a50;flex:none"></div></div><div class="pge-col" aria-label="May ’26: $15.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:71px;min-height:14px;border-radius:999px;background:#ff8a50;flex:none"></div></div><div class="pge-col" aria-label="Jun ’26: $11.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:52px;min-height:14px;border-radius:999px;background:#ff8a50;flex:none"></div></div><div class="pge-col" aria-label="Jul ’26: $9.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:42px;min-height:14px;border-radius:999px;background:#ff8a50;flex:none"></div></div><div class="pge-col" aria-label="Aug ’26: $10.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:47px;min-height:14px;border-radius:999px;background:#ff8a50;flex:none"></div></div><div class="pge-col" aria-label="Sep ’26: $18.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:85px;min-height:14px;border-radius:999px;background:#ff8a50;flex:none"></div></div><div class="pge-col" aria-label="Oct ’26: $12.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:57px;min-height:14px;border-radius:999px;background:#ff8a50;flex:none"></div></div><div class="pge-col" aria-label="Nov ’26: $14.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:66px;min-height:14px;border-radius:999px;background:#ff8a50;flex:none"></div></div><div class="pge-col active" aria-label="Dec ’26: $15.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="pge-bar" style="width:14px;height:71px;min-height:14px;border-radius:999px;background:#d84315;flex:none"></div></div></div>
+  </div>
+  <div class="pge-x"><span>Jan ’26</span><span>Jun</span><span>Dec ’26</span></div>
+</main>
+<script>
+(function(){
+  var history=[{"month": "Jan \u201926", "period": "Jan \u201926 bill", "amount": 16.00, "status": "paid", "payLabel": "Paid", "payDate": "Jan 9", "delta": 0.00, "cells": ["6 therms", "Natural gas"], "docId": 101}, {"month": "Feb \u201926", "period": "Feb \u201926 bill", "amount": 15.00, "status": "paid", "payLabel": "Paid", "payDate": "Feb 11", "delta": -1.00, "cells": ["\u2014 therms", "Natural gas"], "docId": 102}, {"month": "Mar \u201926", "period": "Mar \u201926 bill", "amount": 14.00, "status": "paid", "payLabel": "Paid", "payDate": "Mar 11", "delta": -1.00, "cells": ["\u2014 therms", "Natural gas"]}, {"month": "Apr \u201926", "period": "Apr \u201926 bill", "amount": 13.00, "status": "paid", "payLabel": "Paid", "payDate": "\u2014", "delta": -1.00, "cells": ["\u2014 therms", "Natural gas"]}, {"month": "May \u201926", "period": "May \u201926 bill", "amount": 15.00, "status": "paid", "payLabel": "Paid", "payDate": "\u2014", "delta": 2.00, "cells": ["7 therms", "Natural gas"], "docId": 103}, {"month": "Jun \u201926", "period": "Jun \u201926 bill", "amount": 11.00, "status": "paid", "payLabel": "Paid", "payDate": "\u2014", "delta": -4.00, "cells": ["\u2014 therms", "Natural gas"]}, {"month": "Jul \u201926", "period": "Jul \u201926 bill", "amount": 9.00, "status": "paid", "payLabel": "Paid", "payDate": "\u2014", "delta": -2.00, "cells": ["\u2014 therms", "Natural gas"]}, {"month": "Aug \u201926", "period": "Aug \u201926 bill", "amount": 10.00, "status": "paid", "payLabel": "Paid", "payDate": "Aug 7", "delta": 1.00, "cells": ["4 therms", "Natural gas"], "docId": 104}, {"month": "Sep \u201926", "period": "Sep \u201926 bill", "amount": 18.00, "status": "paid", "payLabel": "Paid", "payDate": "Sep 10", "delta": 8.00, "cells": ["\u2014 therms", "Natural gas"]}, {"month": "Oct \u201926", "period": "Oct \u201926 bill", "amount": 12.00, "status": "paid", "payLabel": "Paid", "payDate": "Oct 7", "delta": -6.00, "cells": ["\u2014 therms", "Natural gas"]}, {"month": "Nov \u201926", "period": "Nov \u201926 bill", "amount": 14.00, "status": "paid", "payLabel": "Paid", "payDate": "Nov 6", "delta": 2.00, "cells": ["\u2014 therms", "Natural gas"]}, {"month": "Dec \u201926", "period": "Dec \u201926 bill", "amount": 15.00, "status": "paid", "payLabel": "Paid", "payDate": "Dec 9", "delta": 1.00, "cells": ["\u2014 therms", "Natural gas"]}];
+  var MIN=0,MAX=25,DEFAULT=history.length-1;
+  var bars=document.getElementById('pgeBars');
+  var state={selected:DEFAULT};
+  if(window.hatchWidget&&window.hatchWidget.getState){try{state=window.hatchWidget.getState({selected:DEFAULT})||state;}catch(e){}}
+  if(typeof state.selected!=='number'||state.selected<0||state.selected>=history.length)state={selected:DEFAULT};
+  var scrubbing=false;
+  function render(){
+    var i=state.selected,d=history[i];
+    Array.prototype.forEach.call(bars.children,function(col,j){
+      col.classList.toggle('active',j===i);
+      col.classList.toggle('scrubbing',scrubbing&&j===i);
+      if(col.firstChild)col.firstChild.style.background=(j===i?'#e65100':'#ff8a50');
+    });
+    bars.setAttribute('aria-valuenow',i);
+    bars.setAttribute('aria-valuetext',d.month+': $'+d.amount.toFixed(2));
+    document.getElementById('pgePeriod').textContent=d.period;
+    var stmt=document.getElementById('pgeStatement');
+    var stmtText=document.getElementById('pgeStatementText');
+    if(d.docId){stmtText.textContent='Statement';stmt.href='https://example.invalid/documents/'+d.docId;stmt.classList.remove('disabled');stmt.removeAttribute('aria-disabled');stmt.removeAttribute('tabindex');}
+    else{stmtText.textContent='No statement';stmt.removeAttribute('href');stmt.classList.add('disabled');stmt.setAttribute('aria-disabled','true');stmt.setAttribute('tabindex','-1');}
+    animateAmount(d.amount);
+    var vals=d.cells||[];["pge0", "pge1"].forEach(function(id,j){document.getElementById(id).textContent=vals[j]||'—';});
+    document.getElementById('pgeStatus').textContent=d.status;
+    document.getElementById('pgePayLabel').textContent=d.payLabel;
+    document.getElementById('pgePayDate').textContent=d.payDate;
+    var delta=document.getElementById('pgeDelta'),ctx=document.getElementById('pgeDeltaContext');
+    if(d.delta<0){delta.textContent='▼ $'+Math.abs(d.delta).toFixed(2);ctx.textContent='vs last month';delta.style.color='var(--green)';}
+    else if(d.delta>0){delta.textContent='▲ $'+d.delta.toFixed(2);ctx.textContent='vs last month';delta.style.color='var(--red)';}
+    else{delta.textContent='— $0.00';ctx.textContent='no change';delta.style.color='var(--hatch-widget-muted)';}
+    delta.classList.remove('pop');void delta.offsetWidth;delta.classList.add('pop');
+  }
+  var shownAmount=history[DEFAULT].amount,animId=null;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateAmount(target){var el=document.getElementById('pgeAmount');shownAmount=target;el.textContent='$'+target.toFixed(2);el.style.transform='';}
+  function select(i,persist){
+    if(i<0||i>=history.length)return;
+    state={selected:i};render();
+    if(persist&&window.hatchWidget&&window.hatchWidget.setState){try{window.hatchWidget.setState(state);}catch(e){}}
+  }
+  function indexFromX(x){
+    var r=bars.getBoundingClientRect(),plotWidth=r.width-38;
+    var rel=Math.max(0,Math.min(plotWidth-1,x-r.left));
+    return Math.floor(rel/(plotWidth/history.length));
+  }
+  bars.addEventListener('pointerdown',function(e){scrubbing=true;try{bars.setPointerCapture(e.pointerId);}catch(err){}select(indexFromX(e.clientX),false);});
+  bars.addEventListener('pointermove',function(e){if(!scrubbing)return;var i=indexFromX(e.clientX);if(i!==state.selected)select(i,false);});
+  function endScrub(){if(!scrubbing)return;scrubbing=false;select(state.selected,true);}
+  bars.addEventListener('pointerup',endScrub);
+  bars.addEventListener('pointercancel',endScrub);
+  bars.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();select(Math.max(0,state.selected-1),true);}
+    else if(e.key==='ArrowRight'){e.preventDefault();select(Math.min(history.length-1,state.selected+1),true);}
+  });
+  window.addEventListener('hatch-widget-state',function(e){
+    if(e.detail&&e.detail.state&&typeof e.detail.state.selected==='number'){state=e.detail.state;render();}
+  });
+  render();
+})();
+</script>
