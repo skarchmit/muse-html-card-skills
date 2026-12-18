@@ -49,6 +49,9 @@ all CSS inline, no external files, fonts, images, or scripts:
 - `cards/split-transaction-detail-card-example.html` — split detail,
   only when the human asks to see the items; Total matches the grouped
   Latest transactions row.
+- `cards/muse-usage-card-example.html` — Muse usage: today's weekly %
+  huge, reset line, one bar per day (last 14 days) with 0%/100% axis
+  labels, additional-tokens row.
 - `cards/phone-sharing-card-example.html` — shared phone-plan bill,
   who paid / who owes, per-line split.
   Design notes: `cards/phone-sharing-card-design.md`.
