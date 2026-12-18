@@ -22,6 +22,12 @@ carrier line (USPS/UPS/… or "Ordered <date>" before shipping); right
 side is the bold date or delivery window, a status pill under it, and a
 chevron when the row taps through. Whole row is the tap target.
 
+Generic Package row: when the sender/contents must stay hidden, the
+bold label is only "Package" and the carrier only (e.g. UPS) may show
+under it — no sender, contents, store, tracking, or order detail. It is
+a plain row: not tappable, no chevron, no link; the date/window and
+status pill still show.
+
 Status pills: green = Out for delivery, indigo = On the way, neutral =
 Not shipped yet. Keep the pill text to the carrier's actual state; never
 invent a window or date the carrier has not given.
@@ -36,7 +42,8 @@ Rules that matter:
   real scan, address, or sender name to this repo.
 - Package/order rows link to the carrier tracking or order page. In
   examples links point at `example.invalid`; never show a tracking or
-  order number as card text.
+  order number as card text. The generic "Package" row is the
+  exception: carrier only (e.g. UPS), no link and no chevron.
 - Delivered items clear off the active cards (archive them in the
   underlying tracker); a card with nothing in it is not sent.
 - Keep the exact CSS/proportions when copying; replace only the data.

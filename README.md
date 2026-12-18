@@ -70,7 +70,9 @@ all CSS inline, no external files, fonts, images, or scripts:
   source label: [cards/mail-today-card-example.html](cards/mail-today-card-example.html) (arriving today;
   envelope rows expand to the carrier scan), [cards/mail-coming-card-example.html](cards/mail-coming-card-example.html)
   (on the way / not shipped yet), [cards/mail-outgoing-card-example.html](cards/mail-outgoing-card-example.html)
-  (rare, updates only).
+  (rare, updates only). A generic "Package" row (sender/contents
+  hidden) shows the carrier only, e.g. UPS — no sender, contents,
+  store, tracking, or order detail, and it is not tappable.
   Design notes: [cards/mail-card-design.md](cards/mail-card-design.md).
 
 Steps for the other Muse:
@@ -113,12 +115,13 @@ hub link can sit top-right in private use.
 ![Phone sharing card preview](previews/phone-sharing-card.svg)
 
 **Mail — Today** — arriving today; envelope rows expand to the scan,
-package rows show the delivery window and status pill.
+package rows show the delivery window and status pill; a generic
+"Package" row shows the carrier only (UPS).
 
 ![Mail Today card preview](previews/mail-today-card.svg)
 
 **Mail — Coming** — on the way with date + window, or ordered and
-not shipped yet.
+not shipped yet; a generic "Package" row shows the carrier only (UPS).
 
 ![Mail Coming card preview](previews/mail-coming-card.svg)
 
