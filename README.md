@@ -67,11 +67,11 @@ all CSS inline, no external files, fonts, images, or scripts:
   `cards/bill-pge-card-example.html`.
   Design notes + sheet columns: `cards/bill-card-design.md`.
 - Mail cards, three separate cards in the same Apple HIG template, no
-  source label: `cards/mail-today-card-example.html` (arriving today;
-  envelope rows expand to the carrier scan), `cards/mail-coming-card-example.html`
-  (on the way / not shipped yet), `cards/mail-outgoing-card-example.html`
+  source label: [cards/mail-today-card-example.html](cards/mail-today-card-example.html) (arriving today;
+  envelope rows expand to the carrier scan), [cards/mail-coming-card-example.html](cards/mail-coming-card-example.html)
+  (on the way / not shipped yet), [cards/mail-outgoing-card-example.html](cards/mail-outgoing-card-example.html)
   (rare, updates only).
-  Design notes: `cards/mail-card-design.md`.
+  Design notes: [cards/mail-card-design.md](cards/mail-card-design.md).
 
 Steps for the other Muse:
 
@@ -112,6 +112,20 @@ hub link can sit top-right in private use.
 
 ![Phone sharing card preview](previews/phone-sharing-card.svg)
 
+**Mail — Today** — arriving today; envelope rows expand to the scan,
+package rows show the delivery window and status pill.
+
+![Mail Today card preview](previews/mail-today-card.svg)
+
+**Mail — Coming** — on the way with date + window, or ordered and
+not shipped yet.
+
+![Mail Coming card preview](previews/mail-coming-card.svg)
+
+**Mail — Outgoing** — rare, updates only.
+
+![Mail Outgoing card preview](previews/mail-outgoing-card.svg)
+
 
 ## Live cards, fake data
 
@@ -120,14 +134,18 @@ current live design and proportions, with only the data replaced by
 sample numbers. Scrubbing data must never rebuild, shrink, or
 genericize the layout. Whenever a live card design changes, update
 its repo example and preview in the same change, copying the design
-exactly.
+exactly. Always update this README in the same commit: every card
+sample gets a linked entry in the list above and a preview under
+"What the cards look like" — a sample pushed without its README
+entry and preview is not done.
 
 ## Updating
 
 A private hub/catalog can stay the day-to-day home; this repo is the
 versioned source for card designs. Copy design, not data. When a card
-or skill changes, commit the scrubbed design here and update the
-catalog at the same time. Never commit tokens, passwords, account
+or skill changes, commit the scrubbed design here, update this
+README (linked list entry + preview), and update the catalog at
+the same time. Never commit tokens, passwords, account
 numbers, addresses, or real finance data.
 
 ## License

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="300" viewBox="0 0 390 300" font-family="-apple-system,Inter,system-ui,sans-serif">
+<rect width="390" height="300" fill="#ffffff"/>
+<g fill="none" stroke="#5856d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="26" width="20" height="16" rx="3.5"/><path d="m26.5 28.5 8.4 5.9a2 2 0 0 0 2.2 0l8.4-5.9"/></g>
+<text x="51" y="41" font-size="16" font-weight="600" fill="#5856d6">Mail</text>
+<text x="366" y="42" font-size="17" font-weight="600" fill="#111" text-anchor="end">2</text>
+<text x="24" y="82" font-size="12" font-weight="700" letter-spacing="0.5" fill="#5856d6">COMING</text>
+<line x1="24" x2="366" y1="92" y2="92" stroke="rgba(60,60,67,0.16)"/>
+<text x="24" y="118" font-size="16" font-weight="600" fill="#111">Sample Kitchen Store</text>
+<text x="24" y="138" font-size="13.5" fill="#6f6f76">Wooden spoon + tea towel</text>
+<text x="24" y="156" font-size="12.5" font-weight="500" fill="#9a9aa0">UPS</text>
+<text x="348" y="116" font-size="14.5" font-weight="600" fill="#111" text-anchor="end">Wed, Mar 19</text>
+<text x="348" y="135" font-size="13" font-weight="500" fill="#111" text-anchor="end">9:00 AM–1:00 PM</text>
+<rect x="264" y="141" width="84" height="20" rx="10" fill="#e9e9fb"/><text x="306" y="155" font-size="11" font-weight="600" fill="#5856d6" text-anchor="middle">On the way</text>
+<text x="366" y="124" font-size="18" fill="#b8b8be">›</text>
+<line x1="24" x2="366" y1="182" y2="182" stroke="rgba(60,60,67,0.16)"/>
+<text x="24" y="204" font-size="16" font-weight="600" fill="#111">Example Market</text>
+<text x="24" y="224" font-size="13.5" fill="#6f6f76">2 items: 1 Notebook, 1 Pen</text>
+<text x="24" y="242" font-size="12.5" font-weight="500" fill="#9a9aa0">Ordered March 10</text>
+<text x="348" y="202" font-size="14.5" font-weight="600" fill="#111" text-anchor="end">Sat, Mar 22</text>
+<rect x="232" y="208" width="116" height="20" rx="10" fill="#f2f2f7"/><text x="290" y="222" font-size="11" font-weight="600" fill="#6f6f76" text-anchor="middle">Not shipped yet</text>
+<text x="366" y="210" font-size="18" fill="#b8b8be">›</text>
+</svg>
