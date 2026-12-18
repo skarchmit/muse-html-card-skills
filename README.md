@@ -56,16 +56,21 @@ all CSS inline, no external files, fonts, images, or scripts:
   who paid / who owes, per-line split.
   Design notes: `cards/phone-sharing-card-design.md`.
 - Bill cards, one per biller, same Apple Health–style template with
-  12-month scrub-able bars (8 quarters for Recology), built from a
-  Google Sheet tab per biller — read the sheet, never re-parse
-  statements: `cards/bill-fidium-card-example.html`,
-  `cards/bill-smud-card-purple-example.html` (yellow option:
-  `cards/bill-smud-card-yellow-example.html`),
-  `cards/bill-recology-card-example.html`,
-  `cards/bill-american-water-card-example.html`,
-  `cards/bill-t-mobile-card-example.html`,
-  `cards/bill-pge-card-example.html`.
-  Design notes + sheet columns: `cards/bill-card-design.md`.
+  12-month scrub-able bars (8 quarters for Trash, one bar per annual
+  term for insurance), built from a Google Sheet tab per biller —
+  read the sheet, never re-parse statements. Title is the category,
+  provider is the muted subtitle:
+  [Electricity — SMUD](cards/bill-smud-card-purple-example.html)
+  (yellow option:
+  [cards/bill-smud-card-yellow-example.html](cards/bill-smud-card-yellow-example.html)),
+  [Water — American Water](cards/bill-american-water-card-example.html),
+  [Gas — PG&E](cards/bill-pge-card-example.html),
+  [Internet — Fidium](cards/bill-fidium-card-example.html),
+  [Trash — Recology](cards/bill-recology-card-example.html),
+  [Phone — T-Mobile](cards/bill-t-mobile-card-example.html),
+  [Auto Insurance — AAA](cards/bill-auto-insurance-card-example.html),
+  [Home Insurance — AAA](cards/bill-home-insurance-card-example.html).
+  Design notes + sheet columns: [cards/bill-card-design.md](cards/bill-card-design.md).
 - Mail cards, three separate cards in the same Apple HIG template, no
   source label: [cards/mail-today-card-example.html](cards/mail-today-card-example.html) (arriving today;
   envelope rows expand to the carrier scan), [cards/mail-coming-card-example.html](cards/mail-coming-card-example.html)
@@ -113,6 +118,42 @@ hub link can sit top-right in private use.
 **Phone sharing** — shared phone-plan bill, who paid / who owes.
 
 ![Phone sharing card preview](previews/phone-sharing-card.svg)
+
+**Electricity** — SMUD subtitle, imported / generated / exported / total used.
+
+![Electricity bill card preview](previews/bill-electricity-card.svg)
+
+**Electricity (yellow option)** — same card, yellow accent.
+
+![Electricity yellow bill card preview](previews/bill-electricity-yellow-card.svg)
+
+**Water** — American Water subtitle, usage / last year / days.
+
+![Water bill card preview](previews/bill-water-card.svg)
+
+**Gas** — PG&E subtitle, therms where known.
+
+![Gas bill card preview](previews/bill-gas-card.svg)
+
+**Internet** — Fidium subtitle.
+
+![Internet bill card preview](previews/bill-internet-card.svg)
+
+**Trash** — Recology subtitle, 8 quarterly bars.
+
+![Trash bill card preview](previews/bill-trash-card.svg)
+
+**Phone** — T-Mobile subtitle, per-line calc plus actual paid per share group.
+
+![Phone bill card preview](previews/bill-phone-card.svg)
+
+**Auto Insurance** — AAA subtitle, one bar per annual term, per-month equivalent.
+
+![Auto Insurance bill card preview](previews/bill-auto-insurance-card.svg)
+
+**Home Insurance** — AAA subtitle, one bar per annual term, per-month equivalent.
+
+![Home Insurance bill card preview](previews/bill-home-insurance-card.svg)
 
 **Mail — Today** — arriving today; envelope rows expand to the scan,
 package rows show the delivery window and status pill; a generic

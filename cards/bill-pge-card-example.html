@@ -1,4 +1,4 @@
-<!-- PG&E bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
+<!-- Gas (PG&E) bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
   HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
   Keep the CSS, layout, proportions, and animations exactly as-is; replace only
   the history data. Source of truth is a Google Sheet, one tab per biller
@@ -48,11 +48,11 @@ html[data-theme="dark"] .pge-card{--accent:#e65100;--accent-muted:rgba(230,81,0,
 @keyframes pgeBounce{0%{transform:scaleY(.92)}55%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.pge-bar{transition:none}.pge-delta.pop,.pge-col.active .pge-bar{animation:none}}
 </style>
-<main class="pge-card" id="pgepCard" aria-label="PG&E Billing Summary">
+<main class="pge-card" id="pgepCard" aria-label="Gas (PG&E) Billing Summary">
   <header class="pge-head">
     <div class="pge-brand">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2c.5 4-2 6-3.5 8C8 12 7 13.5 7 15.5A5 5 0 0 0 17 15.5c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5.5-3.5-.5-7.5-2-11z"/></svg>
-      <span>PG&E</span>
+      <span>Gas</span><span style="color:var(--hatch-widget-muted);font-size:13px;font-weight:500">PG&E</span>
     </div>
     <a class="pge-statement disabled" aria-disabled="true" tabindex="-1" id="pgeStatement"><span id="pgeStatementText">No statement</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 4.5 13 10 7.5 15.5"/></svg></a>
   </header>

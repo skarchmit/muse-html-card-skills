@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="320" viewBox="0 0 390 320" font-family="-apple-system,Inter,system-ui,sans-serif">
+<rect width="390" height="320" fill="#ffffff"/>
+<text x="24" y="42" font-size="16"><tspan font-weight="600" fill="#7d3cff">Electricity</tspan><tspan dx="6" font-size="13" font-weight="500" fill="#8a8a93">SMUD</tspan></text>
+<text x="366" y="42" font-size="14" fill="#8a8a93" text-anchor="end">Statement ›</text>
+<text x="24" y="64" font-size="13" font-weight="500" fill="#8a8a93">Nov 11 – Dec 11</text>
+<text x="24" y="106" font-size="36" font-weight="700" letter-spacing="-1" fill="#111">$118.00<tspan dx="6" font-size="15" font-weight="500" letter-spacing="0" fill="#8a8a93">due</tspan></text>
+<line x1="24" x2="322" y1="154" y2="154" stroke="rgba(60,60,67,0.14)"/>
+<line x1="24" x2="322" y1="272" y2="272" stroke="rgba(60,60,67,0.14)"/>
+<text x="366" y="158" font-size="11" font-weight="500" fill="#8a8a93" text-anchor="end">$160</text>
+<text x="366" y="276" font-size="11" font-weight="500" fill="#8a8a93" text-anchor="end">$0</text>
+<rect x="29.4" y="169" width="14" height="103" rx="7.0" fill="#a06bff"/><rect x="54.2" y="198" width="14" height="74" rx="7.0" fill="#a06bff"/><rect x="79.1" y="217" width="14" height="55" rx="7.0" fill="#a06bff"/><rect x="103.9" y="242" width="14" height="30" rx="7.0" fill="#a06bff"/><rect x="128.8" y="250" width="14" height="22" rx="7.0" fill="#a06bff"/><rect x="153.6" y="250" width="14" height="22" rx="7.0" fill="#a06bff"/><rect x="178.4" y="248" width="14" height="24" rx="7.0" fill="#a06bff"/><rect x="203.2" y="213" width="14" height="59" rx="7.0" fill="#a06bff"/><rect x="228.1" y="214" width="14" height="58" rx="7.0" fill="#a06bff"/><rect x="252.9" y="224" width="14" height="48" rx="7.0" fill="#a06bff"/><rect x="277.8" y="241" width="14" height="31" rx="7.0" fill="#a06bff"/><rect x="302.6" y="185" width="14" height="87" rx="7.0" fill="#7d3cff"/>
+<text x="24" y="296" font-size="11" font-weight="500" fill="#8a8a93">Jan ’26</text>
+<text x="322" y="296" font-size="11" font-weight="500" fill="#8a8a93" text-anchor="end">Dec ’26</text>
+</svg>

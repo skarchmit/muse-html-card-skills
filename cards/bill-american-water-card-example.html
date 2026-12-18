@@ -1,4 +1,4 @@
-<!-- American Water bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
+<!-- Water (American Water) bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
   HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
   Keep the CSS, layout, proportions, and animations exactly as-is; replace only
   the history data. Source of truth is a Google Sheet, one tab per biller
@@ -48,11 +48,11 @@ html[data-theme="dark"] .amw-card{--accent:#2dd4d8;--accent-muted:rgba(0,151,167
 @keyframes amwBounce{0%{transform:scaleY(.92)}55%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.amw-bar{transition:none}.amw-delta.pop,.amw-col.active .amw-bar{animation:none}}
 </style>
-<main class="amw-card" id="amwpCard" aria-label="American Water Billing Summary">
+<main class="amw-card" id="amwpCard" aria-label="Water (American Water) Billing Summary">
   <header class="amw-head">
     <div class="amw-brand">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.7c3.2 4.1 6.5 8.3 6.5 12a6.5 6.5 0 1 1-13 0c0-3.7 3.3-7.9 6.5-12z"/></svg>
-      <span>American Water</span>
+      <span>Water</span><span style="color:var(--hatch-widget-muted);font-size:13px;font-weight:500">American Water</span>
     </div>
     <a class="amw-statement" id="amwStatement" href="https://example.invalid/documents/108"><span id="amwStatementText">Statement</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 4.5 13 10 7.5 15.5"/></svg></a>
   </header>

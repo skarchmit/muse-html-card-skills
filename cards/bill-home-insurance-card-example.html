@@ -1,0 +1,76 @@
+<!-- Home Insurance (AAA) bill card example (SAMPLE DATA — every amount and document id is fake).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS, layout, proportions, and animations exactly as-is; replace only
+  the history data (one bar per annual term). Title is the category, with the
+  provider as a muted subtitle. Statement links in live use come from the
+  sheet's statement-link column; here they point at example.invalid. Bars are
+  static HTML (JS-created bars may not render); JS only handles scrub/selection.
+  The main amount sets instantly — never count it up or down.
+  Design notes: cards/bill-card-design.md.
+-->
+<style>
+.insh-card{--accent:#0a84ff;--accent-muted:#64d2ff;--green:#248a3d;--red:#d70015;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;background:var(--hatch-widget-surface);color:var(--hatch-widget-text);padding:20px;max-width:520px;margin:0 auto;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+html[data-theme="dark"] .insh-card{--green:#30d158;--red:#ff453a}
+.insh-card *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.insh-head{display:flex;align-items:center;justify-content:space-between}
+.insh-brand{display:flex;align-items:baseline;gap:6px;color:var(--accent);font-size:15px;font-weight:600;letter-spacing:-.01em}
+.insh-statement{color:var(--hatch-widget-muted);opacity:.75;font-size:14px;text-decoration:none;padding:4px 0 4px 8px}
+.insh-period{color:var(--hatch-widget-muted);font-size:13px;font-weight:500;margin:4px 0 10px}
+.insh-amount{font-size:36px;line-height:1.08;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.insh-status{color:var(--hatch-widget-muted);font-size:15px;font-weight:500}
+.insh-meta{color:var(--hatch-widget-muted);font-size:13px;margin:6px 0 18px;font-variant-numeric:tabular-nums}
+.insh-meta b{color:var(--hatch-widget-text);font-weight:600}
+.insh-plot{position:relative;height:132px;display:flex}
+.insh-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.insh-grid-row{display:flex;align-items:center}
+.insh-grid-line{flex:1;height:1px;background:rgba(140,140,150,.25)}
+.insh-y{width:44px;flex:none;text-align:right;padding-left:8px;color:var(--hatch-widget-muted);font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
+.insh-bars{position:relative;z-index:1;flex:1;display:flex;align-items:stretch;padding:7px 44px 7px 0;touch-action:none;cursor:pointer;outline:none}
+.insh-x{display:flex;justify-content:space-between;padding:8px 44px 0 0;color:var(--hatch-widget-muted);font-size:11px;font-weight:500}
+</style>
+<main class="insh-card" aria-label="Home Insurance (AAA) Billing Summary">
+  <header class="insh-head">
+    <div class="insh-brand"><span>Home Insurance</span><span style="color:var(--hatch-widget-muted);font-size:13px;font-weight:500">AAA</span></div>
+    <a class="insh-statement" id="inshStatement" href="https://example.invalid/documents/213">Statement ›</a>
+  </header>
+  <p class="insh-period" id="inshPeriod">May 2026 – May 2027</p>
+  <div><span class="insh-amount" id="inshAmount">$1,320.00</span> <span class="insh-status" id="inshStatus">paid in full</span></div>
+  <div class="insh-meta" id="inshMeta"><b>$110.00/mo</b> · <b style="color:var(--red)">▲ $120.00</b> vs prior term</div>
+  <div class="insh-plot">
+    <div class="insh-grid" aria-hidden="true">
+      <div class="insh-grid-row"><div class="insh-grid-line"></div><span class="insh-y">$1,500</span></div>
+      <div class="insh-grid-row"><div class="insh-grid-line"></div><span class="insh-y">$0</span></div>
+    </div>
+    <div class="insh-bars" id="inshBars" role="slider" aria-label="Annual term history" aria-valuemin="0" aria-valuemax="2" aria-valuenow="2" tabindex="0"><div class="insh-col" aria-label="2024–25: $1,080.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="insh-bar" style="width:22px;height:85px;min-height:18px;border-radius:999px;background:#64d2ff;flex:none"></div></div><div class="insh-col" aria-label="2025–26: $1,200.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="insh-bar" style="width:22px;height:94px;min-height:18px;border-radius:999px;background:#64d2ff;flex:none"></div></div><div class="insh-col" aria-label="2026–27: $1,320.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="insh-bar" style="width:22px;height:104px;min-height:18px;border-radius:999px;background:#0a84ff;flex:none"></div></div></div>
+  </div>
+  <div class="insh-x"><span>2024–25</span><span>2026–27</span></div>
+</main>
+<script>
+(function(){
+  var history=[
+    {term:"2024–25",period:"May 2024 – May 2025",amount:1080.00,status:"paid",delta:null,docId:211},
+    {term:"2025–26",period:"May 2025 – May 2026",amount:1200.00,status:"paid",delta:120.00,docId:212},
+    {term:"2026–27",period:"May 2026 – May 2027",amount:1320.00,status:"paid in full",delta:120.00,docId:213}
+  ];
+  var sel=history.length-1,scr=false;
+  var bars=document.getElementById('inshBars');
+  function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function render(){
+    var d=history[sel];
+    document.getElementById('inshPeriod').textContent=d.period;
+    document.getElementById('inshAmount').textContent=fmt(d.amount);
+    document.getElementById('inshStatus').textContent=d.status;
+    var m='<b>'+fmt(d.amount/12)+'/mo</b>';
+    if(d.delta!=null)m+=' · <b style="color:var(--'+(d.delta<0?'green':'red')+')">'+(d.delta<0?'▼ ':'▲ ')+fmt(Math.abs(d.delta))+'</b> vs prior term';
+    document.getElementById('inshMeta').innerHTML=m;
+    document.getElementById('inshStatement').href='https://example.invalid/documents/'+d.docId;
+    bars.setAttribute('aria-valuenow',sel);
+    Array.prototype.forEach.call(bars.children,function(c,j){c.firstChild.style.background=j===sel?'#0a84ff':'#64d2ff'});
+  }
+  function idx(e){var r=bars.getBoundingClientRect(),w=r.width-44;return Math.max(0,Math.min(history.length-1,Math.floor((e.clientX-r.left)/(w/history.length))))}
+  bars.addEventListener('pointerdown',function(e){scr=true;sel=idx(e);render()});
+  bars.addEventListener('pointermove',function(e){if(scr){sel=idx(e);render()}});
+  bars.addEventListener('pointerup',function(){scr=false});
+  render();
+})();
+</script>

@@ -1,0 +1,77 @@
+<!-- Auto Insurance (AAA) bill card example (SAMPLE DATA — every amount and document id is fake).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS, layout, proportions, and animations exactly as-is; replace only
+  the history data (one bar per annual term). Title is the category, with the
+  provider as a muted subtitle. Statement links in live use come from the
+  sheet's statement-link column; here they point at example.invalid. Bars are
+  static HTML (JS-created bars may not render); JS only handles scrub/selection.
+  The main amount sets instantly — never count it up or down.
+  Design notes: cards/bill-card-design.md.
+-->
+<style>
+.insa-card{--accent:#0a5cff;--accent-muted:#7fb0ff;--green:#248a3d;--red:#d70015;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;background:var(--hatch-widget-surface);color:var(--hatch-widget-text);padding:20px;max-width:520px;margin:0 auto;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+html[data-theme="dark"] .insa-card{--green:#30d158;--red:#ff453a}
+.insa-card *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.insa-head{display:flex;align-items:center;justify-content:space-between}
+.insa-brand{display:flex;align-items:baseline;gap:6px;color:var(--accent);font-size:15px;font-weight:600;letter-spacing:-.01em}
+.insa-statement{color:var(--hatch-widget-muted);opacity:.75;font-size:14px;text-decoration:none;padding:4px 0 4px 8px}
+.insa-period{color:var(--hatch-widget-muted);font-size:13px;font-weight:500;margin:4px 0 10px}
+.insa-amount{font-size:36px;line-height:1.08;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.insa-status{color:var(--hatch-widget-muted);font-size:15px;font-weight:500}
+.insa-meta{color:var(--hatch-widget-muted);font-size:13px;margin:6px 0 18px;font-variant-numeric:tabular-nums}
+.insa-meta b{color:var(--hatch-widget-text);font-weight:600}
+.insa-plot{position:relative;height:132px;display:flex}
+.insa-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.insa-grid-row{display:flex;align-items:center}
+.insa-grid-line{flex:1;height:1px;background:rgba(140,140,150,.25)}
+.insa-y{width:44px;flex:none;text-align:right;padding-left:8px;color:var(--hatch-widget-muted);font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
+.insa-bars{position:relative;z-index:1;flex:1;display:flex;align-items:stretch;padding:7px 44px 7px 0;touch-action:none;cursor:pointer;outline:none}
+.insa-x{display:flex;justify-content:space-between;padding:8px 44px 0 0;color:var(--hatch-widget-muted);font-size:11px;font-weight:500}
+</style>
+<main class="insa-card" aria-label="Auto Insurance (AAA) Billing Summary">
+  <header class="insa-head">
+    <div class="insa-brand"><span>Auto Insurance</span><span style="color:var(--hatch-widget-muted);font-size:13px;font-weight:500">AAA</span></div>
+    <a class="insa-statement" id="insaStatement" href="https://example.invalid/documents/204">Statement ›</a>
+  </header>
+  <p class="insa-period" id="insaPeriod">Aug 2026 – Aug 2027</p>
+  <div><span class="insa-amount" id="insaAmount">$2,520.00</span> <span class="insa-status" id="insaStatus">paid in full</span></div>
+  <div class="insa-meta" id="insaMeta"><b>$210.00/mo</b> · <b style="color:var(--green)">▼ $240.00</b> vs prior term</div>
+  <div class="insa-plot">
+    <div class="insa-grid" aria-hidden="true">
+      <div class="insa-grid-row"><div class="insa-grid-line"></div><span class="insa-y">$3,000</span></div>
+      <div class="insa-grid-row"><div class="insa-grid-line"></div><span class="insa-y">$2,000</span></div>
+    </div>
+    <div class="insa-bars" id="insaBars" role="slider" aria-label="Annual term history" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3" tabindex="0"><div class="insa-col" aria-label="2023–24: $2,400.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="insa-bar" style="width:22px;height:47px;min-height:18px;border-radius:999px;background:#7fb0ff;flex:none"></div></div><div class="insa-col" aria-label="2024–25: $2,640.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="insa-bar" style="width:22px;height:76px;min-height:18px;border-radius:999px;background:#7fb0ff;flex:none"></div></div><div class="insa-col" aria-label="2025–26: $2,760.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="insa-bar" style="width:22px;height:90px;min-height:18px;border-radius:999px;background:#7fb0ff;flex:none"></div></div><div class="insa-col" aria-label="2026–27: $2,520.00" style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;height:100%"><div class="insa-bar" style="width:22px;height:61px;min-height:18px;border-radius:999px;background:#0a5cff;flex:none"></div></div></div>
+  </div>
+  <div class="insa-x"><span>2023–24</span><span>2026–27</span></div>
+</main>
+<script>
+(function(){
+  var history=[
+    {term:"2023–24",period:"Aug 2023 – Aug 2024",amount:2400.00,status:"paid",delta:null,docId:201},
+    {term:"2024–25",period:"Aug 2024 – Aug 2025",amount:2640.00,status:"paid",delta:240.00,docId:202},
+    {term:"2025–26",period:"Aug 2025 – Aug 2026",amount:2760.00,status:"paid",delta:120.00,docId:203},
+    {term:"2026–27",period:"Aug 2026 – Aug 2027",amount:2520.00,status:"paid in full",delta:-240.00,docId:204}
+  ];
+  var sel=history.length-1,scr=false;
+  var bars=document.getElementById('insaBars');
+  function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function render(){
+    var d=history[sel];
+    document.getElementById('insaPeriod').textContent=d.period;
+    document.getElementById('insaAmount').textContent=fmt(d.amount);
+    document.getElementById('insaStatus').textContent=d.status;
+    var m='<b>'+fmt(d.amount/12)+'/mo</b>';
+    if(d.delta!=null)m+=' · <b style="color:var(--'+(d.delta<0?'green':'red')+')">'+(d.delta<0?'▼ ':'▲ ')+fmt(Math.abs(d.delta))+'</b> vs prior term';
+    document.getElementById('insaMeta').innerHTML=m;
+    document.getElementById('insaStatement').href='https://example.invalid/documents/'+d.docId;
+    bars.setAttribute('aria-valuenow',sel);
+    Array.prototype.forEach.call(bars.children,function(c,j){c.firstChild.style.background=j===sel?'#0a5cff':'#7fb0ff'});
+  }
+  function idx(e){var r=bars.getBoundingClientRect(),w=r.width-44;return Math.max(0,Math.min(history.length-1,Math.floor((e.clientX-r.left)/(w/history.length))))}
+  bars.addEventListener('pointerdown',function(e){scr=true;sel=idx(e);render()});
+  bars.addEventListener('pointermove',function(e){if(scr){sel=idx(e);render()}});
+  bars.addEventListener('pointerup',function(){scr=false});
+  render();
+})();
+</script>

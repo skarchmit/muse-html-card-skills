@@ -1,4 +1,4 @@
-<!-- SMUD (yellow option) bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
+<!-- Electricity (SMUD) bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
   HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
   Keep the CSS, layout, proportions, and animations exactly as-is; replace only
   the history data. Source of truth is a Google Sheet, one tab per biller
@@ -48,11 +48,11 @@ html[data-theme="dark"] .smudy-card{--accent:#ffcc00;--accent-muted:rgba(255,204
 @keyframes smudBounce{0%{transform:scaleY(.92)}55%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.smudy-bar{transition:none}.smudy-delta.pop,.smudy-col.active .smudy-bar{animation:none}}
 </style>
-<main class="smudy-card" id="smudyyCard" aria-label="SMUD Electric Billing Summary">
+<main class="smudy-card" id="smudyyCard" aria-label="Electricity (SMUD) Billing Summary">
   <header class="smudy-head">
     <div class="smudy-brand">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
-      <span>SMUD</span>
+      <span>Electricity</span><span style="color:var(--hatch-widget-muted);font-size:13px;font-weight:500">SMUD</span>
     </div>
     <a class="smudy-statement" id="smudyStatement" href="https://example.invalid/documents/106"><span id="smudyStatementText">Statement</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 4.5 13 10 7.5 15.5"/></svg></a>
   </header>

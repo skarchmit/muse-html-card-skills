@@ -1,7 +1,8 @@
 # Bill cards — design and data source
 
 One card per biller, same template, Apple Health inspired: white surface,
-colored icon + label top-left, small light-gray "Statement ›" text top-right
+colored icon + category title top-left with the provider as a smaller muted
+subtitle (e.g. "Electricity" / "SMUD", "Water" / "American Water"), small light-gray "Statement ›" text top-right
 (no big button, no hub icon), period under the title, large bold amount with
 muted status, generous whitespace, pastel bars with the selected bar in the
 full accent color, Y-axis min/max labels on the far right (never overlapping
@@ -10,15 +11,20 @@ the chart), month labels under the bars.
 Examples (sample data only — every amount, usage figure, and document id is
 fake; layout/proportions/animations are the exact live design):
 
-- `bill-fidium-card-example.html` — Wi-Fi blue
-- `bill-smud-card-purple-example.html` — purple (chosen)
-- `bill-smud-card-yellow-example.html` — yellow (kept as an option)
-- `bill-recology-card-example.html` — brown, 8 quarterly bars (thicker),
-  delta vs last quarter, per-month equivalent
-- `bill-american-water-card-example.html` — teal, usage / last year / days
-- `bill-t-mobile-card-example.html` — magenta, per-line calc plus actual
-  paid per share group
-- `bill-pge-card-example.html` — flame orange, therms where known
+- `bill-smud-card-purple-example.html` — Electricity / SMUD, purple (chosen)
+- `bill-smud-card-yellow-example.html` — Electricity / SMUD, yellow (option)
+- `bill-american-water-card-example.html` — Water / American Water, teal,
+  usage / last year / days
+- `bill-pge-card-example.html` — Gas / PG&E, flame orange, therms where known
+- `bill-fidium-card-example.html` — Internet / Fidium, Wi-Fi blue
+- `bill-recology-card-example.html` — Trash / Recology, brown, 8 quarterly
+  bars (thicker), delta vs last quarter, per-month equivalent
+- `bill-t-mobile-card-example.html` — Phone / T-Mobile, magenta, per-line
+  calc plus actual paid per share group
+- `bill-auto-insurance-card-example.html` — Auto Insurance / AAA, blue, one
+  bar per annual term, per-month equivalent, delta vs prior term
+- `bill-home-insurance-card-example.html` — Home Insurance / AAA, sky blue,
+  one bar per annual term, per-month equivalent, delta vs prior term
 
 ## Source of truth: Google Sheet
 
@@ -40,7 +46,8 @@ Rules that matter:
 - Bars are labeled by **statement month**, not payment month, so the
   Statement link opens the matching statement. The pay/AutoPay date is
   shown as text on the card.
-- Show the last 12 statement months (8 quarters for Recology) even when
+- Show the last 12 statement months (8 quarters for Trash, annual terms
+  for insurance) even when
   the sheet holds more history.
 - A row with no statement shows gray "No statement" with no chevron in the
   same top-right slot, non-tappable. Missing numeric values show dashes in

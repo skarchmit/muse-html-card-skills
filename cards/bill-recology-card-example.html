@@ -1,4 +1,4 @@
-<!-- Recology bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
+<!-- Trash (Recology) bill card example (SAMPLE DATA — every amount, usage figure, and document id is fake).
   HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
   Keep the CSS, layout, proportions, and animations exactly as-is; replace only
   the history data. Source of truth is a Google Sheet, one tab per biller
@@ -45,11 +45,11 @@ html[data-theme="dark"] .rec-card{--accent:#d29a5b;--green:#30d158;--red:#ff453a
 @keyframes recBounce{0%{transform:scaleY(.92)}55%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.rec-bar{transition:none}.rec-delta.pop,.rec-col.active .rec-bar{animation:none}}
 </style>
-<main class="rec-card" id="recCard" aria-label="Recology Trash Billing Summary">
+<main class="rec-card" id="recCard" aria-label="Trash (Recology) Billing Summary">
   <header class="rec-head">
     <div class="rec-brand">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>
-      <span>Recology</span>
+      <span>Trash</span><span style="color:var(--hatch-widget-muted);font-size:13px;font-weight:500">Recology</span>
     </div>
     <a class="rec-statement" id="recStatement" href="https://example.invalid/documents/107"><span id="recStatementText">Statement</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7.5 4.5 13 10 7.5 15.5"/></svg></a>
   </header>
