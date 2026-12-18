@@ -66,6 +66,12 @@ all CSS inline, no external files, fonts, images, or scripts:
   `cards/bill-t-mobile-card-example.html`,
   `cards/bill-pge-card-example.html`.
   Design notes + sheet columns: `cards/bill-card-design.md`.
+- Mail cards, three separate cards in the same Apple HIG template, no
+  source label: `cards/mail-today-card-example.html` (arriving today;
+  envelope rows expand to the carrier scan), `cards/mail-coming-card-example.html`
+  (on the way / not shipped yet), `cards/mail-outgoing-card-example.html`
+  (rare, updates only).
+  Design notes: `cards/mail-card-design.md`.
 
 Steps for the other Muse:
 

@@ -1,0 +1,57 @@
+<!-- Mail — Today card example (sample data).
+  HOW TO USE (another Muse): copy this whole fragment as the HTML widget html.
+  Keep the CSS exactly as-is — spacing, pills, and proportions are the design.
+  Replace only the SAMPLE DATA values (sender, contents, carrier, date/window,
+  status pill, link) with live mail you pulled yourself. Envelope rows expand in place (details/summary) to show the carrier scan image; in live use put the scan as the img src, in examples it points at example.invalid.
+  No hub icon, no source label, no explanatory footer on the card.
+  Theme: --hatch-widget-* shell variables; indigo accent and pill colors stay
+  constant in both themes. No external files, fonts, or scripts. -->
+<style>
+.mail-card{--indigo:#5856d6;--hair:rgba(60,60,67,.16);--tert:rgba(60,60,67,.55);box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;background:var(--hatch-widget-surface);color:var(--hatch-widget-text);padding:16px 18px 8px;margin:0;max-width:520px;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+html[data-theme="dark"] .mail-card{--indigo:#5e5ce6;--hair:rgba(84,84,88,.5);--tert:rgba(235,235,245,.48)}
+.mail-card *{box-sizing:border-box}
+.mail-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mail-brand{display:flex;align-items:center;gap:7px;color:var(--indigo);font-size:16px;font-weight:600;letter-spacing:-.015em}
+.mail-headright{display:flex;align-items:center;gap:10px}
+
+.mail-count{font-size:17px;font-weight:600}
+.mail-sec{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.02em;padding-bottom:9px;border-bottom:.5px solid var(--hair)}
+.mail-sec b{color:var(--indigo);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.mail-sec .dot{color:var(--tert);font-weight:600}
+.mail-sec .date{color:var(--hatch-widget-muted);font-weight:500}
+.mail-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 6px;margin:0 -6px;border-radius:12px}
+.mail-row+.mail-row,.mail-link+.mail-link .mail-row,details+.mail-link .mail-row,details+.mail-row,.mail-row+details .mail-row{border-top:.5px solid var(--hair)}
+.mail-main{min-width:0;flex:1}
+.mail-sender{font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.015em;overflow-wrap:anywhere}
+.mail-sub{margin-top:5px;font-size:13.5px;line-height:1.35;color:var(--hatch-widget-muted);overflow-wrap:anywhere}
+.mail-sub .sep{color:var(--tert);margin:0 5px}
+.mail-carrier{margin-top:3px;font-size:12.5px;font-weight:500;line-height:1.35;color:var(--tert)}
+.mail-right{flex:none;display:flex;align-items:center;gap:9px}
+.mail-when{text-align:right}
+.mail-date,.mail-window{font-size:14.5px;font-weight:600;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
+.mail-window2{font-size:13px;font-weight:500;line-height:1.3;margin-top:2px;white-space:nowrap}
+.mail-pill{display:inline-flex;margin-top:7px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;line-height:1.35;white-space:nowrap}
+.pill-green{background:rgba(52,199,89,.16);color:#177245;border:.5px solid rgba(52,199,89,.28)}
+html[data-theme="dark"] .pill-green{color:#63d68a}
+.pill-indigo{background:rgba(88,86,214,.14);color:var(--indigo);border:.5px solid rgba(88,86,214,.25)}
+.pill-neutral{background:var(--hatch-widget-surface-muted);color:var(--hatch-widget-muted);border:.5px solid var(--hair)}
+.mail-chev{flex:none;color:var(--tert)}
+.mail-link{display:block;text-decoration:none;color:inherit}
+.mail-link:active .mail-row,details:active .mail-row{opacity:.55}
+.mail-link:focus-visible,summary:focus-visible{outline:2px solid var(--indigo);outline-offset:2px;border-radius:12px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details .mail-pic{display:none;width:100%;height:auto;border-radius:12px;margin:0 0 12px;border:.5px solid var(--hair)}
+details[open] .mail-pic{display:block}
+details[open] .mail-chev{transform:rotate(90deg)}
+.mail-chev{transition:transform .18s ease}
+@keyframes mail-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.mail-head,.mail-sec,.mail-row{animation:mail-in .35s ease both}
+@media(max-width:380px){.mail-card{padding:14px 14px 6px}.mail-row{gap:9px;padding:12px 4px;margin:0 -4px}.mail-sender{font-size:14.5px}.mail-sub{font-size:12.5px}.mail-carrier{font-size:11.5px}.mail-right{max-width:46%}.mail-date,.mail-window{font-size:12.5px;white-space:normal;overflow-wrap:anywhere}.mail-window2{font-size:11.5px;white-space:normal;overflow-wrap:anywhere}.mail-pill{font-size:10px;padding:2px 8px;white-space:normal;text-align:center}.mail-brand{font-size:15px}.mail-count{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.mail-card *{animation:none!important;transition:none!important}}
+</style>
+<main class="mail-card" aria-label="Mail today">
+<header class="mail-head"><div class="mail-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3.5"/><path d="m2.5 6.5 8.4 5.9a2 2 0 0 0 2.2 0l8.4-5.9"/></svg><span>Mail</span></div><div class="mail-headright"><span class="mail-count">2</span></div></header>
+<div class="mail-sec"><b>Today</b><span class="dot">·</span><span class="date">Friday, March 14</span></div>
+<details><summary aria-label="Maple Family envelope, tap for picture"><div class="mail-row"><div class="mail-main"><div class="mail-sender">Maple Family</div><div class="mail-sub">Envelope<span class="sep">·</span><span class="mail-carrier" style="display:inline;margin:0">USPS</span></div></div><div class="mail-right"><svg class="mail-chev" width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.17 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.5 4.25a.75.75 0 0 1 0 1.08l-4.5 4.25a.75.75 0 0 1-1.06-.02z" clip-rule="evenodd"/></svg></div></div></summary><img class="mail-pic" alt="USPS scan of envelope from Maple Family" src="https://example.invalid/envelope-scan.jpg"></details><a class="mail-link" href="https://example.invalid/track" aria-label="Sample Kitchen Store package, tap to track on UPS"><div class="mail-row"><div class="mail-main"><div class="mail-sender">Sample Kitchen Store</div><div class="mail-sub">Ceramic mug</div><div class="mail-carrier">UPS</div></div><div class="mail-right"><div class="mail-when"><div class="mail-window">1:00–3:00 PM</div><span class="mail-pill pill-green">Out for delivery</span></div><svg class="mail-chev" width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.17 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.5 4.25a.75.75 0 0 1 0 1.08l-4.5 4.25a.75.75 0 0 1-1.06-.02z" clip-rule="evenodd"/></svg></div></div></a>
+</main>
