@@ -52,6 +52,11 @@ all CSS inline, no external files, fonts, images, or scripts:
   thank-you line, View in Paperless button when a doc exists.
 - `cards/receipt-card-example.html` — same receipt style for a
   Paperless receipt card.
+- `cards/immich-album-card-example.html` — Immich new-album card:
+  real Immich logo + "Immich · New Album", photo-count pill top-right,
+  grayscale event title, date + venue rows, 5-photo mosaic (8px
+  corners), whole card links to the album, no Open Album button.
+  Design notes: `cards/immich-album-card-design.md`.
 - `cards/muse-usage-card-example.html` — Muse usage: today's weekly %
   huge, reset line, one bar per day (last 14 days) with 0%/100% axis
   labels, additional-tokens row.
@@ -173,6 +178,10 @@ not shipped yet; a generic "Package" row shows the carrier only (UPS).
 
 ![Mail Outgoing card preview](previews/mail-outgoing-card.svg)
 
+
+**Immich album** — new album, count pill, event title, photo mosaic.
+
+![Immich album card preview](previews/immich-album-card.svg)
 
 **Receipt / split detail** — receipt-style monospace, dashed dividers, bold TOTAL, View in Paperless button.
 

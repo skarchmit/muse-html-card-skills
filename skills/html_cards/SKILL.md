@@ -139,3 +139,18 @@ only allowed difference).
 - End with a full-width "View in Paperless" button linking to the Paperless document when one exists; omit when there is no doc. Examples use a DOC_ID placeholder.
 - Totals reconcile: items sum to subtotal, subtotal + tax = TOTAL, item count matches quantities. Category-sum splits show category lines in the same receipt frame.
 - Examples: `cards/receipt-card-example.html`, `cards/split-transaction-detail-card-example.html`.
+
+
+## HIG hierarchy, overflow, Immich album card (2026-12-19)
+
+- Apple HIG hierarchy on every card: titles, eyebrows, subtitles, counts,
+  and metadata grayscale; color reserved for the one main (hero) button
+  (`#3b6ea5`, white semibold; smaller pill in a footer row, full width
+  only as sole call to action). Never color eyebrow/title and button both.
+- Card background is the original theme surface; do not force white.
+- Real app logos (official asset, inlined SVG), never approximations.
+- Overflow-proof: root `width:100%;max-width:100%;margin:0;
+  box-sizing:border-box`, descendants `box-sizing:border-box;min-width:0`,
+  images `max-width:100%`, grid columns `minmax(0,1fr)` never bare `1fr`.
+- Immich album card: copy `cards/immich-album-card-example.html` exactly,
+  data only; see `cards/immich-album-card-design.md`.
