@@ -64,6 +64,22 @@ still need your own finance connector. Theme vars are
 - Tight outer padding only (about 14px 16px), margin 0 — no huge margins around the content .
 - Spending categories subtitle is the date range only — never "All categories" or similar count text when all rows fit; only label "Top N" when the list is actually truncated .
 
+## Latest transactions card
+
+- Title exactly "Latest transactions". Full month-name bold date
+  headers, bold merchant names, muted account line (e.g.
+  Checking - Zelle), signed amounts right-aligned (green in),
+  inset dividers.
+- PENDING is a pale peach badge in its own center column, never a
+  small orange badge inline with the merchant name.
+- A split transaction is one grouped row: bold merchant, muted
+  "N items", group total. Split detail only when the human asks,
+  on the split-detail card (merchant title, muted
+  date/account/item-count subtitle, bold rows, bold Total matching
+  the grouped row).
+- Examples: `cards/recent-transactions-card-example.html`,
+  `cards/split-transaction-detail-card-example.html`.
+
 ## Available connectors
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
@@ -115,3 +131,11 @@ scrubbing it for the repo. Whenever a live card design changes, update
 the repo example + preview in the same change, copying the design
 exactly (private hub links/icons omitted in public examples is the
 only allowed difference).
+
+## Build a receipt / Firefly split-detail card
+
+- Receipt style for Firefly split detail for a specific receipt and for Paperless receipt cards: monospace, centered merchant, date/time muted under it, dashed dividers, quantity lines like "2 x item" with prices right-aligned, subtotal and tax when known, bold TOTAL with item count.
+- No "Thank you" line.
+- End with a full-width "View in Paperless" button linking to the Paperless document when one exists; omit when there is no doc. Examples use a DOC_ID placeholder.
+- Totals reconcile: items sum to subtotal, subtotal + tax = TOTAL, item count matches quantities. Category-sum splits show category lines in the same receipt frame.
+- Examples: `cards/receipt-card-example.html`, `cards/split-transaction-detail-card-example.html`.

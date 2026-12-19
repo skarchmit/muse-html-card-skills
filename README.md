@@ -46,9 +46,12 @@ all CSS inline, no external files, fonts, images, or scripts:
   latest 8, plain, full month-name date headers, bold merchants, pale
   peach PENDING badge in its own center column, split transactions
   grouped as one row, no prompts.
-- `cards/split-transaction-detail-card-example.html` — split detail,
-  only when the human asks to see the items; Total matches the grouped
-  Latest transactions row.
+- `cards/split-transaction-detail-card-example.html` — receipt-style
+  split detail, only when the human asks to see the items; monospace,
+  dashed dividers, quantity lines, bold TOTAL + item count, no
+  thank-you line, View in Paperless button when a doc exists.
+- `cards/receipt-card-example.html` — same receipt style for a
+  Paperless receipt card.
 - `cards/muse-usage-card-example.html` — Muse usage: today's weekly %
   huge, reset line, one bar per day (last 14 days) with 0%/100% axis
   labels, additional-tokens row.
@@ -171,6 +174,10 @@ not shipped yet; a generic "Package" row shows the carrier only (UPS).
 ![Mail Outgoing card preview](previews/mail-outgoing-card.svg)
 
 
+**Receipt / split detail** — receipt-style monospace, dashed dividers, bold TOTAL, View in Paperless button.
+
+![Receipt card preview](previews/receipt-card.svg)
+
 ## Live cards, fake data
 
 Every example in `cards/` is a **live card with fake data**: the exact
@@ -182,6 +189,7 @@ exactly. Always update this README in the same commit: every card
 sample gets a linked entry in the list above and a preview under
 "What the cards look like" — a sample pushed without its README
 entry and preview is not done.
+
 
 ## Updating
 
